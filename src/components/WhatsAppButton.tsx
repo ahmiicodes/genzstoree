@@ -1,5 +1,5 @@
 const WhatsAppButton = () => {
-  const whatsappNumber = "923000000000"; // placeholder - user will update
+  const whatsappNumber = "923000000000";
   const message = encodeURIComponent("Hi! I'd like to place an order from Ahmiicart.");
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 
@@ -8,7 +8,7 @@ const WhatsAppButton = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white rounded-full p-4 shadow-lg transition-all duration-300 hover:scale-110"
+      className="fixed bottom-6 right-6 z-50 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white rounded-full p-4 shadow-[0_8px_30px_hsl(142_70%_45%/0.3)] transition-all duration-500 hover:scale-110 hover:shadow-[0_12px_40px_hsl(142_70%_45%/0.4)] animate-glow-pulse"
       aria-label="Order on WhatsApp"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">

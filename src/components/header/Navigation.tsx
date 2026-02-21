@@ -1,6 +1,8 @@
-import { ArrowRight, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTheme } from "@/components/ThemeProvider";
+import { Sun, Moon } from "lucide-react";
 import catElectronics from "@/assets/cat-electronics.jpg";
 import catFashion from "@/assets/cat-fashion.jpg";
 import catBeauty from "@/assets/cat-beauty.jpg";
@@ -10,96 +12,58 @@ const Navigation = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
-  const popularSearches = [
-    "Eid Suits",
-    "Perfumes",
-    "Jewellery",
-    "Skincare",
-    "Men's Track Suits",
-    "Eid Gifts"
-  ];
+  const popularSearches = ["Eid Suits", "Perfumes", "Jewellery", "Skincare", "Men's Track Suits", "Eid Gifts"];
 
   const navItems = [
     {
       name: "Eid Collection",
       href: "/category/shop",
-      submenuItems: [
-        "Women's Unstitched",
-        "Perfumes",
-        "Jewellery",
-        "Beauty",
-        "Men's Clothing",
-        "Home & Gifts"
-      ],
+      submenuItems: ["Women's Unstitched", "Perfumes", "Jewellery", "Beauty", "Men's Clothing", "Home & Gifts"],
       images: [
         { src: catFashion, alt: "Eid Suits", label: "Women's Unstitched" },
-        { src: catBeauty, alt: "Beauty", label: "Beauty" }
-      ]
+        { src: catBeauty, alt: "Beauty", label: "Beauty" },
+      ],
     },
     {
       name: "Trending",
       href: "/category/trending",
-      submenuItems: [
-        "Best Sellers",
-        "New Arrivals",
-        "Under Rs. 1,000",
-        "Eid Special",
-        "Gift Sets"
-      ],
+      submenuItems: ["Best Sellers", "New Arrivals", "Under Rs. 1,000", "Eid Special", "Gift Sets"],
       images: [
         { src: catElectronics, alt: "Trending", label: "Perfumes" },
-        { src: catHome, alt: "Home & Gifts", label: "Home & Gifts" }
-      ]
+        { src: catHome, alt: "Home & Gifts", label: "Home & Gifts" },
+      ],
     },
     {
       name: "About",
       href: "/about/our-story",
-      submenuItems: [
-        "Our Story",
-        "Customer Care",
-        "Delivery Info",
-        "Return Policy"
-      ],
-      images: []
-    }
+      submenuItems: ["Our Story", "Customer Care", "Delivery Info", "Return Policy"],
+      images: [],
+    },
   ];
 
   return (
-    <nav
-      className="relative"
-      style={{
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
-        backdropFilter: 'blur(10px)'
-      }}
-    >
+    <nav className="relative bg-background/80 backdrop-blur-xl border-b border-border/50">
       <div className="flex items-center justify-between h-16 px-6">
         {/* Mobile hamburger */}
         <button
-          className="lg:hidden p-2 mt-0.5 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
+          className="lg:hidden p-2 text-foreground hover:text-gold transition-colors duration-300"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
           <div className="w-5 h-5 relative">
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 top-2.5' : 'top-1.5'}`}></span>
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 top-2.5 ${isMobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></span>
-            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 top-2.5' : 'top-3.5'}`}></span>
+            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 top-2.5' : 'top-1.5'}`} />
+            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 top-2.5 ${isMobileMenuOpen ? 'opacity-0' : 'opacity-100'}`} />
+            <span className={`absolute block w-5 h-px bg-current transform transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 top-2.5' : 'top-3.5'}`} />
           </div>
         </button>
 
         {/* Left nav - desktop */}
         <div className="hidden lg:flex space-x-8">
           {navItems.map((item) => (
-            <div
-              key={item.name}
-              className="relative"
-              onMouseEnter={() => setActiveDropdown(item.name)}
-              onMouseLeave={() => setActiveDropdown(null)}
-            >
-              <Link
-                to={item.href}
-                className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-sm font-light py-6 block"
-              >
+            <div key={item.name} className="relative" onMouseEnter={() => setActiveDropdown(item.name)} onMouseLeave={() => setActiveDropdown(null)}>
+              <Link to={item.href} className="luxury-link text-foreground/70 hover:text-foreground transition-colors duration-300 text-sm font-light py-6 block tracking-wider uppercase">
                 {item.name}
               </Link>
             </div>
@@ -108,15 +72,25 @@ const Navigation = () => {
 
         {/* Center logo */}
         <div className="absolute left-1/2 transform -translate-x-1/2">
-          <Link to="/" className="block text-xl font-semibold tracking-tight text-foreground">
-            Ahmiicart
+          <Link to="/" className="block">
+            <span className="font-display text-xl font-semibold tracking-tight gold-shimmer">
+              Ahmiicart
+            </span>
           </Link>
         </div>
 
         {/* Right icons */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1">
+          {/* Theme toggle */}
           <button
-            className="p-2 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
+            onClick={toggleTheme}
+            className="p-2 text-foreground/60 hover:text-gold transition-colors duration-300"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
+          </button>
+          <button
+            className="p-2 text-foreground/60 hover:text-gold transition-colors duration-300"
             aria-label="Search"
             onClick={() => setIsSearchOpen(!isSearchOpen)}
           >
@@ -124,12 +98,11 @@ const Navigation = () => {
               <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
             </svg>
           </button>
-          {/* WhatsApp icon */}
           <a
             href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-nav-foreground hover:text-nav-hover transition-colors duration-200"
+            className="p-2 text-foreground/60 hover:text-gold transition-colors duration-300"
             aria-label="Order on WhatsApp"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -142,7 +115,7 @@ const Navigation = () => {
       {/* Dropdown */}
       {activeDropdown && (
         <div
-          className="absolute top-full left-0 right-0 bg-nav border-b border-border z-50"
+          className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in"
           onMouseEnter={() => setActiveDropdown(activeDropdown)}
           onMouseLeave={() => setActiveDropdown(null)}
         >
@@ -150,37 +123,30 @@ const Navigation = () => {
             <div className="flex justify-between w-full">
               <div className="flex-1">
                 <ul className="space-y-2">
-                  {navItems
-                    .find(item => item.name === activeDropdown)
-                    ?.submenuItems.map((subItem, index) => (
-                      <li key={index}>
-                        <Link
-                          to={activeDropdown === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+&\s+/g, '-')}`}
-                          className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-sm font-light block py-2"
-                        >
-                          {subItem}
-                        </Link>
-                      </li>
-                    ))}
+                  {navItems.find(item => item.name === activeDropdown)?.submenuItems.map((subItem, index) => (
+                    <li key={index}>
+                      <Link
+                        to={activeDropdown === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+&\s+/g, '-')}`}
+                        className="luxury-link text-foreground/60 hover:text-foreground transition-colors duration-300 text-sm font-light block py-2 tracking-wide"
+                      >
+                        {subItem}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
               {navItems.find(item => item.name === activeDropdown)?.images.length ? (
                 <div className="flex space-x-6">
-                  {navItems
-                    .find(item => item.name === activeDropdown)
-                    ?.images.map((image, index) => (
-                      <Link key={index} to={`/category/${image.label.toLowerCase().replace(/\s+&\s+/g, '-')}`} className="w-[400px] h-[280px] cursor-pointer group relative overflow-hidden block">
-                        <img
-                          src={image.src}
-                          alt={image.alt}
-                          className="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90"
-                        />
-                        <div className="absolute bottom-2 left-2 text-white text-xs font-light flex items-center gap-1 bg-black/40 px-2 py-1">
-                          <span>{image.label}</span>
-                          <ArrowRight size={12} />
-                        </div>
-                      </Link>
-                    ))}
+                  {navItems.find(item => item.name === activeDropdown)?.images.map((image, index) => (
+                    <Link key={index} to={`/category/${image.label.toLowerCase().replace(/\s+&\s+/g, '-')}`} className="w-[400px] h-[280px] cursor-pointer group relative img-zoom block">
+                      <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute bottom-3 left-3 text-foreground text-xs font-light flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
+                        <span className="tracking-wider uppercase">{image.label}</span>
+                        <ArrowRight size={12} />
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               ) : null}
             </div>
@@ -190,30 +156,22 @@ const Navigation = () => {
 
       {/* Search overlay */}
       {isSearchOpen && (
-        <div className="absolute top-full left-0 right-0 bg-nav border-b border-border z-50">
+        <div className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
           <div className="px-6 py-8">
             <div className="max-w-2xl mx-auto">
               <div className="relative mb-8">
-                <div className="flex items-center border-b border-border pb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5 text-nav-foreground mr-3">
+                <div className="flex items-center border-b border-gold/30 pb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5 text-gold mr-3">
                     <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                   </svg>
-                  <input
-                    type="text"
-                    placeholder="Search products..."
-                    className="flex-1 bg-transparent text-nav-foreground placeholder:text-nav-foreground/60 outline-none text-lg"
-                    autoFocus
-                  />
+                  <input type="text" placeholder="Search products..." className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-lg font-light" autoFocus />
                 </div>
               </div>
               <div>
-                <h3 className="text-nav-foreground text-sm font-light mb-4">Popular Searches</h3>
+                <h3 className="text-muted-foreground text-xs font-light mb-4 tracking-widest uppercase">Popular Searches</h3>
                 <div className="flex flex-wrap gap-3">
                   {popularSearches.map((search, index) => (
-                    <button
-                      key={index}
-                      className="text-nav-foreground hover:text-nav-hover text-sm font-light py-2 px-4 border border-border rounded-full transition-colors duration-200 hover:border-nav-hover"
-                    >
+                    <button key={index} className="text-foreground/60 hover:text-gold hover:border-gold/50 text-sm font-light py-2 px-4 border border-border rounded-full transition-all duration-300">
                       {search}
                     </button>
                   ))}
@@ -226,26 +184,17 @@ const Navigation = () => {
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-nav border-b border-border z-50">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-slide-in">
           <div className="px-6 py-8">
             <div className="space-y-6">
               {navItems.map((item) => (
                 <div key={item.name}>
-                  <Link
-                    to={item.href}
-                    className="text-nav-foreground hover:text-nav-hover transition-colors duration-200 text-lg font-light block py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
+                  <Link to={item.href} className="text-foreground hover:text-gold transition-colors duration-300 text-lg font-light block py-2 tracking-wider" onClick={() => setIsMobileMenuOpen(false)}>
                     {item.name}
                   </Link>
-                  <div className="mt-3 pl-4 space-y-2">
+                  <div className="mt-3 pl-4 space-y-2 border-l border-gold/20">
                     {item.submenuItems.map((subItem, subIndex) => (
-                      <Link
-                        key={subIndex}
-                        to={item.name === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+&\s+/g, '-')}`}
-                        className="text-nav-foreground/70 hover:text-nav-hover text-sm font-light block py-1"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
+                      <Link key={subIndex} to={item.name === "About" ? `/about/${subItem.toLowerCase().replace(/\s+/g, '-')}` : `/category/${subItem.toLowerCase().replace(/\s+&\s+/g, '-')}`} className="text-muted-foreground hover:text-gold text-sm font-light block py-1 transition-colors duration-300" onClick={() => setIsMobileMenuOpen(false)}>
                         {subItem}
                       </Link>
                     ))}
