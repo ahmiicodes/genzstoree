@@ -6,18 +6,31 @@ import OneThirdTwoThirdsSection from "../components/content/OneThirdTwoThirdsSec
 import ProductCarousel from "../components/content/ProductCarousel";
 import EditorialSection from "../components/content/EditorialSection";
 import WhatsAppButton from "../components/WhatsAppButton";
+import RevealOnScroll from "../components/RevealOnScroll";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="pt-6">
-        <FiftyFiftySection />
-        <ProductCarousel />
+      <main>
         <LargeHero />
-        <OneThirdTwoThirdsSection />
-        <EditorialSection />
+
+        <RevealOnScroll>
+          <FiftyFiftySection />
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={100}>
+          <ProductCarousel />
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={100}>
+          <OneThirdTwoThirdsSection />
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={100}>
+          <EditorialSection />
+        </RevealOnScroll>
       </main>
 
       <Footer />
