@@ -17,7 +17,7 @@ const ProductGrid = () => {
         {products.map((product, i) => (
           <Link key={product.id} to={`/product/${product.id}`} className="group block" style={{ animationDelay: `${i * 0.05}s` }}>
             <div className="luxury-card animate-fade-in opacity-0">
-              <div className="aspect-[3/4] overflow-hidden relative">
+              <div className="aspect-[3/4] overflow-hidden relative rounded-t-2xl">
                 {product.image ? (
                   <img
                     src={product.image}

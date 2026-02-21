@@ -33,7 +33,7 @@ const ProductCarousel = () => {
             <CarouselItem key={product.id} className="basis-1/2 md:basis-1/3 lg:basis-1/4 pr-2 md:pr-4">
               <Link to={`/product/${product.id}`} className="group block">
                 <div className="luxury-card">
-                  <div className="aspect-[3/4] overflow-hidden relative">
+                  <div className="aspect-[3/4] overflow-hidden relative rounded-t-2xl">
                     {product.image ? (
                       <img
                         src={product.image}

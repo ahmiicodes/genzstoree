@@ -2,8 +2,8 @@ import heroImage from "@/assets/hero-marketplace.jpg";
 
 const LargeHero = () => {
   return (
-    <section className="w-full mb-20 relative">
-      <div className="w-full aspect-[16/7] overflow-hidden relative">
+    <section className="w-full mb-20 relative px-6">
+      <div className="w-full aspect-[16/7] overflow-hidden relative rounded-3xl">
         <img
           src={heroImage}
           alt="Ahmiicart - Pakistan's trending marketplace"
