@@ -16,45 +16,64 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Plus, Pencil, Trash2, LogOut, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, LogOut, Search, Link, Loader2, X } from "lucide-react";
 import {
   getProducts,
   addProduct,
   updateProduct,
   deleteProduct,
+  scrapeMarkazProduct,
+  checkIsAdmin,
   categories,
   type Product,
 } from "@/lib/productStore";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
-const emptyForm = { name: "", category: "", price: "", image: "", description: "", isNew: false };
+const emptyForm = { name: "", category: "", price: "", image: "", images: [] as string[], description: "", is_new: false, markaz_url: "" };
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [products, setProducts] = useState<Product[]>([]);
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [cloneDialogOpen, setCloneDialogOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
-  const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
+  const [cloneUrl, setCloneUrl] = useState("");
+  const [cloneLoading, setCloneLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (sessionStorage.getItem("ahmiicart_admin") !== "true") {
-      navigate("/admin");
-      return;
-    }
-    setProducts(getProducts());
+    const init = async () => {
+      const isAdmin = await checkIsAdmin();
+      if (!isAdmin) {
+        navigate("/admin");
+        return;
+      }
+      await refresh();
+      setLoading(false);
+    };
+    init();
   }, [navigate]);
 
-  const refresh = () => setProducts(getProducts());
+  const refresh = async () => {
+    const data = await getProducts();
+    setProducts(data);
+  };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
-    if (editingId !== null) {
-      updateProduct(editingId, form);
+    if (editingId) {
+      await updateProduct(editingId, form);
+      toast({ title: "Product updated" });
     } else {
-      addProduct(form);
+      await addProduct(form);
+      toast({ title: "Product added" });
     }
-    refresh();
+    await refresh();
     setDialogOpen(false);
     setForm(emptyForm);
     setEditingId(null);
@@ -62,14 +81,70 @@ const AdminDashboard = () => {
 
   const handleEdit = (p: Product) => {
     setEditingId(p.id);
-    setForm({ name: p.name, category: p.category, price: p.price, image: p.image || "", description: p.description || "", isNew: p.isNew || false });
+    setForm({
+      name: p.name,
+      category: p.category,
+      price: p.price,
+      image: p.image || "",
+      images: p.images || [],
+      description: p.description || "",
+      is_new: p.is_new || false,
+      markaz_url: p.markaz_url || "",
+    });
     setDialogOpen(true);
   };
 
-  const handleDelete = (id: number) => {
-    deleteProduct(id);
-    refresh();
+  const handleDelete = async (id: string) => {
+    await deleteProduct(id);
+    toast({ title: "Product deleted" });
+    await refresh();
     setDeleteConfirm(null);
+  };
+
+  const handleClone = async () => {
+    if (!cloneUrl) return;
+    setCloneLoading(true);
+    try {
+      const product = await scrapeMarkazProduct(cloneUrl);
+      if (product) {
+        setForm({
+          name: product.name || "",
+          category: product.category || "",
+          price: product.price || "",
+          image: product.image || "",
+          images: product.images || [],
+          description: product.description || "",
+          is_new: true,
+          markaz_url: product.markaz_url || cloneUrl,
+        });
+        setCloneDialogOpen(false);
+        setCloneUrl("");
+        setEditingId(null);
+        setDialogOpen(true);
+        toast({ title: "Product imported!", description: "Review and save the product details." });
+      } else {
+        toast({ title: "Import failed", description: "Could not extract product details.", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Import failed", description: "Error scraping the product page.", variant: "destructive" });
+    } finally {
+      setCloneLoading(false);
+    }
+  };
+
+  const addImageUrl = () => {
+    setForm({ ...form, images: [...form.images, ""] });
+  };
+
+  const updateImageUrl = (index: number, value: string) => {
+    const newImages = [...form.images];
+    newImages[index] = value;
+    setForm({ ...form, images: newImages, image: newImages[0] || form.image });
+  };
+
+  const removeImageUrl = (index: number) => {
+    const newImages = form.images.filter((_, i) => i !== index);
+    setForm({ ...form, images: newImages, image: newImages[0] || "" });
   };
 
   const filtered = products.filter(
@@ -77,6 +152,14 @@ const AdminDashboard = () => {
       p.name.toLowerCase().includes(search.toLowerCase()) ||
       p.category.toLowerCase().includes(search.toLowerCase())
   );
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -91,7 +174,7 @@ const AdminDashboard = () => {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => { sessionStorage.removeItem("ahmiicart_admin"); navigate("/admin"); }}
+              onClick={async () => { await supabase.auth.signOut(); navigate("/admin"); }}
             >
               <LogOut className="w-4 h-4" />
             </Button>
@@ -111,7 +194,7 @@ const AdminDashboard = () => {
             <p className="text-xs text-muted-foreground">Categories</p>
           </div>
           <div className="border border-border p-4">
-            <p className="text-2xl font-light text-foreground">{products.filter(p => p.isNew).length}</p>
+            <p className="text-2xl font-light text-foreground">{products.filter(p => p.is_new).length}</p>
             <p className="text-xs text-muted-foreground">New Arrivals</p>
           </div>
           <div className="border border-border p-4">
@@ -131,18 +214,29 @@ const AdminDashboard = () => {
               className="pl-9 rounded-none"
             />
           </div>
-          <Button
-            onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }}
-            className="rounded-none font-light gap-2"
-          >
-            <Plus className="w-4 h-4" /> Add Product
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => { setCloneUrl(""); setCloneDialogOpen(true); }}
+              className="rounded-none font-light gap-2"
+            >
+              <Link className="w-4 h-4" /> Clone from Markaz
+            </Button>
+            <Button
+              onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }}
+              className="rounded-none font-light gap-2"
+            >
+              <Plus className="w-4 h-4" /> Add Product
+            </Button>
+          </div>
         </div>
 
         {/* Product list */}
         <div className="border border-border divide-y divide-border">
           {filtered.length === 0 && (
-            <div className="p-8 text-center text-muted-foreground text-sm">No products found.</div>
+            <div className="p-8 text-center text-muted-foreground text-sm">
+              {products.length === 0 ? "No products yet. Add your first product or clone from Markaz!" : "No products found."}
+            </div>
           )}
           {filtered.map((p) => (
             <div key={p.id} className="flex items-center gap-4 p-3 hover:bg-muted/30 transition-colors">
@@ -156,7 +250,7 @@ const AdminDashboard = () => {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-medium text-foreground truncate">{p.name}</p>
-                  {p.isNew && <span className="text-[10px] bg-foreground text-background px-1.5 py-0.5">NEW</span>}
+                  {p.is_new && <span className="text-[10px] bg-foreground text-background px-1.5 py-0.5">NEW</span>}
                 </div>
                 <p className="text-xs text-muted-foreground">{p.category} · {p.price}</p>
               </div>
@@ -173,9 +267,36 @@ const AdminDashboard = () => {
         </div>
       </div>
 
+      {/* Clone from Markaz Dialog */}
+      <Dialog open={cloneDialogOpen} onOpenChange={setCloneDialogOpen}>
+        <DialogContent className="sm:max-w-md rounded-none">
+          <DialogHeader>
+            <DialogTitle className="font-light">Clone from Markaz</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Paste a Markaz.app product link to auto-import all details (name, price, images, description).
+            </p>
+            <Input
+              placeholder="https://www.markaz.app/shop/product/..."
+              value={cloneUrl}
+              onChange={(e) => setCloneUrl(e.target.value)}
+              className="rounded-none"
+            />
+            <Button
+              onClick={handleClone}
+              className="w-full rounded-none font-light gap-2"
+              disabled={!cloneUrl.includes('markaz.app/shop/product/') || cloneLoading}
+            >
+              {cloneLoading ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</> : <><Link className="w-4 h-4" /> Import Product</>}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Add/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md rounded-none">
+        <DialogContent className="sm:max-w-lg rounded-none max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-light">{editingId ? "Edit Product" : "Add Product"}</DialogTitle>
           </DialogHeader>
@@ -188,10 +309,46 @@ const AdminDashboard = () => {
               </SelectContent>
             </Select>
             <Input placeholder="Price (e.g. Rs. 2,499)" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="rounded-none" />
-            <Input placeholder="Image URL (optional)" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="rounded-none" />
-            <Textarea placeholder="Description (optional)" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="rounded-none min-h-[60px]" />
+            
+            {/* Main image */}
+            <div className="space-y-2">
+              <label className="text-sm text-muted-foreground">Main Image URL</label>
+              <Input placeholder="https://..." value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="rounded-none" />
+              {form.image && (
+                <img src={form.image} alt="Preview" className="w-20 h-20 object-cover border border-border" />
+              )}
+            </div>
+
+            {/* Additional images */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-sm text-muted-foreground">Additional Images</label>
+                <Button type="button" variant="outline" size="sm" onClick={addImageUrl} className="rounded-none text-xs h-7">
+                  + Add Image
+                </Button>
+              </div>
+              {form.images.map((img, i) => (
+                <div key={i} className="flex gap-2 items-center">
+                  <Input
+                    placeholder={`Image URL ${i + 1}`}
+                    value={img}
+                    onChange={(e) => updateImageUrl(i, e.target.value)}
+                    className="rounded-none flex-1"
+                  />
+                  {img && <img src={img} alt="" className="w-8 h-8 object-cover border border-border" />}
+                  <Button type="button" variant="ghost" size="icon" onClick={() => removeImageUrl(i)} className="h-8 w-8 text-destructive">
+                    <X className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+
+            <Textarea placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="rounded-none min-h-[80px]" />
+            
+            <Input placeholder="Markaz URL (optional)" value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} className="rounded-none" />
+
             <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
-              <input type="checkbox" checked={form.isNew} onChange={(e) => setForm({ ...form, isNew: e.target.checked })} className="rounded" />
+              <input type="checkbox" checked={form.is_new} onChange={(e) => setForm({ ...form, is_new: e.target.checked })} className="rounded" />
               Mark as New Arrival
             </label>
             <Button onClick={handleSave} className="w-full rounded-none font-light" disabled={!form.name || !form.category || !form.price}>

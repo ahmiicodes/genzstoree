@@ -1,10 +1,15 @@
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Pagination from "./Pagination";
-import { getProducts } from "@/lib/productStore";
+import { getProducts, type Product } from "@/lib/productStore";
 
 const ProductGrid = () => {
-  const products = getProducts();
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    getProducts().then(setProducts);
+  }, []);
 
   return (
     <section className="w-full px-6 mb-16">
@@ -24,7 +29,7 @@ const ProductGrid = () => {
                     <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">No Image</div>
                   )}
                   <div className="absolute inset-0 bg-black/[0.03]"></div>
-                  {product.isNew && (
+                  {product.is_new && (
                     <div className="absolute top-2 left-2 px-2 py-1 text-xs font-medium text-white bg-foreground">
                       NEW
                     </div>
@@ -42,7 +47,7 @@ const ProductGrid = () => {
           </Link>
         ))}
       </div>
-      <Pagination />
+      {products.length > 0 && <Pagination />}
     </section>
   );
 };

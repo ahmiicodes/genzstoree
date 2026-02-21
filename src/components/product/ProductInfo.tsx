@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,11 +9,18 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
-import { getProductById } from "@/lib/productStore";
+import { getProductById, type Product } from "@/lib/productStore";
 
 const ProductInfo = () => {
   const { productId } = useParams();
-  const product = getProductById(Number(productId));
+  const [product, setProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    if (productId) {
+      getProductById(productId).then(setProduct);
+    }
+  }, [productId]);
+
   const whatsappNumber = "923000000000";
   const productName = product?.name || "Product";
   const productPrice = product?.price || "";
