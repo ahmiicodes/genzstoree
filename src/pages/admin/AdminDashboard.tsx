@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,7 +28,7 @@ import {
 import {
   Plus, Pencil, Trash2, LogOut, Search, Link, Loader2, X,
   Upload, Download, Package, Tag, AlertTriangle, CheckCircle2,
-  Image as ImageIcon, LayoutGrid, List, Eye
+  Image as ImageIcon, LayoutGrid, List, Eye, Video, FileUp
 } from "lucide-react";
 import {
   getProducts,
@@ -40,6 +40,7 @@ import {
   deleteAllProducts,
   scrapeMarkazProduct,
   checkIsAdmin,
+  uploadProductMedia,
   categories,
   type Product,
 } from "@/lib/productStore";
@@ -48,7 +49,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const emptyForm = {
   name: "", category: "", price: "", image: "", images: [] as string[],
-  description: "", is_new: false, markaz_url: "",
+  videos: [] as string[], description: "", is_new: false, markaz_url: "",
 };
 
 const AdminDashboard = () => {
@@ -134,6 +135,7 @@ const AdminDashboard = () => {
     setForm({
       name: p.name, category: p.category, price: p.price,
       image: p.image || "", images: p.images || [],
+      videos: (p as any).videos || [],
       description: p.description || "", is_new: p.is_new || false,
       markaz_url: p.markaz_url || "",
     });
@@ -188,7 +190,8 @@ const AdminDashboard = () => {
         setForm({
           name: product.name || "", category: product.category || "",
           price: product.price || "", image: product.image || "",
-          images: product.images || [], description: product.description || "",
+          images: product.images || [], videos: [],
+          description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
         });
         setCloneDialogOpen(false);
@@ -235,6 +238,7 @@ const AdminDashboard = () => {
           price: cols[priceIdx]?.trim() || 'Rs. 0',
           image: cols[imgIdx]?.trim() || '',
           images: cols[imgIdx]?.trim() ? [cols[imgIdx].trim()] : [],
+          videos: [],
           description: cols[descIdx]?.trim() || '',
           is_new: true,
           markaz_url: '',
@@ -537,66 +541,7 @@ const AdminDashboard = () => {
             <DialogTitle>{editingId ? "Edit Product" : "Add Product"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Product Name *</label>
-              <Input placeholder="Product name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-none" />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Category *</label>
-                <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                  <SelectTrigger className="rounded-none"><SelectValue placeholder="Category" /></SelectTrigger>
-                  <SelectContent>
-                    {categories.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Price *</label>
-                <Input placeholder="Rs. 2,499" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="rounded-none" />
-              </div>
-            </div>
-
-            {/* Images */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs text-muted-foreground">Product Images</label>
-                <Button type="button" variant="outline" size="sm" onClick={addImageUrl} className="rounded-none text-xs h-7 gap-1">
-                  <Plus className="w-3 h-3" /> Add Image
-                </Button>
-              </div>
-              {/* Main image */}
-              <div className="flex gap-2 items-center">
-                <Input placeholder="Main image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="rounded-none flex-1" />
-              </div>
-              {/* Image previews */}
-              {(form.images.length > 0 || form.image) && (
-                <div className="flex gap-2 flex-wrap">
-                  {form.image && <img src={form.image} alt="Main" className="w-16 h-16 object-cover border-2 border-primary" />}
-                  {form.images.filter(img => img && img !== form.image).map((img, i) => (
-                    <img key={i} src={img} alt="" className="w-16 h-16 object-cover border border-border" />
-                  ))}
-                </div>
-              )}
-              {/* Additional images */}
-              {form.images.map((img, i) => (
-                <div key={i} className="flex gap-2 items-center">
-                  <Input placeholder={`Image URL ${i + 1}`} value={img} onChange={(e) => updateImageUrl(i, e.target.value)} className="rounded-none flex-1 text-xs" />
-                  <Button type="button" variant="ghost" size="icon" onClick={() => removeImageUrl(i)} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Description</label>
-              <Textarea placeholder="Product description..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="rounded-none min-h-[80px]" />
-            </div>
-            <Input placeholder="Markaz URL (optional)" value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} className="rounded-none text-xs" />
-
-            <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <Checkbox checked={form.is_new} onCheckedChange={(v) => setForm({ ...form, is_new: !!v })} />
-              Mark as New Arrival
-            </label>
+            <MediaUploadForm form={form} setForm={setForm} addImageUrl={addImageUrl} updateImageUrl={updateImageUrl} removeImageUrl={removeImageUrl} />
             <Button onClick={handleSave} className="w-full rounded-none" disabled={!form.name || !form.category || !form.price}>
               {editingId ? "Update" : "Add"} Product
             </Button>
@@ -670,6 +615,158 @@ const AdminDashboard = () => {
           </div>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+};
+
+// Media Upload Form Component
+type FormType = typeof emptyForm;
+
+const MediaUploadForm = ({
+  form, setForm, addImageUrl, updateImageUrl, removeImageUrl
+}: {
+  form: FormType;
+  setForm: (f: FormType) => void;
+  addImageUrl: () => void;
+  updateImageUrl: (i: number, v: string) => void;
+  removeImageUrl: (i: number) => void;
+}) => {
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const handleFileUpload = async (files: FileList | null, type: 'images' | 'videos') => {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    const urls: string[] = [];
+    for (const file of Array.from(files)) {
+      const folder = type === 'images' ? 'images' : 'videos';
+      const url = await uploadProductMedia(file, folder);
+      if (url) urls.push(url);
+    }
+    if (type === 'images') {
+      const newImages = [...form.images, ...urls];
+      setForm({ ...form, images: newImages, image: newImages[0] || form.image });
+    } else {
+      setForm({ ...form, videos: [...form.videos, ...urls] });
+    }
+    setUploading(false);
+  };
+
+  const addVideoUrl = () => setForm({ ...form, videos: [...form.videos, ""] });
+  const updateVideoUrl = (i: number, v: string) => {
+    const vids = [...form.videos]; vids[i] = v;
+    setForm({ ...form, videos: vids });
+  };
+  const removeVideoUrl = (i: number) => {
+    setForm({ ...form, videos: form.videos.filter((_, idx) => idx !== i) });
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <label className="text-xs text-muted-foreground mb-1 block">Product Name *</label>
+        <Input placeholder="Product name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-none" />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Category *</label>
+          <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
+            <SelectTrigger className="rounded-none"><SelectValue placeholder="Category" /></SelectTrigger>
+            <SelectContent>
+              {categories.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Price *</label>
+          <Input placeholder="Rs. 2,499" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="rounded-none" />
+        </div>
+      </div>
+
+      {/* Images Section */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs text-muted-foreground flex items-center gap-1"><ImageIcon className="w-3 h-3" /> Product Images</label>
+          <div className="flex gap-1">
+            <Button type="button" variant="outline" size="sm" onClick={() => imageInputRef.current?.click()} className="rounded-none text-xs h-7 gap-1" disabled={uploading}>
+              <FileUp className="w-3 h-3" /> Upload
+            </Button>
+            <Button type="button" variant="outline" size="sm" onClick={addImageUrl} className="rounded-none text-xs h-7 gap-1">
+              <Plus className="w-3 h-3" /> URL
+            </Button>
+          </div>
+          <input ref={imageInputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => handleFileUpload(e.target.files, 'images')} />
+        </div>
+        {/* Main image URL */}
+        <div className="flex gap-2 items-center">
+          <Input placeholder="Main image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="rounded-none flex-1" />
+        </div>
+        {/* Image previews */}
+        {(form.images.length > 0 || form.image) && (
+          <div className="flex gap-2 flex-wrap">
+            {form.image && <img src={form.image} alt="Main" className="w-16 h-16 object-cover border-2 border-primary" />}
+            {form.images.filter(img => img && img !== form.image).map((img, i) => (
+              <img key={i} src={img} alt="" className="w-16 h-16 object-cover border border-border" />
+            ))}
+          </div>
+        )}
+        {/* Additional image URLs */}
+        {form.images.map((img, i) => (
+          <div key={i} className="flex gap-2 items-center">
+            <Input placeholder={`Image URL ${i + 1}`} value={img} onChange={(e) => updateImageUrl(i, e.target.value)} className="rounded-none flex-1 text-xs" />
+            <Button type="button" variant="ghost" size="icon" onClick={() => removeImageUrl(i)} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
+          </div>
+        ))}
+        {uploading && <p className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</p>}
+      </div>
+
+      {/* Videos Section */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs text-muted-foreground flex items-center gap-1"><Video className="w-3 h-3" /> Product Videos</label>
+          <div className="flex gap-1">
+            <Button type="button" variant="outline" size="sm" onClick={() => videoInputRef.current?.click()} className="rounded-none text-xs h-7 gap-1" disabled={uploading}>
+              <FileUp className="w-3 h-3" /> Upload
+            </Button>
+            <Button type="button" variant="outline" size="sm" onClick={addVideoUrl} className="rounded-none text-xs h-7 gap-1">
+              <Plus className="w-3 h-3" /> URL
+            </Button>
+          </div>
+          <input ref={videoInputRef} type="file" accept="video/*" multiple className="hidden" onChange={(e) => handleFileUpload(e.target.files, 'videos')} />
+        </div>
+        {/* Video previews */}
+        {form.videos.filter(v => v).length > 0 && (
+          <div className="flex gap-2 flex-wrap">
+            {form.videos.filter(v => v).map((vid, i) => (
+              <div key={i} className="relative w-24 h-16 bg-muted border border-border overflow-hidden">
+                <video src={vid} className="w-full h-full object-cover" muted />
+                <div className="absolute inset-0 flex items-center justify-center bg-background/40">
+                  <Video className="w-4 h-4 text-foreground" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {/* Video URLs */}
+        {form.videos.map((vid, i) => (
+          <div key={i} className="flex gap-2 items-center">
+            <Input placeholder={`Video URL ${i + 1}`} value={vid} onChange={(e) => updateVideoUrl(i, e.target.value)} className="rounded-none flex-1 text-xs" />
+            <Button type="button" variant="ghost" size="icon" onClick={() => removeVideoUrl(i)} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <label className="text-xs text-muted-foreground mb-1 block">Description</label>
+        <Textarea placeholder="Product description..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="rounded-none min-h-[80px]" />
+      </div>
+      <Input placeholder="Markaz URL (optional)" value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} className="rounded-none text-xs" />
+
+      <label className="flex items-center gap-2 text-sm cursor-pointer">
+        <Checkbox checked={form.is_new} onCheckedChange={(v) => setForm({ ...form, is_new: !!v })} />
+        Mark as New Arrival
+      </label>
     </div>
   );
 };

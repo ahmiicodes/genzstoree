@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ImageZoom from "./ImageZoom";
 import { getProductById, type Product } from "@/lib/productStore";
+import { Play } from "lucide-react";
 
 const ProductImageGallery = () => {
   const { productId } = useParams();
@@ -19,6 +20,7 @@ const ProductImageGallery = () => {
   }, [productId]);
 
   const images = product?.images?.length ? product.images : product?.image ? [product.image] : [];
+  const videos = product?.videos?.filter(v => v) || [];
 
   const nextImage = () => {
     if (images.length > 0) setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -43,10 +45,10 @@ const ProductImageGallery = () => {
     touchEndX.current = null;
   };
 
-  if (images.length === 0) {
+  if (images.length === 0 && videos.length === 0) {
     return (
       <div className="w-full aspect-square bg-muted flex items-center justify-center text-muted-foreground">
-        No images available
+        No media available
       </div>
     );
   }
@@ -59,6 +61,11 @@ const ProductImageGallery = () => {
           {images.map((image, index) => (
             <div key={index} className="w-full aspect-square overflow-hidden cursor-pointer group" onClick={() => handleImageClick(index)}>
               <img src={image} alt={`Product view ${index + 1}`} className="w-full h-full object-cover transition-transform duration-700 ease-luxury group-hover:scale-105" />
+            </div>
+          ))}
+          {videos.map((video, index) => (
+            <div key={`vid-${index}`} className="w-full aspect-video overflow-hidden relative">
+              <video src={video} controls className="w-full h-full object-cover" preload="metadata" />
             </div>
           ))}
         </div>
@@ -78,6 +85,16 @@ const ProductImageGallery = () => {
             </div>
           )}
         </div>
+        {/* Mobile videos */}
+        {videos.length > 0 && (
+          <div className="mt-4 space-y-3">
+            {videos.map((video, index) => (
+              <div key={`vid-m-${index}`} className="w-full aspect-video overflow-hidden">
+                <video src={video} controls className="w-full h-full object-cover" preload="metadata" />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <ImageZoom images={images} initialIndex={zoomInitialIndex} isOpen={isZoomOpen} onClose={() => setIsZoomOpen(false)} />
