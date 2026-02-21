@@ -1,0 +1,110 @@
+import Header from "../../components/header/Header";
+import Footer from "../../components/footer/Footer";
+import PageHeader from "../../components/about/PageHeader";
+import ContentSection from "../../components/about/ContentSection";
+import AboutSidebar from "../../components/about/AboutSidebar";
+
+const ReturnPolicy = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      
+      <div className="flex">
+        <div className="hidden lg:block">
+          <AboutSidebar />
+        </div>
+        
+        <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
+          <PageHeader 
+            title="Return & Exchange Policy" 
+            subtitle="Your satisfaction is our priority"
+          />
+          
+          <ContentSection title="Return Policy">
+            <div className="space-y-8">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                At Ahmiicart, we want you to be completely happy with your purchase. If something isn't right, we're here to help.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4 p-6 border border-border rounded-lg">
+                  <h3 className="text-lg font-light text-foreground">7-Day Return Window</h3>
+                  <p className="text-muted-foreground">
+                    You can request a return or exchange within 7 days of receiving your order. Contact us on WhatsApp with your order details and photos of the product.
+                  </p>
+                </div>
+                <div className="space-y-4 p-6 border border-border rounded-lg">
+                  <h3 className="text-lg font-light text-foreground">Damaged / Wrong Items</h3>
+                  <p className="text-muted-foreground">
+                    If you receive a damaged, defective, or wrong item, contact us immediately on WhatsApp. We'll arrange a free replacement or full refund.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ContentSection>
+
+          <ContentSection title="How to Return">
+            <div className="space-y-6">
+              <div className="grid md:grid-cols-3 gap-8">
+                <div className="space-y-3 text-center">
+                  <div className="text-3xl">📱</div>
+                  <h4 className="text-lg font-light text-foreground">Step 1</h4>
+                  <p className="text-muted-foreground text-sm">
+                    Contact us on WhatsApp at +92 300 000 0000 with your order ID and photos
+                  </p>
+                </div>
+                <div className="space-y-3 text-center">
+                  <div className="text-3xl">📦</div>
+                  <h4 className="text-lg font-light text-foreground">Step 2</h4>
+                  <p className="text-muted-foreground text-sm">
+                    Pack the item in its original packaging and hand it to the courier when they arrive
+                  </p>
+                </div>
+                <div className="space-y-3 text-center">
+                  <div className="text-3xl">✅</div>
+                  <h4 className="text-lg font-light text-foreground">Step 3</h4>
+                  <p className="text-muted-foreground text-sm">
+                    Once we receive and inspect the item, we'll send a replacement or process a refund within 3-5 days
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ContentSection>
+
+          <ContentSection title="Non-Returnable Items">
+            <div className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                The following items cannot be returned or exchanged:
+              </p>
+              <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                <li>Used, worn, washed, or altered products</li>
+                <li>Perfumes and beauty products (once opened/sealed broken)</li>
+                <li>Undergarments and intimate wear</li>
+                <li>Items returned after 7 days</li>
+                <li>Items without original packaging or tags</li>
+              </ul>
+            </div>
+          </ContentSection>
+
+          <ContentSection title="Need Help?">
+            <div className="bg-muted/10 rounded-lg p-8">
+              <h3 className="text-xl font-light text-foreground mb-4">Have a question about returns?</h3>
+              <p className="text-muted-foreground mb-6">
+                Our customer care team is available on WhatsApp to help you with any return or exchange queries. We respond within minutes during business hours.
+              </p>
+              <a href="https://wa.me/923000000000?text=Hi!%20I%20need%20help%20with%20a%20return." target="_blank" rel="noopener noreferrer">
+                <button className="bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
+                  Contact Us on WhatsApp
+                </button>
+              </a>
+            </div>
+          </ContentSection>
+        </main>
+      </div>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default ReturnPolicy;

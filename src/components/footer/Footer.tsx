@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="text-center mb-12">
           <span className="font-display text-2xl font-semibold gold-shimmer">Ahmiicart</span>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
-            Pakistan's premium marketplace — curated deals on fashion, beauty, electronics & more.
+            Pakistan's premium marketplace — curated deals on fashion, beauty, electronics & more. Cash on Delivery all over Pakistan.
           </p>
           <div className="luxury-divider mt-6" />
         </div>
@@ -19,10 +19,11 @@ const Footer = () => {
             <h4 className="text-gold text-xs tracking-[0.2em] uppercase font-light mb-4">Contact</h4>
             <div className="space-y-3 text-sm font-light text-muted-foreground">
               <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">
-                +92 300 000 0000
+                WhatsApp: +92 300 000 0000
               </a>
               <p>support@ahmiicart.pk</p>
-              <p>Cash on Delivery Available</p>
+              <p>Mon–Sat: 10AM – 8PM (PKT)</p>
+              <p className="text-gold font-medium">Cash on Delivery Available</p>
             </div>
           </div>
 
@@ -30,9 +31,9 @@ const Footer = () => {
           <div>
             <h4 className="text-gold text-xs tracking-[0.2em] uppercase font-light mb-4">Shop</h4>
             <ul className="space-y-2">
-              {["Electronics", "Fashion", "Beauty", "Home & Kitchen", "Kids & Baby"].map((item) => (
+              {["Women's Unstitched", "Perfumes", "Jewellery", "Beauty", "Men's Clothing"].map((item) => (
                 <li key={item}>
-                  <Link to={`/category/${item.toLowerCase().replace(/\s+&\s+/g, '-')}`} className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
+                  <Link to={`/category/${item.toLowerCase().replace(/[']\s*/g, '').replace(/\s+/g, '-')}`} className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
                     {item}
                   </Link>
                 </li>
@@ -48,6 +49,7 @@ const Footer = () => {
                 { label: "Customer Care", to: "/about/customer-care" },
                 { label: "Delivery Info", to: "/about/delivery-info" },
                 { label: "Return Policy", to: "/about/return-policy" },
+                { label: "Our Story", to: "/about/our-story" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link to={item.to} className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
@@ -69,7 +71,12 @@ const Footer = () => {
               </li>
               <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">Instagram</a></li>
               <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">Facebook</a></li>
+              <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">TikTok</a></li>
             </ul>
+            <div className="mt-4 p-3 border border-gold/20 rounded">
+              <p className="text-xs text-gold font-medium">💳 Payment</p>
+              <p className="text-xs text-muted-foreground mt-1">Cash on Delivery (COD) — Pay when you receive your order</p>
+            </div>
           </div>
         </div>
       </div>
@@ -77,7 +84,7 @@ const Footer = () => {
       <div className="border-t border-border/50 -mx-6 px-6 pt-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs font-light text-muted-foreground mb-1 md:mb-0">
-            © 2025 Ahmiicart. All rights reserved.
+            © 2025 Ahmiicart. All rights reserved. Delivering across Pakistan 🇵🇰
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Privacy Policy</Link>

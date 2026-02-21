@@ -21,111 +21,113 @@ const CustomerCare = () => {
         <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
         <PageHeader 
           title="Customer Care" 
-          subtitle="We're here to help you with all your jewelry needs"
+          subtitle="We're here to help you with your shopping experience"
         />
         
-        <ContentSection title="Contact Information">
+        <ContentSection title="Contact Us">
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">Phone</h3>
-              <p className="text-muted-foreground">+1 (555) 123-4567</p>
-              <p className="text-sm text-muted-foreground">Mon-Fri: 9AM-6PM EST<br />Sat: 10AM-4PM EST</p>
+              <h3 className="text-lg font-light text-foreground">WhatsApp</h3>
+              <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">+92 300 000 0000</a>
+              <p className="text-sm text-muted-foreground">Mon–Sat: 10AM – 8PM (PKT)<br />Response within minutes</p>
             </div>
             <div className="space-y-4">
               <h3 className="text-lg font-light text-foreground">Email</h3>
-              <p className="text-muted-foreground">care@lineajewelry.com</p>
+              <p className="text-muted-foreground">support@ahmiicart.pk</p>
               <p className="text-sm text-muted-foreground">Response within 24 hours</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">Live Chat</h3>
-              <Button variant="outline" className="rounded-none">
-                Start Chat
-              </Button>
-              <p className="text-sm text-muted-foreground">Available during business hours</p>
+              <h3 className="text-lg font-light text-foreground">Order via WhatsApp</h3>
+              <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="rounded-none">
+                  Chat Now
+                </Button>
+              </a>
+              <p className="text-sm text-muted-foreground">Fastest way to reach us</p>
             </div>
           </div>
         </ContentSection>
 
         <ContentSection title="Frequently Asked Questions">
           <Accordion type="single" collapsible className="space-y-4">
-            <AccordionItem value="shipping" className="border border-border rounded-lg px-6">
+            <AccordionItem value="cod" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                What are your shipping options and timeframes?
+                How does Cash on Delivery (COD) work?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We offer free standard shipping (3-5 business days) on orders over $500. Express shipping (1-2 business days) is available for $25. All orders are fully insured and require signature confirmation.
+                Simply place your order via WhatsApp. We'll confirm your order and ship it to your address. You pay the delivery person in cash when you receive your package. No upfront payment or credit card required.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="shipping" className="border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                What are your delivery timeframes?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We deliver across all of Pakistan within 3-5 business days. Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad) usually receive orders within 2-3 days. Remote areas may take 5-7 days.
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="returns" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                What is your return and exchange policy?
+                What is your return policy?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We offer a 30-day return policy for unworn items in original condition. Custom and engraved pieces are final sale. Returns are free with our prepaid return label.
+                We offer a 7-day return/exchange policy. If you receive a damaged or wrong product, contact us on WhatsApp immediately with photos. We'll arrange a replacement or refund. Items must be unused and in original packaging.
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="warranty" className="border border-border rounded-lg px-6">
+            <AccordionItem value="order" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                What warranty do you offer on your jewelry?
+                How do I place an order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                All LINEA jewelry comes with a lifetime warranty against manufacturing defects. This includes free repairs for normal wear and tear, stone tightening, and professional cleaning.
+                Browse our products, click the "Order on WhatsApp" button on any product page, and send us a message. Share your name, address, and phone number, and we'll confirm your order instantly.
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="sizing" className="border border-border rounded-lg px-6">
+            <AccordionItem value="tracking" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                Can I resize my jewelry after purchase?
+                Can I track my order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Yes, we offer free ring resizing within 60 days of purchase (up to 2 sizes). Additional resizing is available for a service fee. Some designs cannot be resized due to their construction.
+                Yes! Once your order is shipped, we'll share a tracking number and courier details on WhatsApp. You can track your parcel in real-time through the courier's website.
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="care" className="border border-border rounded-lg px-6">
+            <AccordionItem value="areas" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                How should I care for my LINEA jewelry?
+                Which areas do you deliver to?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Store pieces separately in soft pouches, avoid contact with chemicals and cosmetics, and clean gently with a soft cloth. We recommend professional cleaning every 6-12 months.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="authentication" className="border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-left hover:no-underline">
-                How can I verify the authenticity of my jewelry?
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Every LINEA piece comes with a certificate of authenticity and is hallmarked. You can verify authenticity on our website using your unique piece number or contact our customer care team.
+                We deliver to all cities and towns across Pakistan including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, and all other areas covered by courier services.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         </ContentSection>
 
-        <ContentSection title="Contact Form">
+        <ContentSection title="Send Us a Message">
           <div>
             <form className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-light text-foreground">First Name</label>
-                  <Input className="rounded-none" placeholder="Enter your first name" />
+                  <label className="text-sm font-light text-foreground">Full Name</label>
+                  <Input className="rounded-none" placeholder="Enter your full name" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-light text-foreground">Last Name</label>
-                  <Input className="rounded-none" placeholder="Enter your last name" />
+                  <label className="text-sm font-light text-foreground">Phone Number</label>
+                  <Input className="rounded-none" placeholder="+92 3XX XXXXXXX" />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-light text-foreground">Email</label>
+                <label className="text-sm font-light text-foreground">Email (Optional)</label>
                 <Input type="email" className="rounded-none" placeholder="Enter your email" />
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-light text-foreground">Order Number (Optional)</label>
-                <Input className="rounded-none" placeholder="Enter your order number if applicable" />
+                <label className="text-sm font-light text-foreground">Order ID (Optional)</label>
+                <Input className="rounded-none" placeholder="Enter your order ID if applicable" />
               </div>
               
               <div className="space-y-2">
