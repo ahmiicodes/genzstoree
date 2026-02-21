@@ -17,7 +17,7 @@ const EditorialSection = () => {
           </p>
           <div className="space-y-3 text-sm font-light text-foreground/70">
             {[
-              "Cash on Delivery available nationwide",
+              "Cash on Delivery available all over Pakistan",
               "Order easily via WhatsApp",
               "Delivery across all major cities",
               "Best prices guaranteed",
