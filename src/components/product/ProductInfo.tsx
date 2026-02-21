@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Breadcrumb,
@@ -8,11 +8,16 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
+import { getProductById } from "@/lib/productStore";
 
 const ProductInfo = () => {
+  const { productId } = useParams();
+  const product = getProductById(Number(productId));
   const whatsappNumber = "923000000000";
-  const productName = "Wireless Earbuds Pro";
-  const productPrice = "Rs. 2,499";
+  const productName = product?.name || "Product";
+  const productPrice = product?.price || "";
+  const productCategory = product?.category || "Shop";
+  const productDescription = product?.description || "High quality product with premium features.";
   const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details.`);
 
   return (
@@ -29,7 +34,7 @@ const ProductInfo = () => {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link to="/category/electronics">Electronics</Link>
+                <Link to={`/category/${productCategory.toLowerCase()}`}>{productCategory}</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
@@ -44,7 +49,7 @@ const ProductInfo = () => {
       <div className="space-y-2">
         <div className="flex justify-between items-start">
           <div>
-            <p className="text-sm font-light text-muted-foreground mb-1">Electronics</p>
+            <p className="text-sm font-light text-muted-foreground mb-1">{productCategory}</p>
             <h1 className="text-2xl md:text-3xl font-light text-foreground">{productName}</h1>
           </div>
           <div className="text-right">
@@ -57,7 +62,7 @@ const ProductInfo = () => {
       <div className="space-y-4 py-4 border-b border-border">
         <div className="space-y-2">
           <h3 className="text-sm font-light text-foreground">Description</h3>
-          <p className="text-sm font-light text-muted-foreground">High quality wireless earbuds with noise cancellation, long battery life, and premium sound quality.</p>
+          <p className="text-sm font-light text-muted-foreground">{productDescription}</p>
         </div>
 
         <div className="space-y-2">
