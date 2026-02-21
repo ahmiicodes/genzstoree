@@ -12,30 +12,29 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const popularSearches = [
-    "Wireless Earbuds",
-    "Women Kurta",
-    "Skincare Serum",
-    "Kitchen Gadgets",
-    "Phone Cases",
-    "Baby Toys"
+    "Eid Suits",
+    "Perfumes",
+    "Jewellery",
+    "Skincare",
+    "Men's Track Suits",
+    "Eid Gifts"
   ];
 
   const navItems = [
     {
-      name: "Shop",
+      name: "Eid Collection",
       href: "/category/shop",
       submenuItems: [
-        "Electronics",
-        "Fashion",
+        "Women's Unstitched",
+        "Perfumes",
+        "Jewellery",
         "Beauty",
-        "Home & Kitchen",
-        "Mobile Accessories",
-        "Kids & Baby",
-        "Health & Fitness"
+        "Men's Clothing",
+        "Home & Gifts"
       ],
       images: [
-        { src: catElectronics, alt: "Electronics", label: "Electronics" },
-        { src: catFashion, alt: "Fashion", label: "Fashion" }
+        { src: catFashion, alt: "Eid Suits", label: "Women's Unstitched" },
+        { src: catBeauty, alt: "Beauty", label: "Beauty" }
       ]
     },
     {
@@ -44,13 +43,13 @@ const Navigation = () => {
       submenuItems: [
         "Best Sellers",
         "New Arrivals",
-        "Flash Deals",
         "Under Rs. 1,000",
-        "Top Rated"
+        "Eid Special",
+        "Gift Sets"
       ],
       images: [
-        { src: catBeauty, alt: "Beauty Products", label: "Beauty" },
-        { src: catHome, alt: "Home & Kitchen", label: "Home & Kitchen" }
+        { src: catElectronics, alt: "Trending", label: "Perfumes" },
+        { src: catHome, alt: "Home & Gifts", label: "Home & Gifts" }
       ]
     },
     {
