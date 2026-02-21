@@ -2,7 +2,6 @@ import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import PageHeader from "../../components/about/PageHeader";
 import ContentSection from "../../components/about/ContentSection";
-import ImageTextBlock from "../../components/about/ImageTextBlock";
 import AboutSidebar from "../../components/about/AboutSidebar";
 
 const OurStory = () => {
@@ -18,54 +17,56 @@ const OurStory = () => {
         <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
           <PageHeader 
             title="Our Story" 
-            subtitle="A journey of passion, craftsmanship, and timeless elegance"
+            subtitle="Bringing Pakistan's best products to your doorstep"
           />
           
           <ContentSection>
-            <ImageTextBlock
-              image="/founders.png"
-              imageAlt="Company founders"
-              title="Founded on Passion"
-              content="LINEA Jewelry was born from a shared vision of creating timeless pieces that transcend fleeting trends. Our founders, united by their passion for exceptional craftsmanship and sustainable practices, established the brand with a commitment to creating jewelry that tells a story - your story."
-              imagePosition="left"
-            />
+            <div className="space-y-6">
+              <h3 className="text-xl font-light text-foreground">Who We Are</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Ahmiicart was born from a simple idea — make it easier for Pakistanis to shop trending, high-quality products without the hassle. We curate the best deals from top Pakistani marketplaces and deliver them straight to your door with Cash on Delivery across all of Pakistan.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Whether you're looking for elegant unstitched suits, premium perfumes, stylish jewellery, or the latest beauty products — Ahmiicart brings it all together in one place. Just browse, pick your favorites, and order via WhatsApp. It's that simple.
+              </p>
+            </div>
           </ContentSection>
 
-          <ContentSection title="Our Heritage">
+          <ContentSection title="Why Choose Ahmiicart?">
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">Traditional Craftsmanship</h3>
+                <h3 className="text-xl font-light text-foreground">Cash on Delivery</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Every piece in our collection is meticulously handcrafted by skilled artisans who have honed their craft over generations. We honor traditional techniques while embracing modern innovation, ensuring each piece meets our exacting standards for quality and beauty.
+                  We understand trust matters. That's why we offer Cash on Delivery (COD) across all cities and towns in Pakistan. Pay only when your order arrives at your doorstep — no upfront payment needed.
                 </p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">Sustainable Future</h3>
+                <h3 className="text-xl font-light text-foreground">WhatsApp Ordering</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  We believe luxury and sustainability can coexist beautifully. Our commitment to ethical sourcing, recycled materials, and responsible manufacturing practices ensures that every piece you wear contributes to a more sustainable future.
+                  No complicated checkout forms. Simply tap the WhatsApp button on any product, confirm your order details, and we handle the rest. Fast, personal, and hassle-free shopping experience.
                 </p>
               </div>
             </div>
           </ContentSection>
 
-          <ContentSection title="Our Values">
+          <ContentSection title="Our Promise">
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-4">
-                <h3 className="text-lg font-light text-foreground">Excellence</h3>
+                <h3 className="text-lg font-light text-foreground">🇵🇰 Nationwide Delivery</h3>
                 <p className="text-muted-foreground">
-                  We pursue perfection in every detail, from the initial design concept to the final polish.
+                  We deliver to every city, town, and village across Pakistan within 3-5 business days.
                 </p>
               </div>
               <div className="space-y-4">
-                <h3 className="text-lg font-light text-foreground">Authenticity</h3>
+                <h3 className="text-lg font-light text-foreground">💯 Quality Guaranteed</h3>
                 <p className="text-muted-foreground">
-                  Each piece reflects genuine craftsmanship and tells an authentic story of artistry and care.
+                  Every product is hand-picked and quality-checked before shipping. If you're not satisfied, we'll make it right.
                 </p>
               </div>
               <div className="space-y-4">
-                <h3 className="text-lg font-light text-foreground">Innovation</h3>
+                <h3 className="text-lg font-light text-foreground">💬 Personal Service</h3>
                 <p className="text-muted-foreground">
-                  We continuously evolve our designs and techniques while honoring timeless aesthetic principles.
+                  Our team is available on WhatsApp to answer questions, help you choose, and track your orders in real-time.
                 </p>
               </div>
             </div>

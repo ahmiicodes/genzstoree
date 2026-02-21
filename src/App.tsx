@@ -11,6 +11,8 @@ import ProductDetail from "./pages/ProductDetail";
 import NotFound from "./pages/NotFound";
 import OurStory from "./pages/about/OurStory";
 import CustomerCare from "./pages/about/CustomerCare";
+import DeliveryInfo from "./pages/about/DeliveryInfo";
+import ReturnPolicy from "./pages/about/ReturnPolicy";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -32,6 +34,8 @@ const App = () => (
             <Route path="/product/:productId" element={<ProductDetail />} />
             <Route path="/about/our-story" element={<OurStory />} />
             <Route path="/about/customer-care" element={<CustomerCare />} />
+            <Route path="/about/delivery-info" element={<DeliveryInfo />} />
+            <Route path="/about/return-policy" element={<ReturnPolicy />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/admin" element={<AdminLogin />} />

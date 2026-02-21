@@ -4,9 +4,9 @@ const StatusBar = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const usps = [
-    "Free shipping over €50",
-    "365 days warranty",
-    "+100,000 happy customers"
+    "🚚 Cash on Delivery — All Over Pakistan",
+    "📦 3-5 Days Nationwide Delivery",
+    "💯 100% Original Products Guaranteed"
   ];
 
   useEffect(() => {
