@@ -14,7 +14,7 @@ const OneThirdTwoThirdsSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-1">
           <Link to="/category/beauty" className="group block">
-            <div className="relative w-full h-[500px] lg:h-[700px] img-zoom">
+            <div className="relative w-full h-[500px] lg:h-[700px] img-zoom rounded-2xl overflow-hidden">
               <img src={catBeauty} alt="Beauty & Skincare" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
@@ -30,7 +30,7 @@ const OneThirdTwoThirdsSection = () => {
         </div>
         <div className="lg:col-span-2">
           <Link to="/category/home-kitchen" className="group block">
-            <div className="relative w-full h-[500px] lg:h-[700px] img-zoom">
+            <div className="relative w-full h-[500px] lg:h-[700px] img-zoom rounded-2xl overflow-hidden">
               <img src={catHome} alt="Home & Kitchen" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">

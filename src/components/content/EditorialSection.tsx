@@ -40,7 +40,7 @@ const EditorialSection = () => {
         </div>
 
         <div className="order-first md:order-last">
-          <div className="relative aspect-square img-zoom">
+          <div className="relative aspect-square img-zoom rounded-2xl overflow-hidden">
             <img src={catKids} alt="Kids & Baby products" className="w-full h-full object-cover" />
             <div className="absolute inset-0 border border-gold/10" />
           </div>

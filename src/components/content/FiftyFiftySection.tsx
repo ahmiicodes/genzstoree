@@ -19,7 +19,7 @@ const FiftyFiftySection = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {sections.map((s, i) => (
           <Link key={i} to={s.link} className="group block">
-            <div className="relative aspect-square img-zoom">
+            <div className="relative aspect-square img-zoom rounded-2xl overflow-hidden">
               <img src={s.img} alt={s.title} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-700">
