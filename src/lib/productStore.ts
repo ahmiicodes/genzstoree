@@ -14,7 +14,19 @@ export interface Product {
   updated_at: string;
 }
 
-export const categories = ["Women's Unstitched", "Perfumes", "Jewellery", "Beauty", "Men's Clothing", "Home & Gifts"];
+export const categories = [
+  "Women's Unstitched",
+  "Women's Stitched",
+  "Men's Clothing",
+  "Kids & Baby",
+  "Perfumes",
+  "Jewellery",
+  "Beauty",
+  "Bags & Accessories",
+  "Home & Gifts",
+  "Electronics",
+  "Health & Wellness",
+];
 
 export async function getProducts(): Promise<Product[]> {
   const { data, error } = await supabase
@@ -57,6 +69,18 @@ export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'u
   return data as Product;
 }
 
+export async function addProductsBatch(products: Omit<Product, 'id' | 'created_at' | 'updated_at'>[]): Promise<number> {
+  let inserted = 0;
+  const batchSize = 50;
+  for (let i = 0; i < products.length; i += batchSize) {
+    const batch = products.slice(i, i + batchSize);
+    const { error } = await supabase.from('products').insert(batch);
+    if (!error) inserted += batch.length;
+    else console.error('Batch insert error:', error);
+  }
+  return inserted;
+}
+
 export async function updateProduct(id: string, updates: Partial<Product>): Promise<boolean> {
   const { error } = await supabase
     .from('products')
@@ -78,6 +102,32 @@ export async function deleteProduct(id: string): Promise<boolean> {
   
   if (error) {
     console.error('Error deleting product:', error);
+    return false;
+  }
+  return true;
+}
+
+export async function deleteProductsBatch(ids: string[]): Promise<boolean> {
+  const { error } = await supabase
+    .from('products')
+    .delete()
+    .in('id', ids);
+  
+  if (error) {
+    console.error('Error batch deleting:', error);
+    return false;
+  }
+  return true;
+}
+
+export async function deleteAllProducts(): Promise<boolean> {
+  const { error } = await supabase
+    .from('products')
+    .delete()
+    .neq('id', '00000000-0000-0000-0000-000000000000');
+  
+  if (error) {
+    console.error('Error deleting all:', error);
     return false;
   }
   return true;
