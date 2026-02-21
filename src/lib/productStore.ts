@@ -7,6 +7,7 @@ export interface Product {
   price: string;
   image: string;
   images: string[];
+  videos: string[];
   description: string;
   is_new: boolean;
   markaz_url: string;
@@ -38,7 +39,7 @@ export async function getProducts(): Promise<Product[]> {
     console.error('Error fetching products:', error);
     return [];
   }
-  return (data || []) as Product[];
+  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [] })) as Product[];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -52,13 +53,15 @@ export async function getProductById(id: string): Promise<Product | null> {
     console.error('Error fetching product:', error);
     return null;
   }
-  return data as Product;
+  return { ...data, videos: (data as any).videos || [] } as Product;
 }
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
+  const { videos, ...rest } = product;
+  const insertData = { ...rest, videos: videos || [] };
   const { data, error } = await supabase
     .from('products')
-    .insert(product)
+    .insert(insertData as any)
     .select()
     .single();
   
@@ -72,9 +75,10 @@ export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'u
 export async function addProductsBatch(products: Omit<Product, 'id' | 'created_at' | 'updated_at'>[]): Promise<number> {
   let inserted = 0;
   const batchSize = 50;
-  for (let i = 0; i < products.length; i += batchSize) {
-    const batch = products.slice(i, i + batchSize);
-    const { error } = await supabase.from('products').insert(batch);
+  const mapped = products.map(p => ({ ...p, videos: p.videos || [] }));
+  for (let i = 0; i < mapped.length; i += batchSize) {
+    const batch = mapped.slice(i, i + batchSize);
+    const { error } = await supabase.from('products').insert(batch as any);
     if (!error) inserted += batch.length;
     else console.error('Batch insert error:', error);
   }
@@ -84,7 +88,7 @@ export async function addProductsBatch(products: Omit<Product, 'id' | 'created_a
 export async function updateProduct(id: string, updates: Partial<Product>): Promise<boolean> {
   const { error } = await supabase
     .from('products')
-    .update({ ...updates, updated_at: new Date().toISOString() })
+    .update({ ...updates, updated_at: new Date().toISOString() } as any)
     .eq('id', id);
   
   if (error) {
@@ -157,4 +161,24 @@ export async function checkIsAdmin(): Promise<boolean> {
     .maybeSingle();
 
   return !!data;
+}
+
+export async function uploadProductMedia(file: File, folder: string = 'images'): Promise<string | null> {
+  const ext = file.name.split('.').pop();
+  const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  
+  const { error } = await supabase.storage
+    .from('product-media')
+    .upload(fileName, file, { cacheControl: '3600', upsert: false });
+
+  if (error) {
+    console.error('Upload error:', error);
+    return null;
+  }
+
+  const { data: urlData } = supabase.storage
+    .from('product-media')
+    .getPublicUrl(fileName);
+
+  return urlData.publicUrl;
 }

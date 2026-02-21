@@ -27,6 +27,7 @@ export type Database = {
           name: string
           price: string
           updated_at: string
+          videos: string[] | null
         }
         Insert: {
           category?: string
@@ -40,6 +41,7 @@ export type Database = {
           name: string
           price?: string
           updated_at?: string
+          videos?: string[] | null
         }
         Update: {
           category?: string
@@ -53,6 +55,7 @@ export type Database = {
           name?: string
           price?: string
           updated_at?: string
+          videos?: string[] | null
         }
         Relationships: []
       }
