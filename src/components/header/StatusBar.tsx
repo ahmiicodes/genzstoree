@@ -5,7 +5,7 @@ const StatusBar = () => {
   
   const usps = [
     "🚚 Cash on Delivery — All Over Pakistan",
-    "📦 3-5 Days Nationwide Delivery",
+    "📦 3-5 Days Delivery All Over Pakistan",
     "💯 100% Original Products Guaranteed"
   ];
 

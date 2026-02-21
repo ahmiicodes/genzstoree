@@ -52,7 +52,7 @@ const OurStory = () => {
           <ContentSection title="Our Promise">
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-4">
-                <h3 className="text-lg font-light text-foreground">🇵🇰 Nationwide Delivery</h3>
+                <h3 className="text-lg font-light text-foreground">🇵🇰 Delivery All Over Pakistan</h3>
                 <p className="text-muted-foreground">
                   We deliver to every city, town, and village across Pakistan within 3-5 business days.
                 </p>
