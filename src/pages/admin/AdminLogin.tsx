@@ -36,7 +36,7 @@ const AdminLogin = () => {
         
         const isAdmin = await checkIsAdmin();
         if (isAdmin) {
-          toast({ title: "Account created!", description: "Welcome to Ahmiicart Admin." });
+          toast({ title: "Account created!", description: "Welcome to Gen Z Store Admin." });
           navigate("/admin/dashboard");
         } else {
           await supabase.auth.signOut();
@@ -65,7 +65,7 @@ const AdminLogin = () => {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-light text-foreground">Ahmiicart Admin</h1>
+          <h1 className="text-2xl font-light text-foreground">Gen Z Store Admin</h1>
           <p className="text-sm text-muted-foreground">
             {isSignUp ? "Create your admin account" : "Sign in to manage your store"}
           </p>

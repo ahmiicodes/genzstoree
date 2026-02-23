@@ -3,7 +3,7 @@ import App from "./App.tsx";
 import "./index.css";
 
 // Default to dark theme
-if (!localStorage.getItem("ahmiicart-theme")) {
+if (!localStorage.getItem("genzstore-theme")) {
   document.documentElement.classList.add("dark");
 }
 

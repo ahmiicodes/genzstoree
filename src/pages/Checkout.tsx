@@ -61,7 +61,7 @@ const Checkout = () => {
     setIsProcessing(true);
 
     const orderMessage = encodeURIComponent(
-      `New Order from Ahmiicart!\n\n` +
+      `New Order from Gen Z Store!\n\n` +
       `Customer: ${customerDetails.fullName}\n` +
       `Phone: ${customerDetails.phone}\n` +
       `Address: ${shippingAddress.address}, ${shippingAddress.area}, ${shippingAddress.city}\n\n` +

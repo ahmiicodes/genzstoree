@@ -23,7 +23,7 @@ const ReturnPolicy = () => {
           <ContentSection title="Return Policy">
             <div className="space-y-8">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                At Ahmiicart, we want you to be completely happy with your purchase. If something isn't right, we're here to help.
+                At Gen Z Store, we want you to be completely happy with your purchase. If something isn't right, we're here to help.
               </p>
               
               <div className="grid md:grid-cols-2 gap-8">

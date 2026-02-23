@@ -4,7 +4,7 @@ import Footer from "../components/footer/Footer";
 
 const TermsOfService = () => {
   useEffect(() => {
-    document.title = "Terms of Service - Ahmiicart";
+    document.title = "Terms of Service - Gen Z Store";
   }, []);
 
   return (
@@ -22,14 +22,14 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Agreement to Terms</h2>
               <p className="text-muted-foreground leading-relaxed">
-                By accessing and using the Ahmiicart website and services, you accept and agree to be bound by these Terms of Service. These terms govern your use of our website, products, and ordering services.
+                By accessing and using the Gen Z Store website and services, you accept and agree to be bound by these Terms of Service. These terms govern your use of our website, products, and ordering services.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">How Ordering Works</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Ahmiicart operates as a curated marketplace. Orders are placed via WhatsApp. Here's how it works:
+                Gen Z Store operates as a curated marketplace. Orders are placed via WhatsApp. Here's how it works:
               </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Browse products on our website</li>
@@ -88,7 +88,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Limitation of Liability</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Ahmiicart shall not be liable for any damages arising from the use of our website or products beyond the purchase price of the item. We are not responsible for courier delays, lost packages after delivery confirmation, or product misuse.
+                Gen Z Store shall not be liable for any damages arising from the use of our website or products beyond the purchase price of the item. We are not responsible for courier delays, lost packages after delivery confirmation, or product misuse.
               </p>
             </section>
 
@@ -106,7 +106,7 @@ const TermsOfService = () => {
               </p>
               <div className="mt-4 text-muted-foreground">
                 <p>WhatsApp: +92 300 000 0000</p>
-                <p>Email: support@ahmiicart.pk</p>
+                <p>Email: support@genzstore.pk</p>
               </div>
             </section>
           </div>

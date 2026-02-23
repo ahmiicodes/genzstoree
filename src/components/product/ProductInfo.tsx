@@ -25,7 +25,7 @@ const ProductInfo = () => {
   const productName = product?.name || "Product";
   const productPrice = product?.price || "";
   const productCategory = product?.category || "Shop";
-  const productDescription = product?.description || "High quality product available at Ahmiicart.";
+  const productDescription = product?.description || "High quality product available at Gen Z Store.";
   const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details. I'll pay Cash on Delivery.`);
 
   return (

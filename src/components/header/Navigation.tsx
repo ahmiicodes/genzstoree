@@ -74,7 +74,7 @@ const Navigation = () => {
         <div className="absolute left-1/2 transform -translate-x-1/2">
           <Link to="/" className="block">
             <span className="font-display text-xl font-semibold tracking-tight gold-shimmer">
-              Ahmiicart
+              Gen Z Store
             </span>
           </Link>
         </div>

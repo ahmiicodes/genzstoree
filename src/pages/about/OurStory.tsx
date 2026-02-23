@@ -24,15 +24,15 @@ const OurStory = () => {
             <div className="space-y-6">
               <h3 className="text-xl font-light text-foreground">Who We Are</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Ahmiicart was born from a simple idea — make it easier for Pakistanis to shop trending, high-quality products without the hassle. We curate the best deals from top Pakistani marketplaces and deliver them straight to your door with Cash on Delivery across all of Pakistan.
+                Gen Z Store was born from a simple idea — make it easier for Pakistanis to shop trending, high-quality products without the hassle. We curate the best deals from top Pakistani marketplaces and deliver them straight to your door with Cash on Delivery across all of Pakistan.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Whether you're looking for elegant unstitched suits, premium perfumes, stylish jewellery, or the latest beauty products — Ahmiicart brings it all together in one place. Just browse, pick your favorites, and order via WhatsApp. It's that simple.
+                Whether you're looking for elegant unstitched suits, premium perfumes, stylish jewellery, or the latest beauty products — Gen Z Store brings it all together in one place. Just browse, pick your favorites, and order via WhatsApp. It's that simple.
               </p>
             </div>
           </ContentSection>
 
-          <ContentSection title="Why Choose Ahmiicart?">
+          <ContentSection title="Why Choose Gen Z Store?">
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-6">
                 <h3 className="text-xl font-light text-foreground">Cash on Delivery</h3>

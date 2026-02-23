@@ -6,7 +6,7 @@ const LargeHero = () => {
       <div className="w-full aspect-[16/7] overflow-hidden relative rounded-3xl">
         <img
           src={heroImage}
-          alt="Ahmiicart - Pakistan's trending marketplace"
+          alt="Gen Z Store - Pakistan's trending marketplace"
           className="w-full h-full object-cover scale-105 animate-[scale-in_1.2s_ease-out_forwards]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />

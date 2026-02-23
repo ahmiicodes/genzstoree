@@ -4,7 +4,7 @@ import Footer from "../components/footer/Footer";
 
 const PrivacyPolicy = () => {
   useEffect(() => {
-    document.title = "Privacy Policy - Ahmiicart";
+    document.title = "Privacy Policy - Gen Z Store";
   }, []);
 
   return (
@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Introduction</h2>
               <p className="text-muted-foreground leading-relaxed">
-                At Ahmiicart ("we," "our," or "us"), we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, place an order, or interact with our services.
+                At Gen Z Store ("we," "our," or "us"), we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, place an order, or interact with our services.
               </p>
             </section>
 
@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
               </p>
               <div className="mt-4 text-muted-foreground">
                 <p>WhatsApp: +92 300 000 0000</p>
-                <p>Email: support@ahmiicart.pk</p>
+                <p>Email: support@genzstore.pk</p>
               </div>
             </section>
           </div>
