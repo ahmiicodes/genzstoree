@@ -6,7 +6,7 @@ const Footer = () => {
       <div>
         {/* Top section with brand */}
         <div className="text-center mb-12">
-          <span className="font-display text-2xl font-semibold gold-shimmer">Ahmiicart</span>
+          <span className="font-display text-2xl font-semibold gold-shimmer">Gen Z Store</span>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
             Pakistan's premium marketplace — curated deals on fashion, beauty, electronics & more. Cash on Delivery all over Pakistan.
           </p>
@@ -21,7 +21,7 @@ const Footer = () => {
               <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">
                 WhatsApp: +92 300 000 0000
               </a>
-              <p>support@ahmiicart.pk</p>
+              <p>support@genzstore.pk</p>
               <p>Mon–Sat: 10AM – 8PM (PKT)</p>
               <p className="text-gold font-medium">Cash on Delivery Available</p>
             </div>
@@ -84,7 +84,7 @@ const Footer = () => {
       <div className="border-t border-border/50 -mx-6 px-6 pt-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs font-light text-muted-foreground mb-1 md:mb-0">
-            © 2025 Ahmiicart. All rights reserved. Delivering across Pakistan 🇵🇰
+            © 2025 Gen Z Store. All rights reserved. Delivering across Pakistan 🇵🇰
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Privacy Policy</Link>

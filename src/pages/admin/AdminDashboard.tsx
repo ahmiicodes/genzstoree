@@ -274,7 +274,7 @@ const AdminDashboard = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ahmiicart-products-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `genzstore-products-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -303,7 +303,7 @@ const AdminDashboard = () => {
       {/* Top bar */}
       <div className="border-b border-border sticky top-0 bg-background z-50">
         <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-          <h1 className="text-lg font-semibold text-foreground tracking-tight">Ahmiicart Admin</h1>
+          <h1 className="text-lg font-semibold text-foreground tracking-tight">Gen Z Store Admin</h1>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="text-xs">View Store</Button>
             <Button variant="ghost" size="icon" onClick={async () => { await supabase.auth.signOut(); navigate("/admin"); }}>

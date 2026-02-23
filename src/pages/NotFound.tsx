@@ -16,7 +16,7 @@ const NotFound = () => {
         <p className="text-xl text-muted-foreground">Oops! This page doesn't exist</p>
         <p className="text-sm text-muted-foreground">The page you're looking for may have been moved or removed.</p>
         <Link to="/" className="inline-block mt-4 bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
-          Back to Ahmiicart
+          Back to Gen Z Store
         </Link>
       </div>
     </div>
