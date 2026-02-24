@@ -5,6 +5,8 @@ export interface Product {
   name: string;
   category: string;
   price: string;
+  original_price: string | null;
+  discount_percent: number | null;
   image: string;
   images: string[];
   videos: string[];
@@ -39,7 +41,7 @@ export async function getProducts(): Promise<Product[]> {
     console.error('Error fetching products:', error);
     return [];
   }
-  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [] })) as Product[];
+  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null })) as Product[];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -53,7 +55,7 @@ export async function getProductById(id: string): Promise<Product | null> {
     console.error('Error fetching product:', error);
     return null;
   }
-  return { ...data, videos: (data as any).videos || [] } as Product;
+  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null } as Product;
 }
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {

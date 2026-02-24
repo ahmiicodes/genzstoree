@@ -24,7 +24,8 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 const emptyForm = {
-  name: "", category: "", price: "", image: "", images: [] as string[],
+  name: "", category: "", price: "", original_price: "", discount_percent: "",
+  image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
 };
 
@@ -65,10 +66,12 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
     if (editingId) {
-      await updateProduct(editingId, form);
+      const { original_price, discount_percent, ...rest } = form;
+      await updateProduct(editingId, { ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null });
       toast({ title: "Product updated" });
     } else {
-      await addProduct(form);
+      const { original_price, discount_percent, ...rest } = form;
+      await addProduct({ ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null });
       toast({ title: "Product added" });
     }
     await onRefresh();
@@ -81,6 +84,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     setEditingId(p.id);
     setForm({
       name: p.name, category: p.category, price: p.price,
+      original_price: p.original_price || "", discount_percent: p.discount_percent ? String(p.discount_percent) : "",
       image: p.image || "", images: p.images || [],
       videos: (p as any).videos || [],
       description: p.description || "", is_new: p.is_new || false,
@@ -132,7 +136,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       if (product) {
         setForm({
           name: product.name || "", category: product.category || "",
-          price: product.price || "", image: product.image || "",
+          price: product.price || "", original_price: product.original_price || "",
+          discount_percent: product.discount_percent ? String(product.discount_percent) : "",
+          image: product.image || "",
           images: product.images || [], videos: [],
           description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
@@ -178,6 +184,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           name: cols[nameIdx]?.trim() || '',
           category: cols[catIdx]?.trim() || 'Uncategorized',
           price: cols[priceIdx]?.trim() || 'Rs. 0',
+          original_price: null, discount_percent: null,
           image: cols[imgIdx]?.trim() || '',
           images: cols[imgIdx]?.trim() ? [cols[imgIdx].trim()] : [],
           videos: [],
