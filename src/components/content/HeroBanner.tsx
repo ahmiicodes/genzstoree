@@ -1,16 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
-import {
-  Carousel, CarouselContent, CarouselItem,
-} from "@/components/ui/carousel";
+import heroBanner from "@/assets/hero-banner.jpg";
 
 const HeroBanner = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     getProducts().then(all => {
-      // Get women's category products with images for banner
       const women = all.filter(p =>
         (p.category.toLowerCase().includes("women") || p.category.toLowerCase().includes("unstitched") || p.category.toLowerCase().includes("stitched"))
         && p.image
@@ -22,34 +19,41 @@ const HeroBanner = () => {
   return (
     <section className="w-full mb-8 px-6">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-4">
-        {/* Left: promo banner */}
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-gold/20 via-card to-card border border-border/50 flex flex-col justify-center p-8 min-h-[280px] lg:min-h-[360px]">
-          <div className="glow-orb w-40 h-40 -top-10 -right-10 opacity-20" />
-          <p className="text-gold text-xs tracking-[0.3em] uppercase font-light mb-3 animate-fade-in opacity-0 stagger-1">
-            Trending Now
-          </p>
-          <h1 className="font-display text-2xl md:text-4xl font-semibold text-foreground leading-[1.1] mb-3 animate-fade-in opacity-0 stagger-2">
-            Pakistan's Best
-            <br />
-            <span className="gold-shimmer">Deals & Styles</span>
-          </h1>
-          <p className="text-foreground/60 text-sm font-light max-w-sm mb-5 animate-fade-in opacity-0 stagger-3">
-            Fashion, beauty, electronics & more — delivered to your doorstep. Cash on Delivery available.
-          </p>
-          <div className="animate-fade-in opacity-0 stagger-4">
-            <Link
-              to="/category/shop"
-              className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-5 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500 rounded-xl"
-            >
-              Shop Now
-            </Link>
+        {/* Left: banner image with overlay */}
+        <div className="relative rounded-2xl overflow-hidden min-h-[280px] lg:min-h-[360px]">
+          <img
+            src={heroBanner}
+            alt="Shop the latest trends"
+            className="w-full h-full object-cover absolute inset-0"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
+          <div className="relative z-10 flex flex-col justify-end h-full p-8">
+            <p className="text-gold text-xs tracking-[0.3em] uppercase font-light mb-3 animate-fade-in opacity-0 stagger-1">
+              Trending Now
+            </p>
+            <h1 className="font-display text-2xl md:text-4xl font-semibold text-foreground leading-[1.1] mb-3 animate-fade-in opacity-0 stagger-2">
+              Pakistan's Best
+              <br />
+              <span className="gold-shimmer">Deals & Styles</span>
+            </h1>
+            <p className="text-foreground/70 text-sm font-light max-w-sm mb-5 animate-fade-in opacity-0 stagger-3">
+              Fashion, beauty, electronics & more — delivered to your doorstep.
+            </p>
+            <div className="animate-fade-in opacity-0 stagger-4">
+              <Link
+                to="/category/shop"
+                className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-5 py-2.5 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500 rounded-xl"
+              >
+                Shop Now
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Right: product image carousel grid */}
+        {/* Right: product image grid */}
         {products.length > 0 ? (
           <div className="grid grid-cols-3 gap-2">
-            {products.slice(0, 6).map((p, i) => (
+            {products.slice(0, 6).map((p) => (
               <Link
                 key={p.id}
                 to={`/product/${p.id}`}

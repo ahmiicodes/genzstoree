@@ -3,18 +3,30 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { categories } from "@/lib/productStore";
 
-const categoryIcons: Record<string, string> = {
-  "Women's Unstitched": "👗",
-  "Women's Stitched": "👘",
-  "Men's Clothing": "🧥",
-  "Kids & Baby": "🧸",
-  "Perfumes": "🧴",
-  "Jewellery": "💍",
-  "Beauty": "💄",
-  "Bags & Accessories": "👜",
-  "Home & Gifts": "🏠",
-  "Electronics": "📱",
-  "Health & Wellness": "💊",
+import catWomenUnstitched from "@/assets/cat-women-unstitched.jpg";
+import catWomenStitched from "@/assets/cat-women-stitched.jpg";
+import catMens from "@/assets/cat-mens.jpg";
+import catKids from "@/assets/cat-kids.jpg";
+import catPerfumes from "@/assets/cat-perfumes.jpg";
+import catJewellery from "@/assets/cat-jewellery.jpg";
+import catBeauty from "@/assets/cat-beauty.jpg";
+import catBags from "@/assets/cat-bags.jpg";
+import catHome from "@/assets/cat-home.jpg";
+import catElectronics from "@/assets/cat-electronics.jpg";
+import catHealth from "@/assets/cat-health.jpg";
+
+const categoryImages: Record<string, string> = {
+  "Women's Unstitched": catWomenUnstitched,
+  "Women's Stitched": catWomenStitched,
+  "Men's Clothing": catMens,
+  "Kids & Baby": catKids,
+  "Perfumes": catPerfumes,
+  "Jewellery": catJewellery,
+  "Beauty": catBeauty,
+  "Bags & Accessories": catBags,
+  "Home & Gifts": catHome,
+  "Electronics": catElectronics,
+  "Health & Wellness": catHealth,
 };
 
 const CategoryChain = () => {
@@ -50,8 +62,13 @@ const CategoryChain = () => {
             to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
             className="flex flex-col items-center gap-2 min-w-[80px] group"
           >
-            <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-border group-hover:border-gold/60 bg-card flex items-center justify-center text-2xl transition-all duration-300 group-hover:shadow-[0_0_20px_hsl(var(--gold)/0.15)] group-hover:scale-105">
-              {categoryIcons[cat] || "📦"}
+            <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-border group-hover:border-gold/60 overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_20px_hsl(var(--gold)/0.15)] group-hover:scale-105">
+              <img
+                src={categoryImages[cat]}
+                alt={cat}
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
             </div>
             <span className="text-[11px] text-center text-muted-foreground group-hover:text-foreground transition-colors leading-tight max-w-[80px]">
               {cat}
