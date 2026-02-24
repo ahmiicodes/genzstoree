@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, Settings, LogOut, Store, Link as LinkIcon,
-  Upload, Tag, ChevronLeft, ChevronRight
+  Upload, Tag, ChevronLeft, ChevronRight, ShoppingCart
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
@@ -13,6 +13,7 @@ interface AdminSidebarProps {
 
 const menuItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "orders", label: "Orders", icon: ShoppingCart },
   { id: "products", label: "Products", icon: Package },
   { id: "categories", label: "Categories", icon: Tag },
   { id: "import", label: "Import", icon: Upload },
