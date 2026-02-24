@@ -119,6 +119,14 @@ export default {
           "0%, 100%": { boxShadow: "0 0 20px hsl(40 60% 50% / 0.1)" },
           "50%": { boxShadow: "0 0 40px hsl(40 60% 50% / 0.25)" },
         },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(100%)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -130,6 +138,8 @@ export default {
         "scale-in": "scale-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards",
         "float": "float 6s ease-in-out infinite",
         "glow-pulse": "glow-pulse 3s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 2s ease-in-out infinite",
+        "slide-up": "slide-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards",
       },
       transitionTimingFunction: {
         smooth: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",

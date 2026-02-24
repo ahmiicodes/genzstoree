@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
+  Carousel, CarouselContent, CarouselItem,
 } from "@/components/ui/carousel";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
@@ -32,7 +30,7 @@ const ProductCarousel = () => {
           {products.map((product) => (
             <CarouselItem key={product.id} className="basis-1/2 md:basis-1/3 lg:basis-1/4 pr-2 md:pr-4">
               <Link to={`/product/${product.id}`} className="group block">
-                <div className="luxury-card">
+                <div className="glass-card">
                   <div className="aspect-[3/4] overflow-hidden relative rounded-t-2xl">
                     {product.image ? (
                       <img
@@ -45,7 +43,7 @@ const ProductCarousel = () => {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     {product.is_new && (
-                      <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium tracking-widest uppercase bg-gold text-primary-foreground">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium tracking-widest uppercase bg-gold text-primary-foreground rounded-lg">
                         New
                       </div>
                     )}
