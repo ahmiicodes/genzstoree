@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import Pagination from "./Pagination";
 import { getProducts, type Product } from "@/lib/productStore";
@@ -16,7 +15,7 @@ const ProductGrid = () => {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {products.map((product, i) => (
           <Link key={product.id} to={`/product/${product.id}`} className="group block" style={{ animationDelay: `${i * 0.05}s` }}>
-            <div className="luxury-card animate-fade-in opacity-0">
+            <div className="glass-card animate-fade-in opacity-0">
               <div className="aspect-[3/4] overflow-hidden relative rounded-t-2xl">
                 {product.image ? (
                   <img
@@ -29,7 +28,7 @@ const ProductGrid = () => {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 {product.is_new && (
-                  <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium tracking-widest uppercase bg-gold text-primary-foreground">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium tracking-widest uppercase bg-gold text-primary-foreground rounded-lg">
                     New
                   </div>
                 )}

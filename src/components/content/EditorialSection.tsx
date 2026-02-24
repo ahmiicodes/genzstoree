@@ -22,8 +22,8 @@ const EditorialSection = () => {
               "Delivery across all major cities",
               "Best prices guaranteed",
             ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 bg-gold rounded-full flex-shrink-0" />
+              <div key={i} className="flex items-center gap-3 glass-panel !p-3 !rounded-xl">
+                <span className="w-2 h-2 bg-gold rounded-full flex-shrink-0 animate-pulse-soft" />
                 <p>{item}</p>
               </div>
             ))}
@@ -40,9 +40,8 @@ const EditorialSection = () => {
         </div>
 
         <div className="order-first md:order-last">
-          <div className="relative aspect-square img-zoom rounded-2xl overflow-hidden">
+          <div className="relative aspect-square img-zoom rounded-2xl overflow-hidden glow-border">
             <img src={catKids} alt="Kids & Baby products" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 border border-gold/10" />
           </div>
         </div>
       </div>
