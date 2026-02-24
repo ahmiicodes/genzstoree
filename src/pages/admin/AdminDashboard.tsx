@@ -8,6 +8,7 @@ import AdminProducts from "@/components/admin/AdminProducts";
 import AdminCategories from "@/components/admin/AdminCategories";
 import AdminImport from "@/components/admin/AdminImport";
 import AdminSettings from "@/components/admin/AdminSettings";
+import AdminOrders from "@/components/admin/AdminOrders";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -44,6 +45,7 @@ const AdminDashboard = () => {
       <main className="flex-1 overflow-y-auto">
         <div className="max-w-6xl mx-auto p-6">
           {activeSection === "dashboard" && <AdminOverview products={products} />}
+          {activeSection === "orders" && <AdminOrders />}
           {activeSection === "products" && <AdminProducts products={products} onRefresh={refresh} />}
           {activeSection === "categories" && <AdminCategories products={products} />}
           {activeSection === "import" && <AdminImport onRefresh={refresh} />}
