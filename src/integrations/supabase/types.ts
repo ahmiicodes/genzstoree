@@ -19,12 +19,14 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
+          discount_percent: number | null
           id: string
           image: string | null
           images: string[] | null
           is_new: boolean | null
           markaz_url: string | null
           name: string
+          original_price: string | null
           price: string
           updated_at: string
           videos: string[] | null
@@ -33,12 +35,14 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
+          discount_percent?: number | null
           id?: string
           image?: string | null
           images?: string[] | null
           is_new?: boolean | null
           markaz_url?: string | null
           name: string
+          original_price?: string | null
           price?: string
           updated_at?: string
           videos?: string[] | null
@@ -47,12 +51,14 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
+          discount_percent?: number | null
           id?: string
           image?: string | null
           images?: string[] | null
           is_new?: boolean | null
           markaz_url?: string | null
           name?: string
+          original_price?: string | null
           price?: string
           updated_at?: string
           videos?: string[] | null

@@ -28,7 +28,9 @@ const AdminImport = ({ onRefresh }: AdminImportProps) => {
       if (product) {
         await addProduct({
           name: product.name || "", category: product.category || "Uncategorized",
-          price: product.price || "Rs. 0", image: product.image || "",
+          price: product.price || "Rs. 0", original_price: product.original_price || null,
+          discount_percent: product.discount_percent || null,
+          image: product.image || "",
           images: product.images || [], videos: [],
           description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
@@ -72,6 +74,7 @@ const AdminImport = ({ onRefresh }: AdminImportProps) => {
           name: cols[nameIdx]?.trim() || '',
           category: cols[catIdx]?.trim() || 'Uncategorized',
           price: cols[priceIdx]?.trim() || 'Rs. 0',
+          original_price: null, discount_percent: null,
           image: cols[imgIdx]?.trim() || '',
           images: cols[imgIdx]?.trim() ? [cols[imgIdx].trim()] : [],
           videos: [],

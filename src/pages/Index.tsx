@@ -1,8 +1,7 @@
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import LargeHero from "../components/content/LargeHero";
-import FiftyFiftySection from "../components/content/FiftyFiftySection";
-import OneThirdTwoThirdsSection from "../components/content/OneThirdTwoThirdsSection";
+import CategoryChain from "../components/content/CategoryChain";
 import ProductCarousel from "../components/content/ProductCarousel";
 import EditorialSection from "../components/content/EditorialSection";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -16,16 +15,14 @@ const Index = () => {
       <main>
         <LargeHero />
 
+        <CategoryChain />
+
         <RevealOnScroll>
-          <FiftyFiftySection />
+          <ProductCarousel title="Super Savings" subtitle="Best Deals" />
         </RevealOnScroll>
 
         <RevealOnScroll delay={100}>
-          <ProductCarousel />
-        </RevealOnScroll>
-
-        <RevealOnScroll delay={100}>
-          <OneThirdTwoThirdsSection />
+          <ProductCarousel title="Best Delivery Products" subtitle="Fast Shipping" />
         </RevealOnScroll>
 
         <RevealOnScroll delay={100}>
