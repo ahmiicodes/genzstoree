@@ -25,12 +25,12 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
     <section className="w-full mb-12 px-6">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-primary/10">
-            <TrendingUp className="w-4 h-4 text-primary" />
+          <div className="p-2 rounded-xl bg-gold/10">
+            <TrendingUp className="w-4 h-4 text-gold" />
           </div>
           <h2 className="text-base md:text-lg font-bold text-foreground">{title}</h2>
         </div>
-        <Link to={viewAllLink} className="text-xs text-primary font-semibold hover:underline">
+        <Link to={viewAllLink} className="text-xs text-gold font-semibold hover:underline">
           View All →
         </Link>
       </div>
@@ -55,7 +55,7 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
                         {product.discount_percent}% OFF
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <span className="bg-background/90 backdrop-blur-sm text-foreground text-xs font-semibold px-4 py-2 rounded-full translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                         View Details
                       </span>

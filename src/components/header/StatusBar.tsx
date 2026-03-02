@@ -13,12 +13,11 @@ const StatusBar = () => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % usps.length);
     }, 3000);
-
     return () => clearInterval(interval);
   }, [usps.length]);
 
   return (
-    <div className="bg-primary text-primary-foreground py-2.5" style={{ background: 'linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)))' }}>
+    <div className="bg-secondary text-secondary-foreground py-2.5">
       <div className="container mx-auto px-4 text-center">
         <p 
           key={currentIndex}

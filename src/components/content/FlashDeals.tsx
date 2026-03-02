@@ -36,7 +36,6 @@ const FlashDeals = () => {
 
   return (
     <section className="w-full mb-12 px-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-destructive/10">
@@ -48,7 +47,7 @@ const FlashDeals = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-primary" />
+          <Clock className="w-4 h-4 text-gold" />
           <span className="text-xs text-muted-foreground font-medium mr-1">Ends in</span>
           <span className="countdown-digit">{pad(timeLeft.hours)}</span>
           <span className="text-foreground font-bold">:</span>
@@ -58,7 +57,6 @@ const FlashDeals = () => {
         </div>
       </div>
 
-      {/* Products grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {products.map((product) => (
           <Link key={product.id} to={`/product/${product.id}`} className="group block">
@@ -79,18 +77,14 @@ const FlashDeals = () => {
                     🔥 {product.discount_percent}% OFF
                   </div>
                 )}
-                {/* Progress bar */}
                 <div className="absolute bottom-0 left-0 right-0 p-2">
                   <div className="bg-background/80 backdrop-blur-sm rounded-full h-2 overflow-hidden">
                     <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${Math.max(15, Math.random() * 60 + 30)}%`,
-                        background: `linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)))`,
-                      }}
+                      className="h-full rounded-full bg-gold"
+                      style={{ width: `${Math.max(15, Math.random() * 60 + 30)}%` }}
                     />
                   </div>
-                  <p className="text-[9px] text-white/80 text-center mt-0.5 font-medium">Selling fast!</p>
+                  <p className="text-[9px] text-foreground/60 text-center mt-0.5 font-medium">Selling fast!</p>
                 </div>
               </div>
               <div className="p-3 space-y-1.5">

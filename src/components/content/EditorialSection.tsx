@@ -13,9 +13,9 @@ const EditorialSection = () => {
     <section className="w-full mb-20 px-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div className="space-y-6 max-w-lg">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 w-fit">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-soft" />
-            <span className="text-primary text-xs tracking-wider uppercase font-semibold">Why Gen Z Store</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/20 bg-gold/5 w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-soft" />
+            <span className="text-gold text-xs tracking-wider uppercase font-semibold">Why Gen Z Store</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-[1.15]">
             Your One-Stop
@@ -27,8 +27,8 @@ const EditorialSection = () => {
           </p>
           <div className="space-y-3 text-sm text-foreground/70">
             {features.map((item, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 rounded-xl border border-border/50 bg-muted/30 hover:border-primary/30 hover:bg-primary/5 transition-all duration-300">
-                <CheckCircle size={16} className="text-primary flex-shrink-0" />
+              <div key={i} className="flex items-center gap-3 p-3 rounded-xl border border-border/50 bg-muted/30 hover:border-gold/30 hover:bg-gold/5 transition-all duration-300">
+                <CheckCircle size={16} className="text-gold flex-shrink-0" />
                 <p className="font-medium">{item}</p>
               </div>
             ))}

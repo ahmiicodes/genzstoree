@@ -38,7 +38,7 @@ const FloatingParticles = ({ count = 20 }: { count?: number }) => {
             width: p.size,
             height: p.size,
             opacity: p.opacity,
-            background: `linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)))`,
+            background: `hsl(var(--gold))`,
             animation: `particle-float ${p.duration}s ease-in-out ${p.delay}s infinite`,
           }}
         />

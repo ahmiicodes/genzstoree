@@ -27,7 +27,7 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
     <section className="w-full mb-10 px-6">
       <div className="flex items-center justify-between mb-5">
         <h2 className="text-base md:text-lg font-bold text-foreground">{title}</h2>
-        <Link to={`/category/${viewAllSlug}`} className="text-xs text-primary font-semibold hover:underline">
+        <Link to={`/category/${viewAllSlug}`} className="text-xs text-gold font-semibold hover:underline">
           View All →
         </Link>
       </div>
@@ -54,7 +54,7 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
                       </div>
                     )}
                     {/* Quick view overlay */}
-                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <span className="bg-background/90 backdrop-blur-sm text-foreground text-xs font-semibold px-4 py-2 rounded-full translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                         View Details
                       </span>

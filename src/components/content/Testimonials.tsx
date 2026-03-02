@@ -45,9 +45,9 @@ const Testimonials = () => {
   return (
     <section className="w-full mb-12 px-6">
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 w-fit mx-auto mb-4">
-          <Star size={12} className="text-primary fill-primary" />
-          <span className="text-primary text-xs tracking-wider uppercase font-semibold">Customer Love</span>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/20 bg-gold/5 w-fit mx-auto mb-4">
+          <Star size={12} className="text-gold fill-gold" />
+          <span className="text-gold text-xs tracking-wider uppercase font-semibold">Customer Love</span>
         </div>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
           What Our Customers Say
@@ -60,7 +60,7 @@ const Testimonials = () => {
           {testimonials.map((t, i) => (
             <CarouselItem key={i} className="basis-full md:basis-1/2 lg:basis-1/3 pr-4">
               <div className="bold-card p-6 h-full flex flex-col">
-                <Quote size={24} className="text-primary/20 mb-3" />
+                <Quote size={24} className="text-gold/20 mb-3" />
                 <p className="text-sm text-foreground/80 leading-relaxed flex-1 mb-4">
                   "{t.text}"
                 </p>
@@ -78,7 +78,7 @@ const Testimonials = () => {
                     <p className="text-sm font-bold text-foreground">{t.name}</p>
                     <p className="text-xs text-muted-foreground">{t.location}</p>
                   </div>
-                  <span className="text-[10px] text-primary font-medium bg-primary/10 px-2 py-1 rounded-full">
+                  <span className="text-[10px] text-gold font-medium bg-gold/10 px-2 py-1 rounded-full">
                     {t.product}
                   </span>
                 </div>
