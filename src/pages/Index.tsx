@@ -22,15 +22,15 @@ const Index = () => {
           <CategoryProductSection title="Women's Collection" category="women" viewAllSlug="women" />
         </RevealOnScroll>
 
-        <RevealOnScroll>
+        <RevealOnScroll delay={100} direction="right">
           <CategoryProductSection title="Men's Clothing" category="men" viewAllSlug="men" />
         </RevealOnScroll>
 
-        <RevealOnScroll>
+        <RevealOnScroll direction="scale">
           <ProductCarousel title="Trending Products" />
         </RevealOnScroll>
 
-        <RevealOnScroll>
+        <RevealOnScroll delay={50} direction="left">
           <CategoryProductSection title="Beauty & Cosmetics" category="beauty" viewAllSlug="beauty" />
         </RevealOnScroll>
 
@@ -38,11 +38,11 @@ const Index = () => {
           <CategoryProductSection title="Bags & Accessories" category="bags" viewAllSlug="bags" />
         </RevealOnScroll>
 
-        <RevealOnScroll>
+        <RevealOnScroll delay={50} direction="right">
           <CategoryProductSection title="Electronics & Gadgets" category="electronics" viewAllSlug="electronics" />
         </RevealOnScroll>
 
-        <RevealOnScroll delay={100}>
+        <RevealOnScroll delay={100} direction="scale">
           <EditorialSection />
         </RevealOnScroll>
       </main>

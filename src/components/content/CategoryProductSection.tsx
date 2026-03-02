@@ -36,13 +36,13 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
           {products.map((product) => (
             <CarouselItem key={product.id} className="basis-[45%] md:basis-1/3 lg:basis-1/5 pr-3">
               <Link to={`/product/${product.id}`} className="group block">
-                <div className="bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div className="bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-[0_10px_40px_-10px_hsl(var(--gold)/0.1)] hover:border-gold/30 transition-all duration-500 hover:-translate-y-1">
                   <div className="aspect-square overflow-hidden relative">
                     {product.image ? (
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
                       />
                     ) : (
