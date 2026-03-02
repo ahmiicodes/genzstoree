@@ -62,15 +62,15 @@ const CategoryChain = () => {
             to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
             className="flex flex-col items-center gap-2 min-w-[80px] group"
           >
-            <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-border group-hover:border-gold/60 overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_20px_hsl(var(--gold)/0.15)] group-hover:scale-105">
+            <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-border group-hover:border-gold/60 overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_25px_hsl(var(--gold)/0.2)] group-hover:scale-110 group-hover:-translate-y-1">
               <img
                 src={categoryImages[cat]}
                 alt={cat}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
               />
             </div>
-            <span className="text-[11px] text-center text-muted-foreground group-hover:text-foreground transition-colors leading-tight max-w-[80px]">
+            <span className="text-[11px] text-center text-muted-foreground group-hover:text-gold transition-colors duration-300 leading-tight max-w-[80px]">
               {cat}
             </span>
           </Link>
