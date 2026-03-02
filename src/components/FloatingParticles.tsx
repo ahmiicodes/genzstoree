@@ -21,7 +21,7 @@ const FloatingParticles = ({ count = 20 }: { count?: number }) => {
       size: Math.random() * 4 + 2,
       duration: Math.random() * 15 + 10,
       delay: Math.random() * 8,
-      opacity: Math.random() * 0.4 + 0.1,
+      opacity: Math.random() * 0.3 + 0.1,
     }));
     setParticles(generated);
   }, [count]);
@@ -31,13 +31,14 @@ const FloatingParticles = ({ count = 20 }: { count?: number }) => {
       {particles.map((p) => (
         <div
           key={p.id}
-          className="absolute rounded-full bg-gold"
+          className="absolute rounded-full"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
             opacity: p.opacity,
+            background: `linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)))`,
             animation: `particle-float ${p.duration}s ease-in-out ${p.delay}s infinite`,
           }}
         />

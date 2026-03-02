@@ -27,31 +27,31 @@ const HeroBanner = () => {
   return (
     <section className="w-full mb-12 relative">
       {/* Full-width cinematic hero */}
-      <div className="relative min-h-[520px] lg:min-h-[600px] overflow-hidden">
+      <div className="relative min-h-[520px] lg:min-h-[600px] overflow-hidden rounded-none md:rounded-3xl md:mx-6">
         {/* Background image */}
         <img
           src={heroBanner}
           alt="Shop the latest trends"
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[hero-zoom_20s_ease-in-out_infinite_alternate]"
         />
-        {/* Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
+        {/* Vibrant gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
 
-        {/* Floating particles */}
-        <FloatingParticles count={15} />
+        <FloatingParticles count={12} />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-center h-full min-h-[520px] lg:min-h-[600px] px-6 md:px-12 lg:px-20 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 backdrop-blur-sm w-fit mb-6 animate-fade-in opacity-0 stagger-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-soft" />
-            <span className="text-gold text-xs tracking-[0.2em] uppercase font-light">Trending Now</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm w-fit mb-6 animate-fade-in opacity-0 stagger-1">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse-soft" />
+            <span className="text-primary text-xs tracking-[0.15em] uppercase font-semibold">🔥 Trending Now</span>
           </div>
 
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.08] mb-5 animate-fade-in opacity-0 stagger-2">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.08] mb-5 animate-fade-in opacity-0 stagger-2">
             Pakistan's Best
             <br />
-            <span className="gold-shimmer">Deals & Styles</span>
+            <span className="gradient-text">Deals & Styles</span>
           </h1>
 
           <p className="text-foreground/60 text-sm md:text-base font-light max-w-lg mb-8 leading-relaxed animate-fade-in opacity-0 stagger-3">
@@ -61,7 +61,7 @@ const HeroBanner = () => {
           <div className="flex flex-wrap items-center gap-4 mb-10 animate-fade-in opacity-0 stagger-4">
             <Link
               to="/category/shop"
-              className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-7 py-3 text-sm font-medium tracking-wider uppercase rounded-xl hover:bg-gold-dark transition-all duration-500 hover:shadow-[0_0_40px_hsl(var(--gold)/0.3)] hover:gap-3"
+              className="btn-gradient inline-flex items-center gap-2 text-sm tracking-wider uppercase hover:gap-3"
             >
               Shop Now
               <ArrowRight size={16} />
@@ -70,7 +70,7 @@ const HeroBanner = () => {
               href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-light tracking-wider uppercase text-foreground/70 border border-border/50 rounded-xl hover:border-gold/40 hover:text-gold transition-all duration-500 backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-medium tracking-wider uppercase text-foreground border-2 border-border rounded-xl hover:border-primary hover:text-primary transition-all duration-300"
             >
               WhatsApp Order
             </a>
@@ -79,9 +79,9 @@ const HeroBanner = () => {
           {/* Trust badges */}
           <div className="flex flex-wrap gap-6 animate-fade-in opacity-0 stagger-5">
             {trustBadges.map((badge) => (
-              <div key={badge.text} className="flex items-center gap-2 text-foreground/50">
-                <badge.icon size={14} className="text-gold" />
-                <span className="text-xs font-light">{badge.text}</span>
+              <div key={badge.text} className="flex items-center gap-2 text-foreground/60">
+                <badge.icon size={16} className="text-primary" />
+                <span className="text-xs font-medium">{badge.text}</span>
               </div>
             ))}
           </div>
@@ -96,7 +96,7 @@ const HeroBanner = () => {
               <Link
                 key={p.id}
                 to={`/product/${p.id}`}
-                className="group relative rounded-xl overflow-hidden border border-border/50 hover:border-gold/40 transition-all duration-500 bg-card/80 backdrop-blur-sm hover:shadow-[0_10px_40px_-10px_hsl(var(--gold)/0.15)] hover:-translate-y-1"
+                className="group relative rounded-2xl overflow-hidden border-2 border-border hover:border-primary/40 transition-all duration-500 bg-card shadow-lg hover:shadow-xl hover:-translate-y-2"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 <div className="aspect-[3/4] overflow-hidden">
@@ -108,12 +108,12 @@ const HeroBanner = () => {
                   />
                 </div>
                 {p.discount_percent && (
-                  <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[9px] font-bold bg-destructive text-destructive-foreground rounded">
+                  <div className="absolute top-2 left-2 sale-tag">
                     {p.discount_percent}% OFF
                   </div>
                 )}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background/90 to-transparent p-2">
-                  <p className="text-xs font-semibold text-foreground">{p.price}</p>
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/80 to-transparent p-3">
+                  <p className="text-xs font-bold text-white">{p.price}</p>
                 </div>
               </Link>
             ))}
