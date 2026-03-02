@@ -20,15 +20,15 @@ const NewArrivals = () => {
     <section className="w-full mb-12 px-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-primary/10">
-            <Sparkles className="w-5 h-5 text-primary" />
+          <div className="p-2.5 rounded-xl bg-gold/10">
+            <Sparkles className="w-5 h-5 text-gold" />
           </div>
           <div>
             <h2 className="text-lg md:text-xl font-bold text-foreground">New Arrivals</h2>
             <p className="text-xs text-muted-foreground">Fresh drops just for you</p>
           </div>
         </div>
-        <Link to="/category/shop" className="text-xs text-primary font-semibold hover:underline">
+        <Link to="/category/shop" className="text-xs text-gold font-semibold hover:underline">
           View All
         </Link>
       </div>

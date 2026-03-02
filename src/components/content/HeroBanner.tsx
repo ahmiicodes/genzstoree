@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
-import { ArrowRight, Sparkles, Truck, ShieldCheck } from "lucide-react";
-import FloatingParticles from "@/components/FloatingParticles";
+import { ArrowRight, Truck, ShieldCheck, Star } from "lucide-react";
 import heroBanner from "@/assets/hero-banner.jpg";
 
 const HeroBanner = () => {
@@ -21,31 +20,24 @@ const HeroBanner = () => {
   const trustBadges = [
     { icon: Truck, text: "Free Delivery" },
     { icon: ShieldCheck, text: "100% Original" },
-    { icon: Sparkles, text: "500+ Products" },
+    { icon: Star, text: "500+ Products" },
   ];
 
   return (
     <section className="w-full mb-12 relative">
-      {/* Full-width cinematic hero */}
       <div className="relative min-h-[520px] lg:min-h-[600px] overflow-hidden rounded-none md:rounded-3xl md:mx-6">
-        {/* Background image */}
         <img
           src={heroBanner}
           alt="Shop the latest trends"
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[hero-zoom_20s_ease-in-out_infinite_alternate]"
         />
-        {/* Vibrant gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/20" />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
 
-        <FloatingParticles count={12} />
-
-        {/* Content */}
         <div className="relative z-10 flex flex-col justify-center h-full min-h-[520px] lg:min-h-[600px] px-6 md:px-12 lg:px-20 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm w-fit mb-6 animate-fade-in opacity-0 stagger-1">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse-soft" />
-            <span className="text-primary text-xs tracking-[0.15em] uppercase font-semibold">🔥 Trending Now</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/20 bg-gold/5 backdrop-blur-sm w-fit mb-6 animate-fade-in opacity-0 stagger-1">
+            <span className="w-2 h-2 rounded-full bg-gold animate-pulse-soft" />
+            <span className="text-gold text-xs tracking-[0.15em] uppercase font-semibold">🔥 Trending Now</span>
           </div>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.08] mb-5 animate-fade-in opacity-0 stagger-2">
@@ -70,17 +62,16 @@ const HeroBanner = () => {
               href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-medium tracking-wider uppercase text-foreground border-2 border-border rounded-xl hover:border-primary hover:text-primary transition-all duration-300"
+              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-medium tracking-wider uppercase text-foreground border border-border rounded-xl hover:border-gold hover:text-gold transition-all duration-300"
             >
               WhatsApp Order
             </a>
           </div>
 
-          {/* Trust badges */}
           <div className="flex flex-wrap gap-6 animate-fade-in opacity-0 stagger-5">
             {trustBadges.map((badge) => (
               <div key={badge.text} className="flex items-center gap-2 text-foreground/60">
-                <badge.icon size={16} className="text-primary" />
+                <badge.icon size={16} className="text-gold" />
                 <span className="text-xs font-medium">{badge.text}</span>
               </div>
             ))}
@@ -88,7 +79,6 @@ const HeroBanner = () => {
         </div>
       </div>
 
-      {/* Product strip below hero */}
       {products.length > 0 && (
         <div className="px-6 -mt-16 relative z-20">
           <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
@@ -96,7 +86,7 @@ const HeroBanner = () => {
               <Link
                 key={p.id}
                 to={`/product/${p.id}`}
-                className="group relative rounded-2xl overflow-hidden border-2 border-border hover:border-primary/40 transition-all duration-500 bg-card shadow-lg hover:shadow-xl hover:-translate-y-2"
+                className="group relative rounded-2xl overflow-hidden border border-border hover:border-gold/30 transition-all duration-500 bg-card shadow-lg hover:shadow-xl hover:-translate-y-2"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 <div className="aspect-[3/4] overflow-hidden">
@@ -112,7 +102,7 @@ const HeroBanner = () => {
                     {p.discount_percent}% OFF
                   </div>
                 )}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/80 to-transparent p-3">
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
                   <p className="text-xs font-bold text-white">{p.price}</p>
                 </div>
               </Link>
