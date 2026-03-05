@@ -4,94 +4,94 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Gen Z Store — Dark Premium Design System */
+/* Gen Z Store — Dark Teal Premium Design System */
 
 @layer base {
   :root {
-    --background: 40 10% 97%;
-    --foreground: 30 10% 12%;
-    --status-bar: 30 10% 12%;
-    --status-bar-foreground: 40 30% 90%;
-    --nav-background: 40 10% 97%;
-    --nav-foreground: 30 10% 25%;
-    --nav-hover: 40 60% 50%;
-    --primary: 40 60% 50%;
-    --primary-foreground: 30 10% 8%;
-    --primary-hover: 40 65% 42%;
-    --secondary: 30 15% 20%;
-    --secondary-foreground: 40 30% 90%;
-    --muted: 30 8% 93%;
-    --muted-foreground: 30 8% 46%;
-    --accent: 40 60% 50%;
-    --accent-foreground: 30 10% 8%;
-    --gold: 40 60% 50%;
-    --gold-light: 40 55% 65%;
-    --gold-dark: 40 65% 38%;
-    --glow: 40 60% 50%;
-    --border: 30 8% 88%;
-    --input: 30 8% 88%;
-    --ring: 40 60% 50%;
+    --background: 210 20% 96%;
+    --foreground: 210 20% 12%;
+    --status-bar: 210 20% 12%;
+    --status-bar-foreground: 180 30% 90%;
+    --nav-background: 210 20% 97%;
+    --nav-foreground: 210 10% 25%;
+    --nav-hover: 174 72% 40%;
+    --primary: 174 72% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 174 72% 34%;
+    --secondary: 210 15% 20%;
+    --secondary-foreground: 180 20% 90%;
+    --muted: 210 10% 93%;
+    --muted-foreground: 210 8% 46%;
+    --accent: 174 72% 40%;
+    --accent-foreground: 0 0% 100%;
+    --gold: 174 72% 40%;
+    --gold-light: 174 60% 55%;
+    --gold-dark: 174 80% 28%;
+    --glow: 174 72% 40%;
+    --border: 210 10% 88%;
+    --input: 210 10% 88%;
+    --ring: 174 72% 40%;
     --card: 0 0% 100%;
-    --card-foreground: 30 10% 12%;
+    --card-foreground: 210 20% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 30 10% 12%;
+    --popover-foreground: 210 20% 12%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --radius: 0.75rem;
-    --sidebar-background: 30 8% 95%;
-    --sidebar-foreground: 30 8% 30%;
-    --sidebar-primary: 40 60% 50%;
-    --sidebar-primary-foreground: 30 10% 8%;
-    --sidebar-accent: 30 8% 92%;
-    --sidebar-accent-foreground: 30 10% 12%;
-    --sidebar-border: 30 8% 88%;
-    --sidebar-ring: 40 60% 50%;
-    --gradient-start: 40 65% 48%;
-    --gradient-end: 30 50% 40%;
+    --sidebar-background: 210 10% 95%;
+    --sidebar-foreground: 210 8% 30%;
+    --sidebar-primary: 174 72% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 10% 92%;
+    --sidebar-accent-foreground: 210 20% 12%;
+    --sidebar-border: 210 10% 88%;
+    --sidebar-ring: 174 72% 40%;
+    --gradient-start: 174 72% 40%;
+    --gradient-end: 186 70% 30%;
     --success: 150 60% 38%;
     --hot: 0 75% 55%;
   }
 
   .dark {
-    --background: 220 20% 7%;
-    --foreground: 40 15% 88%;
-    --status-bar: 220 20% 5%;
-    --status-bar-foreground: 40 30% 85%;
-    --nav-background: 220 20% 8%;
-    --nav-foreground: 40 10% 65%;
-    --nav-hover: 40 60% 55%;
-    --primary: 40 60% 55%;
-    --primary-foreground: 220 20% 7%;
-    --primary-hover: 40 65% 48%;
-    --secondary: 220 15% 14%;
-    --secondary-foreground: 40 15% 85%;
-    --muted: 220 15% 12%;
-    --muted-foreground: 220 10% 50%;
-    --accent: 40 60% 55%;
-    --accent-foreground: 220 20% 7%;
-    --gold: 40 60% 55%;
-    --gold-light: 40 55% 68%;
-    --gold-dark: 40 65% 40%;
-    --glow: 40 60% 55%;
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 40 60% 55%;
-    --card: 220 20% 10%;
-    --card-foreground: 40 15% 88%;
-    --popover: 220 20% 10%;
-    --popover-foreground: 40 15% 88%;
+    --background: 210 25% 6%;
+    --foreground: 210 15% 88%;
+    --status-bar: 210 25% 4%;
+    --status-bar-foreground: 174 30% 85%;
+    --nav-background: 210 25% 7%;
+    --nav-foreground: 210 10% 65%;
+    --nav-hover: 174 72% 50%;
+    --primary: 174 72% 50%;
+    --primary-foreground: 210 25% 6%;
+    --primary-hover: 174 72% 42%;
+    --secondary: 210 20% 13%;
+    --secondary-foreground: 174 15% 85%;
+    --muted: 210 20% 11%;
+    --muted-foreground: 210 10% 50%;
+    --accent: 174 72% 50%;
+    --accent-foreground: 210 25% 6%;
+    --gold: 174 72% 50%;
+    --gold-light: 174 60% 62%;
+    --gold-dark: 174 80% 35%;
+    --glow: 174 72% 50%;
+    --border: 210 20% 14%;
+    --input: 210 20% 14%;
+    --ring: 174 72% 50%;
+    --card: 210 25% 9%;
+    --card-foreground: 210 15% 88%;
+    --popover: 210 25% 9%;
+    --popover-foreground: 210 15% 88%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
-    --sidebar-background: 220 20% 8%;
-    --sidebar-foreground: 220 10% 65%;
-    --sidebar-primary: 40 60% 55%;
-    --sidebar-primary-foreground: 220 20% 7%;
-    --sidebar-accent: 220 15% 12%;
-    --sidebar-accent-foreground: 40 15% 88%;
-    --sidebar-border: 220 15% 15%;
-    --sidebar-ring: 40 60% 55%;
-    --gradient-start: 40 65% 52%;
-    --gradient-end: 30 50% 38%;
+    --sidebar-background: 210 25% 7%;
+    --sidebar-foreground: 210 10% 65%;
+    --sidebar-primary: 174 72% 50%;
+    --sidebar-primary-foreground: 210 25% 6%;
+    --sidebar-accent: 210 20% 11%;
+    --sidebar-accent-foreground: 210 15% 88%;
+    --sidebar-border: 210 20% 14%;
+    --sidebar-ring: 174 72% 50%;
+    --gradient-start: 174 72% 48%;
+    --gradient-end: 186 70% 34%;
     --success: 150 50% 42%;
     --hot: 0 70% 55%;
   }
@@ -110,7 +110,7 @@
 }
 
 @layer components {
-  /* Gold gradient button */
+  /* Teal gradient button */
   .btn-gradient {
     background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-dark)));
     @apply text-primary-foreground font-semibold rounded-xl px-6 py-3 transition-all duration-300;
@@ -135,7 +135,7 @@
   .glass-card { @apply bold-card; }
   .luxury-card { @apply bold-card; }
 
-  /* Gold gradient text */
+  /* Teal gradient text */
   .gradient-text {
     background: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)), hsl(var(--gold-dark)));
     -webkit-background-clip: text;
@@ -143,7 +143,7 @@
     background-clip: text;
   }
 
-  /* Gold shimmer */
+  /* Teal shimmer */
   .gold-shimmer {
     background: linear-gradient(
       120deg,
@@ -165,19 +165,12 @@
     50% { background-position: -200% 0; }
   }
 
-  @keyframes particle-float {
-    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.08; }
-    25% { transform: translate(15px, -25px) scale(1.2); opacity: 0.15; }
-    50% { transform: translate(-10px, -50px) scale(0.8); opacity: 0.05; }
-    75% { transform: translate(20px, -20px) scale(1.1); opacity: 0.12; }
-  }
-
   @keyframes hero-zoom {
-    0% { transform: scale(1.05); }
-    100% { transform: scale(1.12); }
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
   }
 
-  /* Gold glow border */
+  /* Glow border */
   .glow-border {
     @apply relative rounded-2xl overflow-hidden;
     border: 1px solid hsl(var(--gold) / 0.15);
@@ -199,17 +192,6 @@
   }
   .luxury-link:hover::after {
     @apply scale-x-100 origin-bottom-left;
-  }
-
-  /* Floating glow orb */
-  .glow-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.06;
-    pointer-events: none;
-    background: hsl(var(--gold));
-    animation: float 8s ease-in-out infinite;
   }
 
   /* Image hover zoom */
@@ -243,18 +225,6 @@
   .sale-tag {
     background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-dark)));
     @apply text-primary-foreground text-xs font-bold px-2.5 py-1 rounded-lg;
-  }
-
-  /* Reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   /* Countdown digit */
