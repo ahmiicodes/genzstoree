@@ -116,8 +116,8 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(40 60% 50% / 0.1)" },
-          "50%": { boxShadow: "0 0 40px hsl(40 60% 50% / 0.25)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(174 72% 40% / 0.1)" },
+          "50%": { boxShadow: "0 0 40px hsl(174 72% 40% / 0.25)" },
         },
         "pulse-soft": {
           "0%, 100%": { opacity: "1" },
