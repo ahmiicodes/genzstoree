@@ -5,6 +5,7 @@ import Footer from "../components/footer/Footer";
 import ProductImageGallery from "../components/product/ProductImageGallery";
 import ProductInfo from "../components/product/ProductInfo";
 import ProductDescription from "../components/product/ProductDescription";
+import ProductReviews from "../components/product/ProductReviews";
 import ProductCarousel from "../components/content/ProductCarousel";
 import WhatsAppButton from "../components/WhatsAppButton";
 import MobileStickyBar from "../components/product/MobileStickyBar";
@@ -56,6 +57,8 @@ const ProductDetail = () => {
             </div>
           </div>
         </section>
+
+        {productId && <ProductReviews productId={productId} />}
 
         <section className="w-full mt-16 lg:mt-24">
           <div className="mb-4 px-6">
