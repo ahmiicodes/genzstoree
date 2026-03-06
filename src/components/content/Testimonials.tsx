@@ -10,6 +10,14 @@ const testimonials = [
   { name: "Zainab T.", location: "Multan", rating: 4, text: "Good quality bags. Packaging was neat too." },
   { name: "Ali H.", location: "Peshawar", rating: 5, text: "COD makes everything stress-free. Great store!" },
   { name: "Sara N.", location: "Sialkot", rating: 5, text: "Ordered twice already. Never disappointed 💯" },
+  { name: "Nadia P.", location: "Gujranwala", rating: 5, text: "Amazing collection of unstitched suits. Best prices I've found online!" },
+  { name: "Hassan W.", location: "Hyderabad", rating: 5, text: "Received my electronics order next day. Incredible speed! 🚀" },
+  { name: "Maryam A.", location: "Bahawalpur", rating: 5, text: "The jewellery quality is outstanding for this price range. Love it!" },
+  { name: "Bilal K.", location: "Quetta", rating: 4, text: "Even delivers to Quetta fast. Very impressed with the service." },
+  { name: "Sana R.", location: "Sargodha", rating: 5, text: "My go-to store for perfumes now. Original products every time 💕" },
+  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for Eid. Everything was beautifully packed!" },
+  { name: "Rabia M.", location: "Sukkur", rating: 5, text: "Customer support on WhatsApp is so responsive. 5 stars!" },
+  { name: "Kamran S.", location: "Abbottabad", rating: 5, text: "Best online shopping experience in Pakistan. Period. 🔥" },
 ];
 
 // Duplicate for seamless infinite scroll
