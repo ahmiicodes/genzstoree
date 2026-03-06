@@ -77,10 +77,21 @@ const ProductImageGallery = () => {
           <div className="w-full aspect-square overflow-hidden cursor-pointer group touch-pan-y" onClick={() => handleImageClick(currentImageIndex)} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
             <img src={images[currentImageIndex]} alt={`Product view ${currentImageIndex + 1}`} className="w-full h-full object-cover select-none" />
           </div>
+          {/* Thumbnail strip */}
           {images.length > 1 && (
-            <div className="flex justify-center mt-4 gap-2">
-              {images.map((_, index) => (
-                <button key={index} onClick={() => setCurrentImageIndex(index)} className={`w-2 h-2 rounded-full transition-colors ${index === currentImageIndex ? 'bg-gold' : 'bg-muted'}`} />
+            <div className="flex gap-2 mt-3 overflow-x-auto pb-2 px-1 scrollbar-hide">
+              {images.map((img, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentImageIndex(index)}
+                  className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+                    index === currentImageIndex
+                      ? 'border-primary ring-1 ring-primary/30'
+                      : 'border-border/50 opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img src={img} alt={`Thumb ${index + 1}`} className="w-full h-full object-cover" />
+                </button>
               ))}
             </div>
           )}
