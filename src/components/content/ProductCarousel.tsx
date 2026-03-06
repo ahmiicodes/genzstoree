@@ -3,7 +3,7 @@ import {
   Carousel, CarouselContent, CarouselItem,
 } from "@/components/ui/carousel";
 import { Link } from "react-router-dom";
-import { getProducts, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { TrendingUp } from "lucide-react";
 
 interface ProductCarouselProps {
@@ -63,7 +63,7 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-foreground">{product.price}</p>
+                      <p className="text-sm font-bold text-foreground">{formatPrice(product.price)}</p>
                       {product.discount_percent && (
                         <span className="text-[10px] font-bold text-destructive bg-destructive/10 px-1.5 py-0.5 rounded">
                           -{product.discount_percent}%
@@ -71,7 +71,7 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
                       )}
                     </div>
                     {product.original_price && (
-                      <span className="text-xs text-muted-foreground line-through block">{product.original_price}</span>
+                      <span className="text-xs text-muted-foreground line-through block">{formatPrice(product.original_price)}</span>
                     )}
                     <h3 className="text-xs text-muted-foreground truncate">{product.name}</h3>
                   </div>
