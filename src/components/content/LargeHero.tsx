@@ -35,7 +35,7 @@ const LargeHero = () => {
                 href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500 rounded-xl hover:shadow-[0_0_30px_hsl(40_60%_50%/0.3)]"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold tracking-wider uppercase hover:bg-primary/90 transition-all duration-500 rounded-xl shadow-[0_4px_20px_hsl(var(--primary)/0.4)]"
               >
                 Shop Now
               </a>

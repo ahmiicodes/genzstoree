@@ -84,7 +84,7 @@ const HeroSlider = () => {
           </div>
           <Link
             to={slides[current].link}
-            className="hidden md:inline-flex items-center gap-2 px-8 py-4 bg-white text-foreground font-semibold rounded-xl hover:bg-primary hover:text-primary-foreground transition-all duration-300 text-sm tracking-wider"
+            className="hidden md:inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm tracking-wider shadow-[0_4px_20px_hsl(var(--primary)/0.4)]"
           >
             Shop Now
             <ArrowRight size={16} />
