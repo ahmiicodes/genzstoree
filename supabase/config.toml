@@ -1,1 +1,4 @@
 project_id = "wxpxwmkkyvjiluchsioh"
+
+[functions.verify-admin-pin]
+verify_jwt = false
