@@ -7,6 +7,7 @@ import ProductInfo from "../components/product/ProductInfo";
 import ProductDescription from "../components/product/ProductDescription";
 import ProductCarousel from "../components/content/ProductCarousel";
 import WhatsAppButton from "../components/WhatsAppButton";
+import MobileStickyBar from "../components/product/MobileStickyBar";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -73,6 +74,7 @@ const ProductDetail = () => {
 
       <Footer />
       <WhatsAppButton />
+      <MobileStickyBar />
     </div>
   );
 };
