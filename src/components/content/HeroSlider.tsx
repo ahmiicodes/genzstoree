@@ -70,7 +70,7 @@ const HeroSlider = () => {
               animation: i === current ? "hero-zoom 20s ease-in-out alternate infinite" : "none",
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
         </div>
       ))}
 

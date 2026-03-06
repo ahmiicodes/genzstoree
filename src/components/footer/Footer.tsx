@@ -21,7 +21,7 @@ const Footer = () => {
               <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">
                 WhatsApp: +92 300 000 0000
               </a>
-              <p>support@genzstore.pk</p>
+              <p>Supportgenz@gmail.com</p>
               <p>Mon–Sat: 10AM – 8PM (PKT)</p>
               <p className="text-gold font-medium">Cash on Delivery Available</p>
             </div>
