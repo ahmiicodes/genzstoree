@@ -1,5 +1,11 @@
 import { supabase } from "@/integrations/supabase/client";
 
+export function formatPrice(price: string | null | undefined): string {
+  if (!price) return "";
+  const num = price.replace(/[^0-9.]/g, "");
+  return num ? `Rs. ${Number(num).toLocaleString()}` : price;
+}
+
 export interface Product {
   id: string;
   name: string;

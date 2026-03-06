@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
-import { getProductById, type Product } from "@/lib/productStore";
+import { getProductById, formatPrice, type Product } from "@/lib/productStore";
 import { Flame, Truck, ShieldCheck, RotateCcw, Clock } from "lucide-react";
 
 const ProductInfo = () => {
@@ -19,10 +19,10 @@ const ProductInfo = () => {
 
   const whatsappNumber = "923000000000";
   const productName = product?.name || "Product";
-  const productPrice = product?.price || "";
+  const productPrice = formatPrice(product?.price) || "";
   const productCategory = product?.category || "Shop";
   const productDescription = product?.description || "High quality product available at Gen Z Store.";
-  const originalPrice = product?.original_price;
+  const originalPrice = product?.original_price ? formatPrice(product.original_price) : null;
   const discountPercent = product?.discount_percent;
   const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details. I'll pay Cash on Delivery.`);
 

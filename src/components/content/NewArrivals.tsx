@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { Sparkles } from "lucide-react";
 
 const NewArrivals = () => {
@@ -58,7 +58,7 @@ const NewArrivals = () => {
                     <span className="sale-tag text-[10px]">NEW</span>
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <p className="text-sm font-bold text-white">{product.price}</p>
+                    <p className="text-sm font-bold text-white">{formatPrice(product.price)}</p>
                     <h3 className="text-xs text-white/80 truncate">{product.name}</h3>
                   </div>
                 </div>
