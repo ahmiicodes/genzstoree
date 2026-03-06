@@ -1,0 +1,93 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { TrendingUp, ArrowRight } from "lucide-react";
+
+const BestSellers = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    getProducts().then(all => {
+      // Show products with discounts as "best sellers"
+      const discounted = all.filter(p => p.image && p.discount_percent && p.discount_percent > 0);
+      const fallback = discounted.length > 0 ? discounted : all.filter(p => p.image);
+      setProducts(fallback.slice(0, 6));
+    });
+  }, []);
+
+  if (products.length === 0) return null;
+
+  return (
+    <section className="py-16 px-6" aria-label="Best Selling Products">
+      <div className="container mx-auto">
+        <div className="flex items-center justify-between mb-10">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-3">
+              <TrendingUp size={12} className="text-primary" />
+              <span className="text-primary text-xs font-bold tracking-wider uppercase">Most Popular</span>
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+              Best Sellers
+            </h2>
+            <p className="text-muted-foreground text-sm mt-1">
+              Our customers' top picks across Pakistan
+            </p>
+          </div>
+          <Link
+            to="/category/shop"
+            className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          >
+            See All
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {products.map((product, i) => (
+            <Link
+              key={product.id}
+              to={`/product/${product.id}`}
+              className="group bold-card overflow-hidden"
+            >
+              <div className="aspect-[4/5] overflow-hidden relative">
+                <img
+                  src={product.image}
+                  alt={`${product.name} - Buy online in Pakistan`}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                />
+                {product.discount_percent && (
+                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-lg">
+                    {product.discount_percent}% OFF
+                  </div>
+                )}
+                <div className="absolute top-2 right-2 w-8 h-8 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center text-xs font-bold text-foreground border border-border/50">
+                  #{i + 1}
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="text-sm font-semibold text-foreground truncate mb-2 group-hover:text-primary transition-colors">
+                  {product.name}
+                </h3>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-primary font-bold">{formatPrice(product.price)}</span>
+                  {product.original_price && (
+                    <span className="text-muted-foreground text-xs line-through">{formatPrice(product.original_price)}</span>
+                  )}
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center mt-8 md:hidden">
+          <Link to="/category/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            View All Best Sellers <ArrowRight size={14} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default BestSellers;
