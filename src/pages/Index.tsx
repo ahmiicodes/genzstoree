@@ -43,10 +43,6 @@ const Index = () => {
         </RevealOnScroll>
 
         <RevealOnScroll>
-          <HowItWorks />
-        </RevealOnScroll>
-
-        <RevealOnScroll>
           <Testimonials />
         </RevealOnScroll>
 
