@@ -7,7 +7,7 @@ const AdminSettings = () => {
       icon: Store,
       items: [
         { label: "Store Name", value: "Gen Z Store" },
-        { label: "Contact Email", value: "support@genzstore.pk" },
+        { label: "Contact Email", value: "Supportgenz@gmail.com" },
         { label: "Currency", value: "PKR (Rs.)" },
         { label: "Country", value: "Pakistan 🇵🇰" },
       ],

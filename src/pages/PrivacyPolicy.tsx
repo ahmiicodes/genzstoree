@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
               </p>
               <div className="mt-4 text-muted-foreground">
                 <p>WhatsApp: +92 300 000 0000</p>
-                <p>Email: support@genzstore.pk</p>
+                <p>Email: Supportgenz@gmail.com</p>
               </div>
             </section>
           </div>
