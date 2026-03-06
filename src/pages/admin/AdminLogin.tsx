@@ -5,13 +5,12 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { checkIsAdmin } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
+import { Lock, ShieldCheck } from "lucide-react";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [pin, setPin] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -27,35 +26,32 @@ const AdminLogin = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!pin.trim()) return;
     setLoading(true);
 
     try {
-      if (isSignUp) {
-        const { error } = await supabase.auth.signUp({ email, password });
-        if (error) throw error;
-        
-        const isAdmin = await checkIsAdmin();
-        if (isAdmin) {
-          toast({ title: "Account created!", description: "Welcome to Gen Z Store Admin." });
-          navigate("/admin/dashboard");
-        } else {
-          await supabase.auth.signOut();
-          toast({ title: "Access denied", description: "This email is not authorized for admin access.", variant: "destructive" });
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
+      const { data, error } = await supabase.functions.invoke("verify-admin-pin", {
+        body: { pin: pin.trim() },
+      });
 
-        const isAdmin = await checkIsAdmin();
-        if (isAdmin) {
-          navigate("/admin/dashboard");
-        } else {
-          await supabase.auth.signOut();
-          toast({ title: "Access denied", description: "This email is not authorized for admin access.", variant: "destructive" });
-        }
-      }
+      if (error) throw new Error("Invalid PIN");
+      if (data?.error) throw new Error(data.error);
+
+      const { error: otpError } = await supabase.auth.verifyOtp({
+        token_hash: data.token_hash,
+        type: "magiclink",
+      });
+
+      if (otpError) throw otpError;
+
+      toast({ title: "Access granted", description: "Welcome to Admin Dashboard." });
+      navigate("/admin/dashboard");
     } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({
+        title: "Access denied",
+        description: error.message || "Invalid PIN. Please try again.",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
@@ -63,43 +59,32 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl font-light text-foreground">Gen Z Store Admin</h1>
-          <p className="text-sm text-muted-foreground">
-            {isSignUp ? "Create your admin account" : "Sign in to manage your store"}
-          </p>
+      <div className="w-full max-w-xs space-y-6">
+        <div className="text-center space-y-3">
+          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+            <ShieldCheck className="w-6 h-6 text-primary" />
+          </div>
+          <h1 className="text-xl font-light text-foreground">Admin Access</h1>
+          <p className="text-sm text-muted-foreground">Enter your PIN to continue</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            type="email"
-            placeholder="Email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="rounded-none"
-          />
-          <Input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={6}
-            className="rounded-none"
-          />
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              type="password"
+              placeholder="Enter Admin PIN"
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+              required
+              className="rounded-none pl-10 text-center tracking-[0.3em] text-lg"
+              autoFocus
+            />
+          </div>
           <Button type="submit" className="w-full rounded-none h-11 font-light" disabled={loading}>
-            {loading ? "Please wait..." : isSignUp ? "Create Account" : "Sign In"}
+            {loading ? "Verifying..." : "Unlock"}
           </Button>
         </form>
-
-        <button
-          onClick={() => setIsSignUp(!isSignUp)}
-          className="w-full text-center text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          {isSignUp ? "Already have an account? Sign in" : "First time? Create account"}
-        </button>
 
         <button
           onClick={() => navigate("/")}
