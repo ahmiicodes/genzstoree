@@ -29,8 +29,8 @@ const Navigation = () => {
     <>
       <nav className="relative bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="flex items-center justify-between h-16 px-4 md:px-6">
-          {/* Left: Logo + hamburger on mobile */}
-          <div className="flex items-center gap-3 min-w-0 shrink-0">
+          {/* Left: Logo */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               className="lg:hidden p-2 text-foreground hover:text-primary transition-colors duration-300"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -50,52 +50,65 @@ const Navigation = () => {
             </Link>
           </div>
 
-          {/* Center: Products dropdown button */}
-          <div
-            className="hidden lg:block relative"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium text-foreground/70 hover:text-foreground border border-border hover:border-primary/40 transition-all duration-300 hover:bg-primary/5">
-              Products
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-300 ${isProductsOpen ? "rotate-180" : ""}`}
-              />
-            </button>
+          {/* Center: Nav links */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link to="/" className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              Home
+            </Link>
 
-            {/* Dropdown */}
+            {/* Products with dropdown */}
             <div
-              className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[420px] bg-card/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.15)] overflow-hidden transition-all duration-300 origin-top ${
-                isProductsOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-              }`}
+              className="relative"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
             >
-              <div className="p-2">
-                {categories.map((cat, i) => (
-                  <Link
-                    key={cat}
-                    to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200 group"
-                    onClick={() => setIsProductsOpen(false)}
-                    style={{ animationDelay: `${i * 30}ms` }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary group-hover:scale-125 transition-all duration-300" />
-                    {cat}
-                  </Link>
-                ))}
-              </div>
-              <div className="border-t border-border/50 p-3">
-                <Link
-                  to="/category/shop"
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary/10 transition-all duration-300"
-                  onClick={() => setIsProductsOpen(false)}
-                >
-                  View All Products →
-                </Link>
+              <button className="nav-link inline-flex items-center gap-1 text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+                Products
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-300 ${isProductsOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+
+              <div
+                className={`absolute top-full left-1/2 -translate-x-1/2 pt-1 w-[240px] transition-all duration-300 origin-top ${
+                  isProductsOpen
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+                }`}
+              >
+                <div className="bg-card/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.15)] overflow-hidden p-2">
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat}
+                      to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200 group"
+                      onClick={() => setIsProductsOpen(false)}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary group-hover:scale-125 transition-all duration-300" />
+                      {cat}
+                    </Link>
+                  ))}
+                  <div className="border-t border-border/50 mt-1 pt-1">
+                    <Link
+                      to="/category/shop"
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary/10 transition-all duration-300"
+                      onClick={() => setIsProductsOpen(false)}
+                    >
+                      View All →
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <Link to="/about/our-story" className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              About Us
+            </Link>
+
+            <Link to="/faq" className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              FAQ
+            </Link>
           </div>
 
           {/* Right icons */}
@@ -156,13 +169,14 @@ const Navigation = () => {
         {isMobileMenuOpen && (
           <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
             <div className="px-6 py-6">
-              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3 font-medium">Categories</p>
+              <Link to="/" className="block text-sm font-medium text-foreground py-2.5" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2 mt-4 font-medium">Categories</p>
               <div className="space-y-1">
                 {categories.map((cat) => (
                   <Link
                     key={cat}
                     to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200"
+                    className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
@@ -171,9 +185,10 @@ const Navigation = () => {
                 ))}
               </div>
               <div className="mt-4 pt-4 border-t border-border/50 space-y-2">
-                <Link to="/about/our-story" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1" onClick={() => setIsMobileMenuOpen(false)}>Our Story</Link>
-                <Link to="/about/customer-care" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1" onClick={() => setIsMobileMenuOpen(false)}>Customer Care</Link>
-                <Link to="/about/delivery-info" className="block text-sm text-muted-foreground hover:text-primary transition-colors py-1" onClick={() => setIsMobileMenuOpen(false)}>Delivery Info</Link>
+                <Link to="/about/our-story" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
+                <Link to="/faq" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>
+                <Link to="/about/customer-care" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>Customer Care</Link>
+                <Link to="/about/delivery-info" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>Delivery Info</Link>
               </div>
             </div>
           </div>
