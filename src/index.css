@@ -194,6 +194,20 @@
     @apply scale-x-100 origin-bottom-left;
   }
 
+  /* Nav link underline animation */
+  .nav-link {
+    @apply relative inline-block;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute w-full h-[2px] bottom-3 left-0 origin-bottom-right transition-transform duration-400 scale-x-0;
+    background: hsl(var(--primary));
+    border-radius: 1px;
+  }
+  .nav-link:hover::after {
+    @apply scale-x-100 origin-bottom-left;
+  }
+
   /* Image hover zoom */
   .img-zoom { @apply overflow-hidden; }
   .img-zoom img { @apply transition-transform duration-700 ease-out; }
