@@ -24,17 +24,14 @@ export interface Product {
 }
 
 export const categories = [
+  "Eid Collection",
   "Women's Unstitched",
   "Women's Stitched",
   "Men's Clothing",
   "Kids & Baby",
   "Perfumes",
   "Jewellery",
-  "Beauty",
-  "Bags & Accessories",
   "Home & Gifts",
-  "Electronics",
-  "Health & Wellness",
 ];
 
 export async function getProducts(): Promise<Product[]> {
