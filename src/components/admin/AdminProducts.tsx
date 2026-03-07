@@ -226,14 +226,20 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     URL.revokeObjectURL(url);
   };
 
-  const addImageUrl = () => setForm({ ...form, images: [...form.images, ""] });
+  const addImageUrl = () => {
+    if (form.images.length === 0 && form.image) {
+      setForm({ ...form, images: [form.image, ""] });
+    } else {
+      setForm({ ...form, images: [...form.images, ""] });
+    }
+  };
   const updateImageUrl = (i: number, v: string) => {
     const imgs = [...form.images]; imgs[i] = v;
-    setForm({ ...form, images: imgs, image: imgs[0] || form.image });
+    setForm({ ...form, images: imgs, image: imgs.find(url => url) || "" });
   };
   const removeImageUrl = (i: number) => {
     const imgs = form.images.filter((_, idx) => idx !== i);
-    setForm({ ...form, images: imgs, image: imgs[0] || "" });
+    setForm({ ...form, images: imgs, image: imgs.find(url => url) || "" });
   };
 
   const catCounts = useMemo(() => {
