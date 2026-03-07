@@ -2,12 +2,13 @@ import { Link, useParams } from "react-router-dom";
 
 const tabs = [
   { label: "All", slug: "shop" },
+  { label: "Eid Collection", slug: "eid-collection" },
   { label: "Women", slug: "women" },
   { label: "Men", slug: "men" },
-  { label: "Beauty & Fashion", slug: "beauty" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home", slug: "home" },
   { label: "Kids", slug: "kids" },
+  { label: "Perfumes", slug: "perfumes" },
+  { label: "Jewellery", slug: "jewellery" },
+  { label: "Home & Gifts", slug: "home-gifts" },
 ];
 
 const CategoryTabs = () => {
@@ -25,8 +26,8 @@ const CategoryTabs = () => {
               to={`/category/${tab.slug}`}
               className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
                 isActive
-                  ? "bg-gold text-primary-foreground border-gold"
-                  : "bg-transparent text-muted-foreground border-border hover:border-gold/50 hover:text-foreground"
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
               }`}
             >
               {tab.label}

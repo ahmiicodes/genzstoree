@@ -82,7 +82,7 @@ const FlashSaleCTA = () => {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/category/shop"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-background font-bold rounded-xl hover:bg-white/90 transition-all duration-300 text-sm tracking-wider shadow-lg hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-background text-foreground font-bold rounded-xl hover:bg-background/90 transition-all duration-300 text-sm tracking-wider shadow-lg hover:-translate-y-0.5"
               >
                 <Zap size={16} />
                 Shop the Sale Now
