@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon, ShoppingBag as BagIcon, ChevronDown } from "lucide-react";
+import { Sun, Moon, ShoppingBag as BagIcon } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useCart } from "@/lib/cartStore";
 import { categories } from "@/lib/productStore";
@@ -62,12 +62,8 @@ const Navigation = () => {
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              <button className="nav-link inline-flex items-center gap-1 text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              <button className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
                 Products
-                <ChevronDown
-                  size={13}
-                  className={`transition-transform duration-300 ${isProductsOpen ? "rotate-180" : ""}`}
-                />
               </button>
 
               <div
@@ -106,9 +102,6 @@ const Navigation = () => {
               About Us
             </Link>
 
-            <Link to="/faq" className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
-              FAQ
-            </Link>
           </div>
 
           {/* Right icons */}
