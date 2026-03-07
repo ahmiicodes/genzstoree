@@ -200,7 +200,7 @@
   }
   .nav-link::after {
     content: '';
-    @apply absolute w-full h-[2px] bottom-3 left-0 origin-bottom-right transition-transform duration-400 scale-x-0;
+    @apply absolute w-full h-[2px] bottom-3 left-0 origin-bottom-right transition-transform duration-300 scale-x-0;
     background: hsl(var(--primary));
     border-radius: 1px;
   }
