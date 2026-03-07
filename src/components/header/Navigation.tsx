@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon, ShoppingBag as BagIcon, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sun, Moon, ShoppingBag as BagIcon, ChevronDown } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useCart } from "@/lib/cartStore";
 import { categories } from "@/lib/productStore";
@@ -9,16 +9,20 @@ import ShoppingBag from "./ShoppingBag";
 const Navigation = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { itemCount, setIsOpen } = useCart();
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const popularSearches = ["Eid Suits", "Perfumes", "Jewellery", "Skincare", "Men's Track Suits", "Eid Gifts"];
 
-  const scroll = (dir: "left" | "right") => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: dir === "left" ? -200 : 200, behavior: "smooth" });
-    }
+  const handleMouseEnter = () => {
+    if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
+    setIsProductsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    dropdownTimeout.current = setTimeout(() => setIsProductsOpen(false), 200);
   };
 
   return (
@@ -27,9 +31,8 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16 px-4 md:px-6">
           {/* Left: Logo + hamburger on mobile */}
           <div className="flex items-center gap-3 min-w-0 shrink-0">
-            {/* Mobile hamburger */}
             <button
-              className="lg:hidden p-2 text-foreground hover:text-gold transition-colors duration-300"
+              className="lg:hidden p-2 text-foreground hover:text-primary transition-colors duration-300"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -40,7 +43,6 @@ const Navigation = () => {
               </div>
             </button>
 
-            {/* Logo */}
             <Link to="/" className="block shrink-0">
               <span className="font-display text-xl font-semibold tracking-tight gold-shimmer">
                 Gen Z Store
@@ -48,29 +50,52 @@ const Navigation = () => {
             </Link>
           </div>
 
-          {/* Center: Scrollable category chain - desktop only */}
-          <div className="hidden lg:flex items-center gap-1.5 flex-1 max-w-2xl mx-6">
-            <button onClick={() => scroll("left")} className="p-1.5 rounded-full border border-border hover:border-primary hover:bg-primary/5 text-muted-foreground hover:text-primary transition-all duration-300 shrink-0">
-              <ChevronLeft size={14} />
+          {/* Center: Products dropdown button */}
+          <div
+            className="hidden lg:block relative"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium text-foreground/70 hover:text-foreground border border-border hover:border-primary/40 transition-all duration-300 hover:bg-primary/5">
+              Products
+              <ChevronDown
+                size={14}
+                className={`transition-transform duration-300 ${isProductsOpen ? "rotate-180" : ""}`}
+              />
             </button>
+
+            {/* Dropdown */}
             <div
-              ref={scrollRef}
-              className="flex gap-2 overflow-x-auto pb-0"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+              className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[420px] bg-card/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.15)] overflow-hidden transition-all duration-300 origin-top ${
+                isProductsOpen
+                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+              }`}
             >
-              {categories.map((cat) => (
+              <div className="p-2">
+                {categories.map((cat, i) => (
+                  <Link
+                    key={cat}
+                    to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200 group"
+                    onClick={() => setIsProductsOpen(false)}
+                    style={{ animationDelay: `${i * 30}ms` }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary group-hover:scale-125 transition-all duration-300" />
+                    {cat}
+                  </Link>
+                ))}
+              </div>
+              <div className="border-t border-border/50 p-3">
                 <Link
-                  key={cat}
-                  to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
-                  className="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border border-border hover:border-primary/50 hover:text-primary text-muted-foreground bg-transparent hover:bg-primary/5 shrink-0"
+                  to="/category/shop"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary/10 transition-all duration-300"
+                  onClick={() => setIsProductsOpen(false)}
                 >
-                  {cat}
+                  View All Products →
                 </Link>
-              ))}
+              </div>
             </div>
-            <button onClick={() => scroll("right")} className="p-1.5 rounded-full border border-border hover:border-primary hover:bg-primary/5 text-muted-foreground hover:text-primary transition-all duration-300 shrink-0">
-              <ChevronRight size={14} />
-            </button>
           </div>
 
           {/* Right icons */}
@@ -127,18 +152,20 @@ const Navigation = () => {
           </div>
         )}
 
-        {/* Mobile menu - show categories */}
+        {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-slide-in">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
             <div className="px-6 py-6">
-              <div className="flex flex-wrap gap-2">
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3 font-medium">Categories</p>
+              <div className="space-y-1">
                 {categories.map((cat) => (
                   <Link
                     key={cat}
                     to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
-                    className="px-4 py-2 rounded-full text-sm font-medium border border-border hover:border-primary/50 hover:text-primary text-muted-foreground transition-all duration-300"
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
                     {cat}
                   </Link>
                 ))}
