@@ -226,14 +226,20 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     URL.revokeObjectURL(url);
   };
 
-  const addImageUrl = () => setForm({ ...form, images: [...form.images, ""] });
+  const addImageUrl = () => {
+    if (form.images.length === 0 && form.image) {
+      setForm({ ...form, images: [form.image, ""] });
+    } else {
+      setForm({ ...form, images: [...form.images, ""] });
+    }
+  };
   const updateImageUrl = (i: number, v: string) => {
     const imgs = [...form.images]; imgs[i] = v;
-    setForm({ ...form, images: imgs, image: imgs[0] || form.image });
+    setForm({ ...form, images: imgs, image: imgs.find(url => url) || "" });
   };
   const removeImageUrl = (i: number) => {
     const imgs = form.images.filter((_, idx) => idx !== i);
-    setForm({ ...form, images: imgs, image: imgs[0] || "" });
+    setForm({ ...form, images: imgs, image: imgs.find(url => url) || "" });
   };
 
   const catCounts = useMemo(() => {
@@ -580,21 +586,22 @@ const MediaUploadForm = ({
           </div>
           <input ref={imageInputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => handleFileUpload(e.target.files, 'images')} />
         </div>
-        <Input placeholder="Main image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
-        {(form.images.length > 0 || form.image) && (
+        {form.images.length > 0 && (
           <div className="flex gap-2 flex-wrap">
-            {form.image && <img src={form.image} alt="Main" className="w-16 h-16 object-cover rounded-lg border-2 border-gold" />}
-            {form.images.filter(img => img && img !== form.image).map((img, i) => (
-              <img key={i} src={img} alt="" className="w-16 h-16 object-cover rounded-lg border border-border" />
+            {form.images.filter(img => img).map((img, i) => (
+              <img key={i} src={img} alt="" className={`w-16 h-16 object-cover rounded-lg ${i === 0 ? 'border-2 border-gold' : 'border border-border'}`} />
             ))}
           </div>
         )}
         {form.images.map((img, i) => (
           <div key={i} className="flex gap-2 items-center">
-            <Input placeholder={`Image URL ${i + 1}`} value={img} onChange={(e) => updateImageUrl(i, e.target.value)} className="flex-1 text-xs" />
+            <Input placeholder={i === 0 ? "Main image URL" : `Image URL ${i + 1}`} value={img} onChange={(e) => updateImageUrl(i, e.target.value)} className="flex-1 text-xs" />
             <Button type="button" variant="ghost" size="icon" onClick={() => removeImageUrl(i)} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
           </div>
         ))}
+        {form.images.length === 0 && (
+          <Input placeholder="Main image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+        )}
         {uploading && <p className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</p>}
       </div>
 
