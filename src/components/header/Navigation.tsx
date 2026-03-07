@@ -62,12 +62,8 @@ const Navigation = () => {
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              <button className="nav-link inline-flex items-center gap-1 text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              <button className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
                 Products
-                <ChevronDown
-                  size={13}
-                  className={`transition-transform duration-300 ${isProductsOpen ? "rotate-180" : ""}`}
-                />
               </button>
 
               <div
