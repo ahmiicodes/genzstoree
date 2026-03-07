@@ -102,9 +102,6 @@ const Navigation = () => {
               About Us
             </Link>
 
-            <Link to="/faq" className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
-              FAQ
-            </Link>
           </div>
 
           {/* Right icons */}
