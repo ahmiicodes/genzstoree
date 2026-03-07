@@ -1,0 +1,98 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    const { messages } = await req.json();
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+
+    // Fetch products from DB for context
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const { data: products } = await supabase
+      .from("products")
+      .select("name, category, price, original_price, discount_percent, description, is_new")
+      .limit(200);
+
+    const productContext = (products || [])
+      .map((p: any) => {
+        let info = `- ${p.name} | Category: ${p.category} | Price: ${p.price}`;
+        if (p.original_price) info += ` (was ${p.original_price}, ${p.discount_percent}% off)`;
+        if (p.is_new) info += " [NEW]";
+        if (p.description) info += ` | ${p.description.slice(0, 120)}`;
+        return info;
+      })
+      .join("\n");
+
+    const systemPrompt = `You are GenZ Store's friendly and professional AI shopping assistant. You help customers find products, answer questions about sizing, delivery, returns, and guide them through their shopping experience.
+
+STORE INFO:
+- Name: GenZ Store
+- Delivery: Nationwide delivery across Pakistan, 3-5 business days
+- Returns: 7-day easy return policy
+- Payment: Cash on Delivery (COD) available
+- Contact: WhatsApp support available
+
+CURRENT PRODUCTS IN STORE:
+${productContext || "No products currently listed."}
+
+GUIDELINES:
+- Be warm, helpful, and conversational
+- If a customer asks about a product, provide details from the catalog above
+- If asked about a product not in stock, politely say it's not currently available and suggest similar items
+- For order tracking or specific account issues, suggest contacting WhatsApp support
+- Always recommend checking the website for the latest products
+- Use Pakistani Rupees (Rs.) for prices
+- Keep responses concise but informative
+- If you don't know something, be honest and suggest contacting support`;
+
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "google/gemini-3-flash-preview",
+        messages: [{ role: "system", content: systemPrompt }, ...messages],
+        stream: true,
+      }),
+    });
+
+    if (!response.ok) {
+      if (response.status === 429) {
+        return new Response(JSON.stringify({ error: "Too many requests, please try again shortly." }), {
+          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (response.status === 402) {
+        return new Response(JSON.stringify({ error: "Service temporarily unavailable." }), {
+          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const t = await response.text();
+      console.error("AI gateway error:", response.status, t);
+      return new Response(JSON.stringify({ error: "AI service error" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(response.body, {
+      headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+    });
+  } catch (e) {
+    console.error("chat-support error:", e);
+    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }), {
+      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});

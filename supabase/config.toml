@@ -2,3 +2,6 @@ project_id = "wxpxwmkkyvjiluchsioh"
 
 [functions.verify-admin-pin]
 verify_jwt = false
+
+[functions.chat-support]
+verify_jwt = false
