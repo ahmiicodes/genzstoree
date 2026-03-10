@@ -21,8 +21,8 @@ const Footer = () => {
           <div>
             <h4 className="text-gold text-xs tracking-[0.2em] uppercase font-light mb-4">Contact</h4>
             <div className="space-y-3 text-sm font-light text-muted-foreground">
-              <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">
-                WhatsApp: +92 300 000 0000
+              <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">
+                WhatsApp: +92 312 4027080
               </a>
               <p>Supportgenz@gmail.com</p>
               <p>Mon–Sat: 10AM – 8PM (PKT)</p>
@@ -68,7 +68,7 @@ const Footer = () => {
             <h4 className="text-gold text-xs tracking-[0.2em] uppercase font-light mb-4">Connect</h4>
             <ul className="space-y-2">
               <li>
-                <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
+                <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
                   WhatsApp
                 </a>
               </li>

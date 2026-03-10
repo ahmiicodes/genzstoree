@@ -47,7 +47,7 @@ const Checkout = () => {
       `Payment: Cash on Delivery`
     );
 
-    window.open(`https://wa.me/923000000000?text=${orderMessage}`, '_blank');
+    window.open(`https://wa.me/923124027080?text=${orderMessage}`, '_blank');
 
     clearCart();
     setIsProcessing(false);

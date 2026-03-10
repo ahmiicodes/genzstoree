@@ -50,7 +50,7 @@ const ReturnPolicy = () => {
                   <div className="text-3xl">📱</div>
                   <h4 className="text-lg font-light text-foreground">Step 1</h4>
                   <p className="text-muted-foreground text-sm">
-                    Contact us on WhatsApp at +92 300 000 0000 with your order ID and photos
+                    Contact us on WhatsApp at +92 312 4027080 with your order ID and photos
                   </p>
                 </div>
                 <div className="space-y-3 text-center">
@@ -92,7 +92,7 @@ const ReturnPolicy = () => {
               <p className="text-muted-foreground mb-6">
                 Our customer care team is available on WhatsApp to help you with any return or exchange queries. We respond within minutes during business hours.
               </p>
-              <a href="https://wa.me/923000000000?text=Hi!%20I%20need%20help%20with%20a%20return." target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/923124027080?text=Hi!%20I%20need%20help%20with%20a%20return." target="_blank" rel="noopener noreferrer">
                 <button className="bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
                   Contact Us on WhatsApp
                 </button>

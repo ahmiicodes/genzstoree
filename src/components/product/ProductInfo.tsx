@@ -21,7 +21,7 @@ const ProductInfo = () => {
     }
   }, [productId]);
 
-  const whatsappNumber = "923000000000";
+  const whatsappNumber = "923124027080";
   const productName = product?.name || "Product";
   const productPrice = formatPrice(product?.price) || "";
   const productCategory = product?.category || "Shop";

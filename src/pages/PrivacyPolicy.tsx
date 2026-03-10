@@ -86,7 +86,7 @@ const PrivacyPolicy = () => {
                 If you have any questions about this Privacy Policy, please contact us:
               </p>
               <div className="mt-4 text-muted-foreground">
-                <p>WhatsApp: +92 300 000 0000</p>
+                <p>WhatsApp: +92 312 4027080</p>
                 <p>Email: Supportgenz@gmail.com</p>
               </div>
             </section>
