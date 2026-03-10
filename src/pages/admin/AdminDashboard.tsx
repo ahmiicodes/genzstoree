@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { getProducts, checkIsAdmin, type Product } from "@/lib/productStore";
+import { useIsMobile } from "@/hooks/use-mobile";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminOverview from "@/components/admin/AdminOverview";
 import AdminProducts from "@/components/admin/AdminProducts";
@@ -12,6 +13,7 @@ import AdminOrders from "@/components/admin/AdminOrders";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -40,10 +42,10 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="min-h-screen bg-background flex flex-col md:flex-row">
       <AdminSidebar activeSection={activeSection} onSectionChange={setActiveSection} />
-      <main className="flex-1 overflow-y-auto">
-        <div className="max-w-6xl mx-auto p-6">
+      <main className={`flex-1 overflow-y-auto ${isMobile ? 'pt-14' : ''}`}>
+        <div className="max-w-6xl mx-auto p-4 md:p-6">
           {activeSection === "dashboard" && <AdminOverview products={products} />}
           {activeSection === "orders" && <AdminOrders />}
           {activeSection === "products" && <AdminProducts products={products} onRefresh={refresh} />}
