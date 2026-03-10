@@ -15,4 +15,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/dashboard
 
-Sitemap: https://wxpxwmkkyvjiluchsioh.supabase.co/functions/v1/sitemap
+Sitemap: https://genzstoree.lovable.app/sitemap.xml
