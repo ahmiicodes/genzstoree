@@ -10,7 +10,6 @@ const Navigation = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const { itemCount, setIsOpen } = useCart();
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
