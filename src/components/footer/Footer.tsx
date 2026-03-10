@@ -6,7 +6,10 @@ const Footer = () => {
       <div>
         {/* Top section with brand */}
         <div className="text-center mb-12">
-          <span className="font-display text-2xl font-semibold gold-shimmer">Gen Z Store</span>
+          <div className="flex items-center justify-center gap-3">
+            <img src="/logo.png" alt="Gen Z Storee" className="h-10 w-auto" />
+            <span className="font-display text-2xl font-bold text-foreground">Storee</span>
+          </div>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
             Pakistan's premium marketplace — curated deals on fashion, beauty, electronics & more. Cash on Delivery all over Pakistan.
           </p>
