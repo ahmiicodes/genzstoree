@@ -65,9 +65,9 @@ const BlogPost = () => {
           "publisher": {
             "@type": "Organization",
             "name": "Gen Z Store",
-            "logo": { "@type": "ImageObject", "url": "https://genzstoree.lovable.app/logo.png" },
+            "logo": { "@type": "ImageObject", "url": "https://www.genzstoree.site/logo.png" },
           },
-          "mainEntityOfPage": `https://genzstoree.lovable.app/blog/${post.slug}`,
+          "mainEntityOfPage": `https://www.genzstoree.site/blog/${post.slug}`,
         },
         {
           "@context": "https://schema.org",
