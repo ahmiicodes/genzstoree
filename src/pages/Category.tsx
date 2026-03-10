@@ -93,8 +93,8 @@ const Category = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://genzstoree.lovable.app/" },
-      { "@type": "ListItem", "position": 2, "name": meta.title.split("—")[0].trim(), "item": `https://genzstoree.lovable.app/category/${category}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
+      { "@type": "ListItem", "position": 2, "name": meta.title.split("—")[0].trim(), "item": `https://www.genzstoree.site/category/${category}` }
     ]
   };
 
