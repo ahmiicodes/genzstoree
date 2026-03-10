@@ -9,6 +9,7 @@ const BASE_URL = "https://genzstoree.lovable.app";
 
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
+  { path: "/blog", priority: "0.8", changefreq: "daily" },
   { path: "/category/eid-collection", priority: "0.9", changefreq: "daily" },
   { path: "/category/womens-unstitched", priority: "0.8", changefreq: "weekly" },
   { path: "/category/womens-stitched", priority: "0.8", changefreq: "weekly" },
@@ -47,6 +48,13 @@ Deno.serve(async (req) => {
       .select("id, updated_at")
       .order("updated_at", { ascending: false });
 
+    // Fetch all blog posts
+    const { data: blogPosts } = await supabase
+      .from("blog_posts")
+      .select("slug, updated_at")
+      .eq("published", true)
+      .order("updated_at", { ascending: false });
+
     const today = new Date().toISOString().split("T")[0];
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -75,6 +83,22 @@ Deno.serve(async (req) => {
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>`;
+      }
+    }
+
+    // Blog posts
+    if (blogPosts) {
+      for (const post of blogPosts) {
+        const lastmod = post.updated_at
+          ? new Date(post.updated_at).toISOString().split("T")[0]
+          : today;
+        xml += `
+  <url>
+    <loc>${BASE_URL}/blog/${post.slug}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>`;
       }
     }
