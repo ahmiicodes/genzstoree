@@ -110,9 +110,6 @@ const Navigation = () => {
 
           {/* Right icons */}
           <div className="flex items-center space-x-1 shrink-0">
-            <button onClick={toggleTheme} className="p-2 text-foreground/60 hover:text-primary transition-colors duration-300" aria-label="Toggle theme">
-              {theme === "dark" ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
-            </button>
             <button className="p-2 text-foreground/60 hover:text-primary transition-colors duration-300" aria-label="Search" onClick={() => setIsSearchOpen(!isSearchOpen)}>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
