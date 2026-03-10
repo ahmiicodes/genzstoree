@@ -50,7 +50,7 @@ const ReturnPolicy = () => {
                   <div className="text-3xl">📱</div>
                   <h4 className="text-lg font-light text-foreground">Step 1</h4>
                   <p className="text-muted-foreground text-sm">
-                    Contact us on WhatsApp at +92 300 000 0000 with your order ID and photos
+                    Contact us on WhatsApp at +92 312 4027080 with your order ID and photos
                   </p>
                 </div>
                 <div className="space-y-3 text-center">
