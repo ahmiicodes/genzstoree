@@ -6,7 +6,7 @@ const Footer = () => {
       <div>
         {/* Top section with brand */}
         <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-1">
             <img src="/logo.png" alt="Gen Z Storee" className="h-14 w-auto mix-blend-screen" />
             <span className="font-display text-2xl font-bold text-foreground">Storee</span>
           </div>
