@@ -25,7 +25,7 @@ const Footer = () => {
                 WhatsApp: +92 312 4027080
               </a>
               <p>Supportgenz@gmail.com</p>
-              <p>Mon–Sat: 10AM – 8PM (PKT)</p>
+              
               <p className="text-gold font-medium">Cash on Delivery Available</p>
             </div>
           </div>
