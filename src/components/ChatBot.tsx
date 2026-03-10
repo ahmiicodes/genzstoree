@@ -120,7 +120,7 @@ const ChatBot = () => {
       <button
         onClick={() => setOpen(!open)}
         className={cn(
-          "fixed bottom-20 left-4 z-[60] w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110",
+          "fixed bottom-6 left-6 z-[60] w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110",
           "bg-primary text-primary-foreground",
           open && "rotate-90 scale-90"
         )}
