@@ -1,5 +1,5 @@
 const WhatsAppButton = () => {
-  const whatsappNumber = "923000000000";
+  const whatsappNumber = "923124027080";
   const message = encodeURIComponent("Hi! I'd like to place an order from Gen Z Store.");
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 
