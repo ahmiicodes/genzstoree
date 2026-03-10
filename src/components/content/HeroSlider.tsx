@@ -121,15 +121,15 @@ const HeroSlider = () => {
             </div>
 
             {/* Trust badge */}
-            <div className="flex items-center gap-4 mt-6 animate-fade-in stagger-3 opacity-0">
+            <div className="flex flex-wrap items-center gap-2 md:gap-4 mt-6 animate-fade-in stagger-3 opacity-0">
               <div className="flex items-center gap-1.5 text-white/60 text-xs">
                 <Clock size={12} />
-                <span>Limited Stock Available</span>
+                <span>Limited Stock</span>
               </div>
-              <span className="text-white/30">•</span>
-              <span className="text-white/60 text-xs">🚚 Free Delivery Over Rs. 3,000</span>
-              <span className="text-white/30">•</span>
-              <span className="text-white/60 text-xs">💵 Cash on Delivery</span>
+              <span className="text-white/30 hidden md:inline">•</span>
+              <span className="text-white/60 text-xs">🚚 Free Delivery 3,000+</span>
+              <span className="text-white/30 hidden md:inline">•</span>
+              <span className="text-white/60 text-xs">💵 COD</span>
             </div>
           </div>
         </div>
@@ -149,21 +149,23 @@ const HeroSlider = () => {
         ))}
       </div>
 
-      {/* Arrows */}
-      <button
-        onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft size={20} />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
-        aria-label="Next slide"
-      >
-        <ChevronRight size={20} />
-      </button>
+      {/* Arrows — positioned at bottom-right, away from text */}
+      <div className="absolute bottom-4 right-4 md:right-8 z-20 flex items-center gap-2">
+        <button
+          onClick={prev}
+          className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          onClick={next}
+          className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
     </section>
   );
 };

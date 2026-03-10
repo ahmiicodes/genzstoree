@@ -116,11 +116,11 @@ const ChatBot = () => {
 
   return (
     <>
-      {/* Floating button */}
+      {/* Floating button — bottom-left */}
       <button
         onClick={() => setOpen(!open)}
         className={cn(
-          "fixed bottom-20 right-4 z-[60] w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110",
+          "fixed bottom-20 left-4 z-[60] w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110",
           "bg-primary text-primary-foreground",
           open && "rotate-90 scale-90"
         )}
@@ -129,9 +129,9 @@ const ChatBot = () => {
         {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
       </button>
 
-      {/* Chat panel */}
+      {/* Chat panel — bottom-left */}
       {open && (
-        <div className="fixed bottom-36 right-4 z-[60] w-[360px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[calc(100vh-10rem)] rounded-2xl shadow-2xl border border-border bg-background flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-300">
+        <div className="fixed bottom-36 left-4 z-[60] w-[360px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[calc(100vh-10rem)] rounded-2xl shadow-2xl border border-border bg-background flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-300">
           {/* Header */}
           <div className="bg-primary text-primary-foreground px-4 py-3 flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-primary-foreground/20 flex items-center justify-center">

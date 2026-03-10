@@ -1,10 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, Package, Settings, LogOut, Store, Link as LinkIcon,
-  Upload, Tag, ChevronLeft, ChevronRight, ShoppingCart
+  LayoutDashboard, Package, Settings, LogOut, Store,
+  Upload, Tag, ChevronLeft, ChevronRight, ShoppingCart, Menu, X
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface AdminSidebarProps {
   activeSection: string;
@@ -22,25 +23,48 @@ const menuItems = [
 
 const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close mobile sidebar on section change
+  const handleSectionChange = (section: string) => {
+    onSectionChange(section);
+    if (isMobile) setMobileOpen(false);
+  };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/admin");
   };
 
-  return (
-    <aside className={`${collapsed ? 'w-16' : 'w-60'} h-screen sticky top-0 bg-sidebar border-r border-sidebar-border flex flex-col transition-all duration-300`}>
+  // Close on escape
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
+
+  const sidebarContent = (
+    <>
       {/* Logo */}
       <div className="h-14 flex items-center justify-between px-4 border-b border-sidebar-border">
-        {!collapsed && (
+        {(!collapsed || isMobile) && (
           <span className="font-display text-sm font-semibold text-sidebar-foreground gold-shimmer">
             Gen Z Store
           </span>
         )}
-        <button onClick={() => setCollapsed(!collapsed)} className="p-1 text-sidebar-foreground hover:text-gold transition-colors">
-          {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-        </button>
+        {isMobile ? (
+          <button onClick={() => setMobileOpen(false)} className="p-1 text-sidebar-foreground hover:text-gold transition-colors">
+            <X className="w-5 h-5" />
+          </button>
+        ) : (
+          <button onClick={() => setCollapsed(!collapsed)} className="p-1 text-sidebar-foreground hover:text-gold transition-colors">
+            {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          </button>
+        )}
       </div>
 
       {/* Nav */}
@@ -51,7 +75,7 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
           return (
             <button
               key={item.id}
-              onClick={() => onSectionChange(item.id)}
+              onClick={() => handleSectionChange(item.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 ${
                 isActive
                   ? 'bg-sidebar-accent text-gold font-medium'
@@ -59,7 +83,7 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
               }`}
             >
               <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-gold' : ''}`} />
-              {!collapsed && <span>{item.label}</span>}
+              {(!collapsed || isMobile) && <span>{item.label}</span>}
             </button>
           );
         })}
@@ -72,16 +96,50 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
         >
           <Store className="w-4 h-4 flex-shrink-0" />
-          {!collapsed && <span>View Store</span>}
+          {(!collapsed || isMobile) && <span>View Store</span>}
         </Link>
         <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
         >
           <LogOut className="w-4 h-4 flex-shrink-0" />
-          {!collapsed && <span>Sign Out</span>}
+          {(!collapsed || isMobile) && <span>Sign Out</span>}
         </button>
       </div>
+    </>
+  );
+
+  // Mobile: hamburger + overlay sidebar
+  if (isMobile) {
+    return (
+      <>
+        {/* Mobile top bar */}
+        <div className="fixed top-0 left-0 right-0 z-50 h-14 bg-sidebar border-b border-sidebar-border flex items-center px-4 gap-3">
+          <button onClick={() => setMobileOpen(true)} className="p-1.5 text-sidebar-foreground hover:text-gold transition-colors">
+            <Menu className="w-5 h-5" />
+          </button>
+          <span className="font-display text-sm font-semibold text-sidebar-foreground gold-shimmer">
+            Gen Z Store Admin
+          </span>
+        </div>
+
+        {/* Overlay */}
+        {mobileOpen && (
+          <div className="fixed inset-0 z-[70] flex">
+            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
+            <aside className="relative w-64 h-full bg-sidebar flex flex-col z-10 animate-in slide-in-from-left duration-200">
+              {sidebarContent}
+            </aside>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // Desktop sidebar
+  return (
+    <aside className={`${collapsed ? 'w-16' : 'w-60'} h-screen sticky top-0 bg-sidebar border-r border-sidebar-border flex flex-col transition-all duration-300`}>
+      {sidebarContent}
     </aside>
   );
 };
