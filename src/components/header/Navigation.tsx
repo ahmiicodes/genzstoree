@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon, ShoppingBag as BagIcon } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { ShoppingBag as BagIcon } from "lucide-react";
+import { useCart } from "@/lib/cartStore";
 import { useCart } from "@/lib/cartStore";
 import { categories } from "@/lib/productStore";
 import ShoppingBag from "./ShoppingBag";
