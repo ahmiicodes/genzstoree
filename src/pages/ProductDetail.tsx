@@ -59,9 +59,9 @@ const ProductDetail = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://genzstoree.lovable.app/" },
-        { "@type": "ListItem", "position": 2, "name": productCategory, "item": `https://genzstoree.lovable.app/category/${productCategory.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}` },
-        { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://genzstoree.lovable.app/product/${product.id}` }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
+        { "@type": "ListItem", "position": 2, "name": productCategory, "item": `https://www.genzstoree.site/category/${productCategory.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}` },
+        { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site/product/${product.id}` }
       ]
     }
   ] : undefined;

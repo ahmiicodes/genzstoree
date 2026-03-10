@@ -11,7 +11,7 @@ interface SEOHeadProps {
   noindex?: boolean;
 }
 
-const BASE_URL = "https://genzstoree.lovable.app";
+const BASE_URL = "https://www.genzstoree.site";
 const DEFAULT_OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/dwulK0pAesPVMn1r9er1N9a40Fo2/social-images/social-1772818223984-screencapture-preview-genzstoree-lovable-app-2026-03-06-22_27_58.webp";
 
 const SEOHead = ({

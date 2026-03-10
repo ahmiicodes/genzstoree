@@ -20,11 +20,11 @@ const Index = () => {
       "@type": "WebSite",
       "name": "Gen Z Store",
       "alternateName": ["GenZ Store", "Gen Z Storee", "GenZ Storee", "Gen Z Store Pakistan"],
-      "url": "https://genzstoree.lovable.app",
+      "url": "https://www.genzstoree.site",
       "description": "Pakistan's trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection and more. Cash on Delivery available nationwide.",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://genzstoree.lovable.app/category/shop?q={search_term_string}",
+        "target": "https://www.genzstoree.site/category/shop?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -33,7 +33,7 @@ const Index = () => {
       "@type": "Store",
       "name": "Gen Z Store",
       "alternateName": "GenZ Store Pakistan",
-      "url": "https://genzstoree.lovable.app",
+      "url": "https://www.genzstoree.site",
       "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing & more at lowest prices with Cash on Delivery.",
       "priceRange": "PKR 500 - PKR 50000",
       "currenciesAccepted": "PKR",

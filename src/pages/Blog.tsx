@@ -39,11 +39,11 @@ const Blog = () => {
     "@type": "Blog",
     "name": "Gen Z Store Blog",
     "description": "Fashion trends, shopping guides, and product reviews for online shopping in Pakistan.",
-    "url": "https://genzstoree.lovable.app/blog",
+    "url": "https://www.genzstoree.site/blog",
     "publisher": {
       "@type": "Organization",
       "name": "Gen Z Store",
-      "url": "https://genzstoree.lovable.app"
+      "url": "https://www.genzstoree.site"
     }
   };
 

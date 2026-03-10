@@ -65,17 +65,17 @@ const BlogPost = () => {
           "publisher": {
             "@type": "Organization",
             "name": "Gen Z Store",
-            "logo": { "@type": "ImageObject", "url": "https://genzstoree.lovable.app/logo.png" },
+            "logo": { "@type": "ImageObject", "url": "https://www.genzstoree.site/logo.png" },
           },
-          "mainEntityOfPage": `https://genzstoree.lovable.app/blog/${post.slug}`,
+          "mainEntityOfPage": `https://www.genzstoree.site/blog/${post.slug}`,
         },
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://genzstoree.lovable.app/" },
-            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://genzstoree.lovable.app/blog" },
-            { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://genzstoree.lovable.app/blog/${post.slug}` },
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.genzstoree.site/blog" },
+            { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://www.genzstoree.site/blog/${post.slug}` },
           ],
         },
       ]
