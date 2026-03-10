@@ -6,7 +6,10 @@ const Footer = () => {
       <div>
         {/* Top section with brand */}
         <div className="text-center mb-12">
-          <span className="font-display text-2xl font-semibold gold-shimmer">Gen Z Store</span>
+          <div className="flex items-center justify-center gap-3">
+            <img src="/logo.png" alt="Gen Z Storee" className="h-10 w-auto" />
+            <span className="font-display text-2xl font-bold text-foreground">Storee</span>
+          </div>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
             Pakistan's premium marketplace — curated deals on fashion, beauty, electronics & more. Cash on Delivery all over Pakistan.
           </p>
@@ -84,7 +87,7 @@ const Footer = () => {
       <div className="border-t border-border/50 -mx-6 px-6 pt-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs font-light text-muted-foreground mb-1 md:mb-0">
-            © 2025 Gen Z Store. All rights reserved. Delivering across Pakistan 🇵🇰
+            © 2025 Gen Z Storee. All rights reserved. Delivering across Pakistan 🇵🇰
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Privacy Policy</Link>
