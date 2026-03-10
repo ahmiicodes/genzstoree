@@ -73,7 +73,7 @@ const Footer = () => {
                 </a>
               </li>
               <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">Instagram</a></li>
-              <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">Facebook</a></li>
+              
               <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">TikTok</a></li>
             </ul>
             <div className="mt-4 p-3 border border-gold/20 rounded">
