@@ -8,6 +8,13 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    proxy: {
+      "/sitemap.xml": {
+        target: "https://wxpxwmkkyvjiluchsioh.supabase.co/functions/v1/sitemap",
+        changeOrigin: true,
+        rewrite: () => "",
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
