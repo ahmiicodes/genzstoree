@@ -16,7 +16,7 @@ const AdminSettings = () => {
       title: "WhatsApp & Orders",
       icon: MessageCircle,
       items: [
-        { label: "WhatsApp Number", value: "+92 300 000 0000" },
+        { label: "WhatsApp Number", value: "+92 312 4027080" },
         { label: "Payment Method", value: "Cash on Delivery (COD)" },
         { label: "Order Confirmation", value: "Via WhatsApp" },
       ],

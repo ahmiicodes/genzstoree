@@ -38,7 +38,7 @@ const CustomerCare = () => {
             </div>
             <div className="space-y-4">
               <h3 className="text-lg font-light text-foreground">Order via WhatsApp</h3>
-              <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" className="rounded-none">
                   Chat Now
                 </Button>

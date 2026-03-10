@@ -92,7 +92,7 @@ const ReturnPolicy = () => {
               <p className="text-muted-foreground mb-6">
                 Our customer care team is available on WhatsApp to help you with any return or exchange queries. We respond within minutes during business hours.
               </p>
-              <a href="https://wa.me/923000000000?text=Hi!%20I%20need%20help%20with%20a%20return." target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/923124027080?text=Hi!%20I%20need%20help%20with%20a%20return." target="_blank" rel="noopener noreferrer">
                 <button className="bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
                   Contact Us on WhatsApp
                 </button>

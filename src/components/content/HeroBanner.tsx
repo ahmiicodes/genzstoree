@@ -59,7 +59,7 @@ const HeroBanner = () => {
               <ArrowRight size={16} />
             </Link>
             <a
-              href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
+              href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20place%20an%20order."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3 text-sm font-medium tracking-wider uppercase text-foreground border border-border rounded-xl hover:border-gold hover:text-gold transition-all duration-300"
