@@ -110,7 +110,7 @@ const FAQ = () => {
               <h3 className="text-lg font-bold text-foreground mb-2">Still have questions?</h3>
               <p className="text-muted-foreground text-sm mb-4">Our team is here to help you 24/7</p>
               <a
-                href="https://wa.me/923000000000?text=Hi!%20I%20have%20a%20question."
+                href="https://wa.me/923124027080?text=Hi!%20I%20have%20a%20question."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm"

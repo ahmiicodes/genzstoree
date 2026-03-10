@@ -89,7 +89,7 @@ const FlashSaleCTA = () => {
                 <ArrowRight size={14} />
               </Link>
               <a
-                href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20place%20an%20order."
+                href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20place%20an%20order."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/40 text-primary-foreground font-bold rounded-xl hover:bg-white/10 transition-all duration-300 text-sm tracking-wider"

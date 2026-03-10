@@ -108,7 +108,7 @@ const HeroSlider = () => {
                 <ArrowRight size={16} />
               </Link>
               <a
-                href="https://wa.me/923000000000?text=Hi!%20I%27d%20like%20to%20order%20from%20Gen%20Z%20Store."
+                href="https://wa.me/923124027080?text=Hi!%20I%27d%20like%20to%20order%20from%20Gen%20Z%20Store."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-4 bg-[hsl(142,70%,45%)] text-white font-bold rounded-xl hover:bg-[hsl(142,70%,40%)] transition-all duration-300 text-sm tracking-wider shadow-[0_4px_20px_hsl(142_70%_45%/0.4)]"

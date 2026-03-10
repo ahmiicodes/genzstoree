@@ -34,7 +34,7 @@ const EditorialSection = () => {
             ))}
           </div>
           <a
-            href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20know%20more%20about%20Gen%20Z%20Store."
+            href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20know%20more%20about%20Gen%20Z%20Store."
             target="_blank"
             rel="noopener noreferrer"
             className="btn-gradient inline-flex items-center gap-2 text-sm tracking-wider uppercase hover:gap-3"
