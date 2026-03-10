@@ -184,6 +184,7 @@ const Navigation = () => {
               </div>
               <div className="mt-4 pt-4 border-t border-border/50 space-y-2">
                 <Link to="/about/our-story" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
+                <Link to="/blog" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>Blog</Link>
                 <Link to="/faq" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>
                 <Link to="/about/customer-care" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>Customer Care</Link>
                 <Link to="/about/delivery-info" className="block text-sm text-foreground/70 hover:text-primary transition-colors py-1.5" onClick={() => setIsMobileMenuOpen(false)}>Delivery Info</Link>
