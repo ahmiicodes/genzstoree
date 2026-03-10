@@ -28,7 +28,7 @@ const CustomerCare = () => {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
               <h3 className="text-lg font-light text-foreground">WhatsApp</h3>
-              <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">+92 300 000 0000</a>
+              <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">+92 312 4027080</a>
               <p className="text-sm text-muted-foreground">Mon–Sat: 10AM – 8PM (PKT)<br />Response within minutes</p>
             </div>
             <div className="space-y-4">
