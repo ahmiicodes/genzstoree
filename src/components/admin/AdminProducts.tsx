@@ -73,13 +73,13 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     const finalImages = allImages.length > 0 ? allImages : (form.image.trim() ? [form.image.trim()] : []);
     
     // Auto-calculate original price if discount is set but original_price is empty
-    let finalOriginalPrice = form.original_price || null;
+    let finalOriginalPrice = form.original_price ? form.original_price.replace(/[^0-9.]/g, '') || null : null;
     const discountVal = form.discount_percent ? parseInt(form.discount_percent) : null;
     if (discountVal && discountVal > 0 && !finalOriginalPrice) {
       const priceNum = parseFloat(form.price.replace(/[^0-9.]/g, ''));
       if (priceNum > 0) {
         const origPrice = Math.round(priceNum / (1 - discountVal / 100));
-        finalOriginalPrice = `Rs. ${origPrice.toLocaleString()}`;
+        finalOriginalPrice = String(origPrice);
       }
     }
 

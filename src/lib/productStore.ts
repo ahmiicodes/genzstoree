@@ -2,8 +2,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 export function formatPrice(price: string | null | undefined): string {
   if (!price) return "";
-  const num = price.replace(/[^0-9.]/g, "");
-  return num ? `Rs. ${Number(num).toLocaleString()}` : price;
+  const num = price.replace(/[^0-9]/g, "");
+  if (!num) return price;
+  return `PKR ${Number(num).toLocaleString()}`;
 }
 
 export interface SizeVariant {
