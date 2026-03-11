@@ -28,12 +28,12 @@ const ProductDescription = () => {
     <div className="border-b border-border/60">
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between py-4 text-left group"
+        className="w-full flex items-center justify-between py-5 text-left group"
       >
-        <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+        <span className="text-base font-bold text-foreground group-hover:text-primary transition-colors tracking-tight">
           {title}
         </span>
-        <div className="p-1 rounded-full bg-muted/50 group-hover:bg-primary/10 transition-colors">
+        <div className="p-1.5 rounded-full bg-muted/50 group-hover:bg-primary/10 transition-colors">
           {isOpen ? (
             <ChevronUp className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
           ) : (
@@ -43,7 +43,7 @@ const ProductDescription = () => {
       </button>
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96 opacity-100 pb-5" : "max-h-0 opacity-0"
+          isOpen ? "max-h-[600px] opacity-100 pb-6" : "max-h-0 opacity-0"
         }`}
       >
         {children}
@@ -58,7 +58,7 @@ const ProductDescription = () => {
         isOpen={isDescriptionOpen}
         onToggle={() => setIsDescriptionOpen(!isDescriptionOpen)}
       >
-        <p className="text-sm text-foreground/80 leading-relaxed">
+        <p className="text-base text-foreground/90 leading-loose font-medium">
           {product?.description || "Premium quality product with excellent craftsmanship and design."}
         </p>
       </AccordionItem>
@@ -68,18 +68,18 @@ const ProductDescription = () => {
         isOpen={isDetailsOpen}
         onToggle={() => setIsDetailsOpen(!isDetailsOpen)}
       >
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Category</span>
-            <span className="text-sm font-medium text-foreground">{product?.category || "—"}</span>
+        <div className="space-y-4">
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Category</span>
+            <span className="text-sm font-bold text-foreground">{product?.category || "—"}</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Condition</span>
-            <span className="text-sm font-medium text-foreground">Brand New</span>
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Condition</span>
+            <span className="text-sm font-bold text-foreground">Brand New</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Availability</span>
-            <span className="text-sm font-medium text-primary">In Stock ✓</span>
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Availability</span>
+            <span className="text-sm font-bold text-primary">In Stock ✓</span>
           </div>
         </div>
       </AccordionItem>
@@ -89,21 +89,21 @@ const ProductDescription = () => {
         isOpen={isDeliveryOpen}
         onToggle={() => setIsDeliveryOpen(!isDeliveryOpen)}
       >
-        <div className="space-y-2.5">
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">🚚</span>
-            Delivery within 3-5 business days across Pakistan
+        <div className="space-y-3.5">
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">🚚</span>
+            Delivery within 3–5 business days across Pakistan
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">💳</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">💳</span>
             Cash on Delivery (COD) available
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">🔄</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">🔄</span>
             Easy returns within 7 days
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">💬</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">💬</span>
             Order via WhatsApp for instant confirmation
           </p>
         </div>
