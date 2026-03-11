@@ -24,7 +24,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 const emptyForm = {
-  name: "", category: "", price: "", original_price: "", discount_percent: "",
+  name: "", category: "", price: "", original_price: "", discount_percent: "40",
   image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
   sizes: [] as { size: string; stock: number }[], stock: "",
