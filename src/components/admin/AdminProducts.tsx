@@ -66,13 +66,44 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
 
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
+    
+    // Sync image: use first valid image from images array, or standalone image field
+    const allImages = form.images.filter(img => img.trim());
+    const primaryImage = allImages[0] || form.image.trim() || "";
+    const finalImages = allImages.length > 0 ? allImages : (form.image.trim() ? [form.image.trim()] : []);
+    
+    // Auto-calculate original price if discount is set but original_price is empty
+    let finalOriginalPrice = form.original_price || null;
+    const discountVal = form.discount_percent ? parseInt(form.discount_percent) : null;
+    if (discountVal && discountVal > 0 && !finalOriginalPrice) {
+      const priceNum = parseFloat(form.price.replace(/[^0-9.]/g, ''));
+      if (priceNum > 0) {
+        const origPrice = Math.round(priceNum / (1 - discountVal / 100));
+        finalOriginalPrice = `Rs. ${origPrice.toLocaleString()}`;
+      }
+    }
+
+    const payload = {
+      name: form.name,
+      category: form.category,
+      price: form.price,
+      original_price: finalOriginalPrice,
+      discount_percent: discountVal,
+      image: primaryImage,
+      images: finalImages,
+      videos: form.videos.filter(v => v.trim()),
+      description: form.description,
+      is_new: form.is_new,
+      markaz_url: form.markaz_url,
+      sizes: form.sizes,
+      stock: form.stock ? parseInt(form.stock) : null,
+    };
+
     if (editingId) {
-      const { original_price, discount_percent, stock, ...rest } = form;
-      await updateProduct(editingId, { ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null, stock: stock ? parseInt(stock) : null });
+      await updateProduct(editingId, payload);
       toast({ title: "Product updated" });
     } else {
-      const { original_price, discount_percent, stock, ...rest } = form;
-      await addProduct({ ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null, stock: stock ? parseInt(stock) : null });
+      await addProduct(payload);
       toast({ title: "Product added" });
     }
     await onRefresh();
