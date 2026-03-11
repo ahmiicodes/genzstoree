@@ -11,6 +11,7 @@ import Index from "./pages/Index";
 import Category from "./pages/Category";
 import ProductDetail from "./pages/ProductDetail";
 import Checkout from "./pages/Checkout";
+import OrderForm from "./pages/OrderForm";
 import NotFound from "./pages/NotFound";
 import OurStory from "./pages/about/OurStory";
 import CustomerCare from "./pages/about/CustomerCare";
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/category/:category" element={<Category />} />
             <Route path="/product/:productId" element={<ProductDetail />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order" element={<OrderForm />} />
             <Route path="/about/our-story" element={<OurStory />} />
             <Route path="/about/customer-care" element={<CustomerCare />} />
             <Route path="/about/delivery-info" element={<DeliveryInfo />} />
