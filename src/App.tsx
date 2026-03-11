@@ -41,6 +41,7 @@ const App = () => (
             <Route path="/category/:category" element={<Category />} />
             <Route path="/product/:productId" element={<ProductDetail />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order" element={<OrderForm />} />
             <Route path="/about/our-story" element={<OurStory />} />
             <Route path="/about/customer-care" element={<CustomerCare />} />
             <Route path="/about/delivery-info" element={<DeliveryInfo />} />
