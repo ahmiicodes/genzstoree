@@ -51,26 +51,40 @@ const OrderForm = () => {
   const handleSubmit = () => {
     if (!isValid || !product) return;
 
-    const productPrice = formatPrice(product.price);
+    const salePrice = formatPrice(product.price);
     const originalPrice = product.original_price ? formatPrice(product.original_price) : null;
-    const discount = product.discount_percent ? `${product.discount_percent}% OFF` : "";
+    const discountPct = product.discount_percent || 0;
+
+    // Calculate savings
+    const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
+    const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
+    const savings = originalPriceNum - salePriceNum;
 
     const orderText =
-      `🛍️ *New Order — Gen Z Store*\n` +
-      `━━━━━━━━━━━━━━━━━━\n\n` +
-      `📦 *Product:* ${product.name}\n` +
-      `💰 *Price:* ${productPrice}` + (originalPrice ? ` ~~${originalPrice}~~ (${discount})` : "") + `\n\n` +
-      `👤 *Customer Details*\n` +
-      `• Name: ${form.name}\n` +
-      `• Phone: ${form.phone}\n` +
-      (form.altPhone ? `• Alt Phone: ${form.altPhone}\n` : "") +
-      `\n📍 *Delivery Address*\n` +
-      `• City: ${form.city}\n` +
-      (form.area ? `• Area: ${form.area}\n` : "") +
-      `• Address: ${form.address}\n` +
-      (form.landmark ? `• Landmark: ${form.landmark}\n` : "") +
-      `\n💳 *Payment:* Cash on Delivery\n` +
-      `━━━━━━━━━━━━━━━━━━`;
+      `◆ *New Order — Gen Z Store* ◆\n\n` +
+
+      `◆ *Product:* ${product.name}\n` +
+      `◆ *Price:* ${salePrice}\n` +
+      (originalPrice
+        ? `◆ *Was:* ~${originalPrice}~\n` +
+          `◆ *You Save:* Rs. ${savings.toLocaleString()} (${discountPct}% OFF)\n`
+        : "") +
+      `\n` +
+
+      `◆ *Customer Details*\n` +
+      `  · Name: ${form.name}\n` +
+      `  · Phone: ${form.phone}\n` +
+      (form.altPhone ? `  · Alt Phone: ${form.altPhone}\n` : "") +
+      `\n` +
+
+      `◆ *Delivery Address*\n` +
+      `  · City: ${form.city}\n` +
+      (form.area ? `  · Area: ${form.area}\n` : "") +
+      `  · Address: ${form.address}\n` +
+      (form.landmark ? `  · Landmark: ${form.landmark}\n` : "") +
+      `\n` +
+
+      `◆ *Payment:* Cash on Delivery`;
 
     window.open(`https://wa.me/923124027080?text=${encodeURIComponent(orderText)}`, '_blank');
     setSubmitted(true);
@@ -108,30 +122,44 @@ const OrderForm = () => {
           </div>
 
           {/* Product Summary Card */}
-          {product && (
-            <div className="rounded-2xl border border-border bg-card p-4 mb-6 flex gap-4 items-center">
-              {product.image && (
-                <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 border border-border">
-                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                </div>
-              )}
-              <div className="flex-1 min-w-0">
-                <p className="text-xs text-primary font-semibold uppercase tracking-wider">{product.category}</p>
-                <h3 className="font-bold text-foreground truncate">{product.name}</h3>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-lg font-black text-primary">{formatPrice(product.price)}</span>
-                  {product.original_price && (
-                    <span className="text-sm text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+          {product && (() => {
+            const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
+            const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
+            const savings = originalPriceNum - salePriceNum;
+            return (
+              <div className="rounded-2xl border border-border bg-card p-4 mb-6">
+                <div className="flex gap-4 items-start">
+                  {product.image && (
+                    <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 border border-border">
+                      <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                    </div>
                   )}
-                  {product.discount_percent && (
-                    <span className="text-xs font-bold text-destructive bg-destructive/10 px-2 py-0.5 rounded-md">
-                      {product.discount_percent}% OFF
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] text-primary font-semibold uppercase tracking-wider">{product.category}</p>
+                    <h3 className="font-bold text-foreground text-sm leading-tight mt-0.5">{product.name}</h3>
+                    <div className="flex items-baseline gap-2 mt-2">
+                      <span className="text-xl font-black text-primary">{formatPrice(product.price)}</span>
+                      {product.original_price && (
+                        <span className="text-sm text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                {/* Discount breakdown */}
+                {product.discount_percent && savings > 0 && (
+                  <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Flame size={14} className="text-destructive" />
+                      <span className="text-xs font-bold text-destructive">{product.discount_percent}% Eid Discount Applied</span>
+                    </div>
+                    <span className="text-xs font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2.5 py-1 rounded-lg">
+                      You Save Rs. {savings.toLocaleString()}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {!submitted ? (
             <>
