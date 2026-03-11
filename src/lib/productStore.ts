@@ -31,6 +31,11 @@ export interface Product {
   updated_at: string;
 }
 
+export interface ProductReviewStats {
+  reviewCount: number;
+  averageRating: number;
+}
+
 export const categories = [
   "Eid Collection",
   "Women's Unstitched",
@@ -67,6 +72,38 @@ export async function getProductById(id: string): Promise<Product | null> {
     return null;
   }
   return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null, sizes: (data as any).sizes || [], stock: (data as any).stock ?? null } as Product;
+}
+
+export async function getProductReviewStats(productId: string): Promise<ProductReviewStats | null> {
+  const { data, error } = await supabase
+    .from("reviews")
+    .select("rating")
+    .eq("product_id", productId);
+
+  if (error) {
+    console.error("Error fetching product review stats:", error);
+    return null;
+  }
+
+  const ratings = (data ?? [])
+    .map(({ rating }) => rating)
+    .filter((rating): rating is number => typeof rating === "number");
+
+  if (!ratings.length) {
+    return {
+      reviewCount: 0,
+      averageRating: 0,
+    };
+  }
+
+  const averageRating = Number(
+    (ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1)
+  );
+
+  return {
+    reviewCount: ratings.length,
+    averageRating,
+  };
 }
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
