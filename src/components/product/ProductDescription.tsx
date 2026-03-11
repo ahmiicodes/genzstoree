@@ -58,7 +58,7 @@ const ProductDescription = () => {
         isOpen={isDescriptionOpen}
         onToggle={() => setIsDescriptionOpen(!isDescriptionOpen)}
       >
-        <p className="text-sm text-foreground/80 leading-relaxed">
+        <p className="text-base text-foreground/90 leading-loose font-medium">
           {product?.description || "Premium quality product with excellent craftsmanship and design."}
         </p>
       </AccordionItem>
