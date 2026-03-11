@@ -65,6 +65,7 @@ const OrderForm = () => {
       `◆ *New Order — Gen Z Store* ◆\n\n` +
 
       `◆ *Product:* ${product.name}\n` +
+      (selectedSize ? `◆ *Size:* ${selectedSize}\n` : "") +
       `◆ *Price:* ${salePrice}\n` +
       (originalPrice
         ? `◆ *Was:* ~${originalPrice}~\n` +
