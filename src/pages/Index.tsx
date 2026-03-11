@@ -89,9 +89,6 @@ const Index = () => {
       <main>
         <HeroSlider />
 
-        <RevealOnScroll>
-          <CategoryChain />
-        </RevealOnScroll>
 
         <RevealOnScroll>
           <TrustBadges />
