@@ -37,9 +37,9 @@ const EidSaleBanner = () => {
             <Button
               asChild
               variant="outline"
-              className="border-white/40 text-primary-foreground hover:bg-white/10 font-bold rounded-xl px-8 h-12 text-sm"
+              className="border-white/40 !text-white hover:bg-white/10 font-bold rounded-xl px-8 h-12 text-sm"
             >
-              <Link to="/category/shop" className="flex items-center gap-2">
+              <Link to="/category/shop" className="flex items-center gap-2 !text-white">
                 View All Products
                 <ArrowRight size={14} />
               </Link>
