@@ -170,7 +170,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
         setForm({
           name: product.name || "", category: product.category || "",
           price: product.price || "", original_price: product.original_price || "",
-          discount_percent: product.discount_percent ? String(product.discount_percent) : "",
+          discount_percent: product.discount_percent ? String(product.discount_percent) : "40",
           image: product.image || "",
           images: product.images || [], videos: [],
           description: product.description || "",
