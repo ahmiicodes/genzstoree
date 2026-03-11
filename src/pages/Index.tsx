@@ -100,9 +100,8 @@ const Index = () => {
           <FeaturedProducts />
         </RevealOnScroll>
 
-        <RevealOnScroll>
-          <NewArrivals />
-        </RevealOnScroll>
+
+
 
         <RevealOnScroll>
           <BestSellers />
