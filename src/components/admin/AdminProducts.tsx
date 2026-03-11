@@ -635,7 +635,10 @@ const MediaUploadForm = ({
           </div>
         ))}
         {form.images.length === 0 && (
-          <Input placeholder="Main image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+          <Input placeholder="Main image URL" value={form.image} onChange={(e) => {
+            const val = e.target.value;
+            setForm({ ...form, image: val, images: val.trim() ? [val] : [] });
+          }} />
         )}
         {uploading && <p className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</p>}
       </div>
