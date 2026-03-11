@@ -27,6 +27,7 @@ const emptyForm = {
   name: "", category: "", price: "", original_price: "", discount_percent: "",
   image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
+  sizes: [] as { size: string; stock: number }[], stock: "",
 };
 
 interface AdminProductsProps {
