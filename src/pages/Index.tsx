@@ -4,7 +4,7 @@ import HeroSlider from "../components/content/HeroSlider";
 import CategoryChain from "../components/content/CategoryChain";
 import TrustBadges from "../components/content/TrustBadges";
 import FeaturedProducts from "../components/content/FeaturedProducts";
-import NewArrivals from "../components/content/NewArrivals";
+
 import BestSellers from "../components/content/BestSellers";
 import Testimonials from "../components/content/Testimonials";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
@@ -58,6 +58,7 @@ const Index = () => {
         "name": "Gen Z Store Products",
         "itemListElement": [
           {"@type": "OfferCatalog", "name": "Eid Collection 2026"},
+
           {"@type": "OfferCatalog", "name": "Women's Unstitched Suits"},
           {"@type": "OfferCatalog", "name": "Women's Stitched Dresses"},
           {"@type": "OfferCatalog", "name": "Men's Clothing"},
@@ -100,9 +101,8 @@ const Index = () => {
           <FeaturedProducts />
         </RevealOnScroll>
 
-        <RevealOnScroll>
-          <NewArrivals />
-        </RevealOnScroll>
+
+
 
         <RevealOnScroll>
           <BestSellers />
