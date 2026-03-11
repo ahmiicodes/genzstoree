@@ -4,7 +4,7 @@ import HeroSlider from "../components/content/HeroSlider";
 import CategoryChain from "../components/content/CategoryChain";
 import TrustBadges from "../components/content/TrustBadges";
 import FeaturedProducts from "../components/content/FeaturedProducts";
-import NewArrivals from "../components/content/NewArrivals";
+
 import BestSellers from "../components/content/BestSellers";
 import Testimonials from "../components/content/Testimonials";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
