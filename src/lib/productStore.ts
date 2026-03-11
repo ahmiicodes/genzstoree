@@ -81,7 +81,7 @@ export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'u
     console.error('Error adding product:', error);
     return null;
   }
-  return data as Product;
+  return data as unknown as Product;
 }
 
 export async function addProductsBatch(products: Omit<Product, 'id' | 'created_at' | 'updated_at'>[]): Promise<number> {

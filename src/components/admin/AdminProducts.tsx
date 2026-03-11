@@ -193,6 +193,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           videos: [],
           description: cols[descIdx]?.trim() || '',
           is_new: true, markaz_url: '',
+          sizes: [], stock: null,
         });
       }
 
