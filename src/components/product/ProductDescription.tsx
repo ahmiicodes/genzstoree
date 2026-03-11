@@ -68,18 +68,18 @@ const ProductDescription = () => {
         isOpen={isDetailsOpen}
         onToggle={() => setIsDetailsOpen(!isDetailsOpen)}
       >
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Category</span>
-            <span className="text-sm font-medium text-foreground">{product?.category || "—"}</span>
+        <div className="space-y-4">
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Category</span>
+            <span className="text-sm font-bold text-foreground">{product?.category || "—"}</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Condition</span>
-            <span className="text-sm font-medium text-foreground">Brand New</span>
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Condition</span>
+            <span className="text-sm font-bold text-foreground">Brand New</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-sm text-muted-foreground">Availability</span>
-            <span className="text-sm font-medium text-primary">In Stock ✓</span>
+          <div className="flex justify-between items-center py-1">
+            <span className="text-sm font-medium text-muted-foreground">Availability</span>
+            <span className="text-sm font-bold text-primary">In Stock ✓</span>
           </div>
         </div>
       </AccordionItem>
