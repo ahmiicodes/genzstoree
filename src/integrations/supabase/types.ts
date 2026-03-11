@@ -123,6 +123,8 @@ export type Database = {
           name: string
           original_price: string | null
           price: string
+          sizes: Json | null
+          stock: number | null
           updated_at: string
           videos: string[] | null
         }
@@ -139,6 +141,8 @@ export type Database = {
           name: string
           original_price?: string | null
           price?: string
+          sizes?: Json | null
+          stock?: number | null
           updated_at?: string
           videos?: string[] | null
         }
@@ -155,6 +159,8 @@ export type Database = {
           name?: string
           original_price?: string | null
           price?: string
+          sizes?: Json | null
+          stock?: number | null
           updated_at?: string
           videos?: string[] | null
         }

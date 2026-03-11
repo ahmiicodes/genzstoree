@@ -14,12 +14,18 @@ const ProductInfo = () => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [justAdded, setJustAdded] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<string>("");
   const { addItem } = useCart();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then(setProduct);
+      getProductById(productId).then((p) => {
+        setProduct(p);
+        if (p?.sizes && p.sizes.length > 0) {
+          setSelectedSize(p.sizes[0].size);
+        }
+      });
     }
   }, [productId]);
 
@@ -97,6 +103,57 @@ const ProductInfo = () => {
       {/* Short description */}
       <p className="text-sm text-foreground/70 leading-relaxed line-clamp-2">{productDescription}</p>
 
+      {/* Size Selector */}
+      {product?.sizes && product.sizes.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-bold text-foreground">Select Size</p>
+            {selectedSize && (() => {
+              const sizeInfo = product.sizes.find(s => s.size === selectedSize);
+              const stockCount = sizeInfo?.stock ?? 0;
+              return stockCount <= 5 && stockCount > 0 ? (
+                <span className="text-[11px] font-semibold text-destructive">Only {stockCount} left!</span>
+              ) : stockCount === 0 ? (
+                <span className="text-[11px] font-semibold text-muted-foreground">Out of stock</span>
+              ) : null;
+            })()}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {product.sizes.map((s) => {
+              const isOutOfStock = s.stock === 0;
+              const isSelected = selectedSize === s.size;
+              return (
+                <button
+                  key={s.size}
+                  onClick={() => !isOutOfStock && setSelectedSize(s.size)}
+                  disabled={isOutOfStock}
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all duration-200 ${
+                    isSelected
+                      ? "border-primary bg-primary/10 text-primary"
+                      : isOutOfStock
+                      ? "border-border/30 text-muted-foreground/40 line-through cursor-not-allowed bg-muted/20"
+                      : "border-border hover:border-primary/50 text-foreground hover:bg-primary/5"
+                  }`}
+                >
+                  {s.size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Stock indicator for non-sized products */}
+      {product?.stock !== null && product?.stock !== undefined && (!product?.sizes || product.sizes.length === 0) && (
+        <div className="flex items-center gap-2">
+          {product.stock > 0 ? (
+            <span className="text-xs font-semibold text-primary">✓ In Stock ({product.stock} available)</span>
+          ) : (
+            <span className="text-xs font-semibold text-destructive">✕ Out of Stock</span>
+          )}
+        </div>
+      )}
+
       {/* Trust badges - compact row */}
       <div className="grid grid-cols-2 gap-2.5">
         {[
@@ -136,7 +193,7 @@ const ProductInfo = () => {
         </Button>
 
         <Button
-          onClick={() => navigate(`/order?product=${productId}`)}
+          onClick={() => navigate(`/order?product=${productId}${selectedSize ? `&size=${encodeURIComponent(selectedSize)}` : ''}`)}
           className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
         >
           <Flame size={18} />

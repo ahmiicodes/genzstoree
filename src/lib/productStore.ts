@@ -6,6 +6,11 @@ export function formatPrice(price: string | null | undefined): string {
   return num ? `Rs. ${Number(num).toLocaleString()}` : price;
 }
 
+export interface SizeVariant {
+  size: string;
+  stock: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -19,6 +24,8 @@ export interface Product {
   description: string;
   is_new: boolean;
   markaz_url: string;
+  sizes: SizeVariant[];
+  stock: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -44,7 +51,7 @@ export async function getProducts(): Promise<Product[]> {
     console.error('Error fetching products:', error);
     return [];
   }
-  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null })) as Product[];
+  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null, sizes: (d as any).sizes || [], stock: (d as any).stock ?? null })) as Product[];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -58,7 +65,7 @@ export async function getProductById(id: string): Promise<Product | null> {
     console.error('Error fetching product:', error);
     return null;
   }
-  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null } as Product;
+  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null, sizes: (data as any).sizes || [], stock: (data as any).stock ?? null } as Product;
 }
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
@@ -74,7 +81,7 @@ export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'u
     console.error('Error adding product:', error);
     return null;
   }
-  return data as Product;
+  return data as unknown as Product;
 }
 
 export async function addProductsBatch(products: Omit<Product, 'id' | 'created_at' | 'updated_at'>[]): Promise<number> {

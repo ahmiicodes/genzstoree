@@ -34,6 +34,7 @@ const AdminImport = ({ onRefresh }: AdminImportProps) => {
           images: product.images || [], videos: [],
           description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
+          sizes: product.sizes || [], stock: null,
         });
         toast({ title: "Product imported!" });
         setCloneUrl("");
@@ -80,6 +81,7 @@ const AdminImport = ({ onRefresh }: AdminImportProps) => {
           videos: [],
           description: cols[descIdx]?.trim() || '',
           is_new: true, markaz_url: '',
+          sizes: [], stock: null,
         });
       }
 

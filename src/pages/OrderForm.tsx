@@ -23,6 +23,7 @@ const OrderForm = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const productId = searchParams.get("product");
+  const selectedSize = searchParams.get("size") || "";
   const [product, setProduct] = useState<Product | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
@@ -64,6 +65,7 @@ const OrderForm = () => {
       `◆ *New Order — Gen Z Store* ◆\n\n` +
 
       `◆ *Product:* ${product.name}\n` +
+      (selectedSize ? `◆ *Size:* ${selectedSize}\n` : "") +
       `◆ *Price:* ${salePrice}\n` +
       (originalPrice
         ? `◆ *Was:* ~${originalPrice}~\n` +
@@ -137,6 +139,9 @@ const OrderForm = () => {
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] text-primary font-semibold uppercase tracking-wider">{product.category}</p>
                     <h3 className="font-bold text-foreground text-sm leading-tight mt-0.5">{product.name}</h3>
+                    {selectedSize && (
+                      <p className="text-xs font-semibold text-foreground/70 mt-1">Size: <span className="text-primary">{selectedSize}</span></p>
+                    )}
                     <div className="flex items-baseline gap-2 mt-2">
                       <span className="text-xl font-black text-primary">{formatPrice(product.price)}</span>
                       {product.original_price && (
