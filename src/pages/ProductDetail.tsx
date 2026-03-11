@@ -34,25 +34,70 @@ const ProductDetail = () => {
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";
 
+  const salePrice = product?.price?.replace(/[^0-9]/g, "") || "";
+  const originalPrice = product?.original_price?.replace(/[^0-9]/g, "") || "";
+  const allImages = product ? [product.image, ...(product.images || [])].filter(Boolean) : [];
+
   const productJsonLd = product ? [
     {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": product.name,
       "description": product.description || `Buy ${product.name} online in Pakistan at Gen Z Store. Cash on Delivery available.`,
-      "image": product.image,
+      "image": allImages.length > 0 ? allImages : product.image,
+      "sku": product.id,
       "brand": { "@type": "Brand", "name": "Gen Z Store" },
-      "offers": {
-        "@type": "Offer",
-        "price": product.price.replace(/[^0-9.]/g, ""),
-        "priceCurrency": "PKR",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "Gen Z Store" },
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" }
+      "category": product.category,
+      ...(product.discount_percent && originalPrice ? {
+        "offers": {
+          "@type": "Offer",
+          "price": salePrice,
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0],
+          "seller": { "@type": "Organization", "name": "Gen Z Store" },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "PKR" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+            }
+          }
         }
-      }
+      } : {
+        "offers": {
+          "@type": "Offer",
+          "price": salePrice,
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Organization", "name": "Gen Z Store" },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "PKR" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+            }
+          }
+        }
+      })
     },
     {
       "@context": "https://schema.org",
