@@ -28,12 +28,12 @@ const ProductDescription = () => {
     <div className="border-b border-border/60">
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between py-4 text-left group"
+        className="w-full flex items-center justify-between py-5 text-left group"
       >
-        <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+        <span className="text-base font-bold text-foreground group-hover:text-primary transition-colors tracking-tight">
           {title}
         </span>
-        <div className="p-1 rounded-full bg-muted/50 group-hover:bg-primary/10 transition-colors">
+        <div className="p-1.5 rounded-full bg-muted/50 group-hover:bg-primary/10 transition-colors">
           {isOpen ? (
             <ChevronUp className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
           ) : (
@@ -43,7 +43,7 @@ const ProductDescription = () => {
       </button>
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96 opacity-100 pb-5" : "max-h-0 opacity-0"
+          isOpen ? "max-h-[600px] opacity-100 pb-6" : "max-h-0 opacity-0"
         }`}
       >
         {children}
