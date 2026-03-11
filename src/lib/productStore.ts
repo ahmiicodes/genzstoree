@@ -65,7 +65,7 @@ export async function getProductById(id: string): Promise<Product | null> {
     console.error('Error fetching product:', error);
     return null;
   }
-  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null } as Product;
+  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null, sizes: (data as any).sizes || [], stock: (data as any).stock ?? null } as Product;
 }
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
