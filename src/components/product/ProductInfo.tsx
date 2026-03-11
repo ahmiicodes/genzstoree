@@ -15,6 +15,7 @@ const ProductInfo = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [justAdded, setJustAdded] = useState(false);
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (productId) {
