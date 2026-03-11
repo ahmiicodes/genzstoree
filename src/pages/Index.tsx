@@ -58,6 +58,7 @@ const Index = () => {
         "name": "Gen Z Store Products",
         "itemListElement": [
           {"@type": "OfferCatalog", "name": "Eid Collection 2026"},
+
           {"@type": "OfferCatalog", "name": "Women's Unstitched Suits"},
           {"@type": "OfferCatalog", "name": "Women's Stitched Dresses"},
           {"@type": "OfferCatalog", "name": "Men's Clothing"},

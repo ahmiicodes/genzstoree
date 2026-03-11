@@ -74,7 +74,10 @@ const Footer = () => {
               </li>
               <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">Instagram</a></li>
               
-              <li><a href="#" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">TikTok</a></li>
+              <li><a href="https://tiktok.com/@genzstore130" target="_blank" rel="noopener noreferrer" className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300 flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.86a8.28 8.28 0 004.76 1.5v-3.4a4.85 4.85 0 01-1-.27z"/></svg>
+                TikTok
+              </a></li>
             </ul>
             <div className="mt-4 p-3 border border-gold/20 rounded">
               <p className="text-xs text-gold font-medium">💳 Payment</p>

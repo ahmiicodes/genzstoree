@@ -4,7 +4,6 @@ import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import ProductImageGallery from "../components/product/ProductImageGallery";
 import ProductInfo from "../components/product/ProductInfo";
-import ProductDescription from "../components/product/ProductDescription";
 import ProductReviews from "../components/product/ProductReviews";
 import ProductCarousel from "../components/content/ProductCarousel";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -79,51 +78,65 @@ const ProductDetail = () => {
       />
       <Header />
 
-      <main className="pt-6">
-        <section className="w-full px-6">
-          <div className="lg:hidden mb-6">
+      <main className="pt-4 pb-24 lg:pb-12">
+        {/* Breadcrumb - mobile */}
+        <section className="w-full px-4 md:px-8 lg:px-12">
+          <div className="lg:hidden mb-4">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to="/">Home</Link>
+                    <Link to="/" className="text-muted-foreground hover:text-foreground">Home</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to={`/category/${productCategory.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}>{productCategory}</Link>
+                    <Link to={`/category/${productCategory.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`} className="text-muted-foreground hover:text-foreground">{productCategory}</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{productName}</BreadcrumbPage>
+                  <BreadcrumbPage className="text-foreground font-medium">{productName}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-            <ProductImageGallery />
-            <div className="lg:pl-12 mt-8 lg:mt-0 lg:sticky lg:top-6 lg:h-fit">
+          {/* Product layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
+            {/* Image gallery */}
+            <div className="w-full">
+              <ProductImageGallery />
+            </div>
+
+            {/* Product info - sticky on desktop */}
+            <div className="lg:sticky lg:top-6 lg:h-fit lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-2 scrollbar-hide">
               <ProductInfo />
-              <ProductDescription />
             </div>
           </div>
         </section>
 
-        {productId && <ProductReviews productId={productId} />}
+        {/* Reviews */}
+        {productId && (
+          <section className="w-full mt-12 lg:mt-20 px-4 md:px-8 lg:px-12">
+            <ProductReviews productId={productId} />
+          </section>
+        )}
 
-        <section className="w-full mt-16 lg:mt-24">
-          <div className="mb-4 px-6">
-            <h2 className="text-sm font-light text-foreground">You might also like</h2>
+        {/* Related products */}
+        <section className="w-full mt-12 lg:mt-20">
+          <div className="mb-4 px-4 md:px-8 lg:px-12">
+            <h2 className="text-lg font-bold text-foreground">You Might Also Like</h2>
+            <p className="text-sm text-muted-foreground mt-1">Handpicked recommendations based on this product</p>
           </div>
           <ProductCarousel />
         </section>
 
-        <section className="w-full">
-          <div className="mb-4 px-6">
-            <h2 className="text-sm font-light text-foreground">More trending products</h2>
+        <section className="w-full mt-8">
+          <div className="mb-4 px-4 md:px-8 lg:px-12">
+            <h2 className="text-lg font-bold text-foreground">Trending Now</h2>
+            <p className="text-sm text-muted-foreground mt-1">Best selling products across Pakistan</p>
           </div>
           <ProductCarousel />
         </section>
