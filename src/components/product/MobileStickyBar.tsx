@@ -9,6 +9,7 @@ const MobileStickyBar = () => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (productId) {
