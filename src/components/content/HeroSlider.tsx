@@ -16,7 +16,7 @@ const slides = [
   },
   {
     image: heroSlide2,
-    title: "Eid Collection 2025",
+    title: "Eid Collection 2026",
     subtitle: "Exclusive festive designs — Order before stock runs out!",
     badge: "⭐ EID SPECIAL",
     link: "/category/shop",
