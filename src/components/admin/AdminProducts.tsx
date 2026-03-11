@@ -90,6 +90,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       videos: (p as any).videos || [],
       description: p.description || "", is_new: p.is_new || false,
       markaz_url: p.markaz_url || "",
+      sizes: p.sizes || [], stock: p.stock ? String(p.stock) : "",
     });
     setDialogOpen(true);
   };
