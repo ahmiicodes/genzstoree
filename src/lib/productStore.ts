@@ -6,6 +6,11 @@ export function formatPrice(price: string | null | undefined): string {
   return num ? `Rs. ${Number(num).toLocaleString()}` : price;
 }
 
+export interface SizeVariant {
+  size: string;
+  stock: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -19,6 +24,8 @@ export interface Product {
   description: string;
   is_new: boolean;
   markaz_url: string;
+  sizes: SizeVariant[];
+  stock: number | null;
   created_at: string;
   updated_at: string;
 }
