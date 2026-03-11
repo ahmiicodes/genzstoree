@@ -23,6 +23,7 @@ const OrderForm = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const productId = searchParams.get("product");
+  const selectedSize = searchParams.get("size") || "";
   const [product, setProduct] = useState<Product | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
