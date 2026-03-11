@@ -67,12 +67,12 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
     if (editingId) {
-      const { original_price, discount_percent, ...rest } = form;
-      await updateProduct(editingId, { ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null });
+      const { original_price, discount_percent, stock, ...rest } = form;
+      await updateProduct(editingId, { ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null, stock: stock ? parseInt(stock) : null });
       toast({ title: "Product updated" });
     } else {
-      const { original_price, discount_percent, ...rest } = form;
-      await addProduct({ ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null });
+      const { original_price, discount_percent, stock, ...rest } = form;
+      await addProduct({ ...rest, original_price: original_price || null, discount_percent: discount_percent ? parseInt(discount_percent) : null, stock: stock ? parseInt(stock) : null });
       toast({ title: "Product added" });
     }
     await onRefresh();
