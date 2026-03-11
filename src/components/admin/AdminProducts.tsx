@@ -635,6 +635,65 @@ const MediaUploadForm = ({
         <label className="text-xs text-muted-foreground mb-1 block">Description</label>
         <Textarea placeholder="Product description..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="min-h-[80px]" />
       </div>
+
+      {/* Pricing */}
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Original Price</label>
+          <Input placeholder="Rs. 3,999" value={form.original_price} onChange={(e) => setForm({ ...form, original_price: e.target.value })} />
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Discount %</label>
+          <Input placeholder="40" type="number" value={form.discount_percent} onChange={(e) => setForm({ ...form, discount_percent: e.target.value })} />
+        </div>
+      </div>
+
+      {/* Stock */}
+      <div>
+        <label className="text-xs text-muted-foreground mb-1 block">Total Stock (optional)</label>
+        <Input placeholder="e.g. 50" type="number" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} />
+      </div>
+
+      {/* Sizes */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs text-muted-foreground flex items-center gap-1">📏 Sizes & Stock</label>
+          <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, sizes: [...form.sizes, { size: "", stock: 0 }] })} className="text-xs h-7 gap-1">
+            <Plus className="w-3 h-3" /> Add Size
+          </Button>
+        </div>
+        {form.sizes.length === 0 && (
+          <p className="text-xs text-muted-foreground italic">No sizes added — product will show as "One Size"</p>
+        )}
+        {form.sizes.map((s, i) => (
+          <div key={i} className="flex gap-2 items-center">
+            <Input placeholder="Size (S, M, L, XL, 38, 40...)" value={s.size} onChange={(e) => {
+              const newSizes = [...form.sizes]; newSizes[i] = { ...newSizes[i], size: e.target.value };
+              setForm({ ...form, sizes: newSizes });
+            }} className="flex-1 text-xs" />
+            <Input placeholder="Stock" type="number" value={s.stock || ""} onChange={(e) => {
+              const newSizes = [...form.sizes]; newSizes[i] = { ...newSizes[i], stock: parseInt(e.target.value) || 0 };
+              setForm({ ...form, sizes: newSizes });
+            }} className="w-20 text-xs" />
+            <Button type="button" variant="ghost" size="icon" onClick={() => {
+              setForm({ ...form, sizes: form.sizes.filter((_, idx) => idx !== i) });
+            }} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
+          </div>
+        ))}
+        {/* Quick add common sizes */}
+        <div className="flex gap-1 flex-wrap">
+          {["XS", "S", "M", "L", "XL", "XXL", "Free Size"].map(sz => (
+            <Button key={sz} type="button" variant="outline" size="sm" className="text-[10px] h-6 px-2"
+              onClick={() => {
+                if (!form.sizes.some(s => s.size === sz)) {
+                  setForm({ ...form, sizes: [...form.sizes, { size: sz, stock: 10 }] });
+                }
+              }}
+            >{sz}</Button>
+          ))}
+        </div>
+      </div>
+
       <Input placeholder="Markaz URL (optional)" value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} className="text-xs" />
 
       <label className="flex items-center gap-2 text-sm cursor-pointer">

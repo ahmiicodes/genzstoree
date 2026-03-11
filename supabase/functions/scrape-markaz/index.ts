@@ -79,7 +79,6 @@ Deno.serve(async (req) => {
 
     // Extract price
     let price = '';
-    // Look for price patterns like Rs. 1,234 or PKR 1234
     const pricePatterns = [
       /Rs\.?\s*[\d,]+/i,
       /PKR\.?\s*[\d,]+/i,
@@ -98,27 +97,65 @@ Deno.serve(async (req) => {
 
     // Extract category from breadcrumbs
     let category = '';
-    // Look for category in breadcrumb links (second link is usually category)
     const categoryRegex = /href="[^"]*\/home-page\/([^/"]+)"/g;
     const catMatch = categoryRegex.exec(html);
     if (catMatch) {
       category = decodeURIComponent(catMatch[1]).replace(/%20/g, ' ');
     }
 
-    // Extract description from meta or page content
+    // Extract description
     let description = '';
     const descMeta = html.match(/<meta[^>]*(?:name|property)=["'](?:description|og:description)["'][^>]*content=["']([^"']*)["']/i) ||
                      html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*(?:name|property)=["'](?:description|og:description)["']/i);
     if (descMeta) {
       description = descMeta[1].replace(/\s*[-|]\s*Markaz.*$/i, '').trim();
     }
-
-    // Try to extract description from product detail section
     if (!description) {
       const descSection = html.match(/(?:description|details)[^>]*>([^<]{20,500})/i);
       if (descSection) {
         description = descSection[1].trim();
       }
+    }
+
+    // Extract sizes from the HTML
+    // Look for size-related patterns in buttons, selects, or text
+    const sizes: { size: string; stock: number }[] = [];
+    
+    // Pattern 1: Size buttons/options (common in e-commerce)
+    const sizePatterns = [
+      // Look for size labels in buttons or spans
+      /(?:size|variant)[^>]*>([^<]*(?:XS|S|M|L|XL|XXL|XXXL|Free\s*Size|\d{2,3}))[^<]*/gi,
+      // Look for size options in select elements
+      /<option[^>]*>([^<]*(?:XS|S|M|L|XL|XXL|XXXL|Free\s*Size|\d{2,3})[^<]*)<\/option>/gi,
+      // Look for size in data attributes or JSON
+      /"(?:size|variant_name|option)"[:\s]*"([^"]*(?:XS|S|M|L|XL|XXL|Free Size|\d{2,3})[^"]*)"/gi,
+    ];
+    
+    const foundSizes = new Set<string>();
+    for (const pattern of sizePatterns) {
+      let sizeMatch;
+      while ((sizeMatch = pattern.exec(html)) !== null) {
+        const sizeText = sizeMatch[1].trim();
+        // Clean up and validate
+        if (sizeText.length <= 20 && !foundSizes.has(sizeText)) {
+          foundSizes.add(sizeText);
+        }
+      }
+    }
+
+    // Also try to extract from JSON data in the page
+    const jsonDataMatch = html.match(/"variants?"[:\s]*\[([^\]]+)\]/i);
+    if (jsonDataMatch) {
+      const variantMatches = jsonDataMatch[1].matchAll(/"(?:size|name|title|option)"[:\s]*"([^"]+)"/gi);
+      for (const vm of variantMatches) {
+        const sz = vm[1].trim();
+        if (sz.length <= 20) foundSizes.add(sz);
+      }
+    }
+
+    // Convert to size objects
+    for (const sz of foundSizes) {
+      sizes.push({ size: sz, stock: 10 }); // Default stock of 10
     }
 
     const product = {
@@ -129,9 +166,10 @@ Deno.serve(async (req) => {
       images,
       category,
       markaz_url: url,
+      sizes,
     };
 
-    console.log('Scraped product:', product.name, '| Images:', images.length, '| Price:', price);
+    console.log('Scraped product:', product.name, '| Images:', images.length, '| Price:', price, '| Sizes:', sizes.length);
 
     return new Response(
       JSON.stringify({ success: true, product }),

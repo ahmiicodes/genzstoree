@@ -14,12 +14,18 @@ const ProductInfo = () => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [justAdded, setJustAdded] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<string>("");
   const { addItem } = useCart();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then(setProduct);
+      getProductById(productId).then((p) => {
+        setProduct(p);
+        if (p?.sizes && p.sizes.length > 0) {
+          setSelectedSize(p.sizes[0].size);
+        }
+      });
     }
   }, [productId]);
 
