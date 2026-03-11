@@ -6,6 +6,7 @@ const corsHeaders = {
 };
 
 const BASE_URL = "https://www.genzstoree.site";
+const LOGO_URL = `${BASE_URL}/logo.png`;
 
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
@@ -32,6 +33,15 @@ const STATIC_ROUTES = [
   { path: "/faq", priority: "0.5", changefreq: "monthly" },
 ];
 
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -45,23 +55,39 @@ Deno.serve(async (req) => {
     // Fetch all products
     const { data: products } = await supabase
       .from("products")
-      .select("id, updated_at")
+      .select("id, name, image, category, updated_at")
       .order("updated_at", { ascending: false });
 
     // Fetch all blog posts
     const { data: blogPosts } = await supabase
       .from("blog_posts")
-      .select("slug, updated_at")
+      .select("slug, title, cover_image, updated_at")
       .eq("published", true)
       .order("updated_at", { ascending: false });
 
     const today = new Date().toISOString().split("T")[0];
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`;
 
-    // Static routes
+    // Homepage with logo
+    xml += `
+  <url>
+    <loc>${BASE_URL}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>${LOGO_URL}</image:loc>
+      <image:title>Gen Z Store Logo</image:title>
+      <image:caption>Gen Z Store - Online Shopping in Pakistan | Fashion, Electronics, Beauty &amp; More</image:caption>
+    </image:image>
+  </url>`;
+
+    // Other static routes (skip homepage, already added)
     for (const route of STATIC_ROUTES) {
+      if (route.path === "/") continue;
       xml += `
   <url>
     <loc>${BASE_URL}${route.path}</loc>
@@ -71,34 +97,61 @@ Deno.serve(async (req) => {
   </url>`;
     }
 
-    // Product pages
+    // Product pages with images
     if (products) {
       for (const product of products) {
         const lastmod = product.updated_at
           ? new Date(product.updated_at).toISOString().split("T")[0]
           : today;
+        const name = escapeXml(product.name || "Product");
+        const category = escapeXml(product.category || "");
+
         xml += `
   <url>
     <loc>${BASE_URL}/product/${product.id}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.7</priority>`;
+
+        if (product.image) {
+          xml += `
+    <image:image>
+      <image:loc>${escapeXml(product.image)}</image:loc>
+      <image:title>${name}</image:title>
+      <image:caption>${name} - ${category} | Gen Z Store Pakistan</image:caption>
+    </image:image>`;
+        }
+
+        xml += `
   </url>`;
       }
     }
 
-    // Blog posts
+    // Blog posts with cover images
     if (blogPosts) {
       for (const post of blogPosts) {
         const lastmod = post.updated_at
           ? new Date(post.updated_at).toISOString().split("T")[0]
           : today;
+        const title = escapeXml(post.title || "Blog Post");
+
         xml += `
   <url>
     <loc>${BASE_URL}/blog/${post.slug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.6</priority>`;
+
+        if (post.cover_image) {
+          xml += `
+    <image:image>
+      <image:loc>${escapeXml(post.cover_image)}</image:loc>
+      <image:title>${title}</image:title>
+      <image:caption>${title} - Gen Z Store Blog</image:caption>
+    </image:image>`;
+        }
+
+        xml += `
   </url>`;
       }
     }
