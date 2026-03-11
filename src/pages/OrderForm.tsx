@@ -62,31 +62,35 @@ const OrderForm = () => {
     const savings = originalPriceNum - salePriceNum;
 
     const orderText =
-      `◆ *New Order — Gen Z Store* ◆\n\n` +
+      `---------------------------------------\n` +
+      `       NEW ORDER - GEN Z STORE\n` +
+      `---------------------------------------\n\n` +
 
-      `◆ *Product:* ${product.name}\n` +
-      (selectedSize ? `◆ *Size:* ${selectedSize}\n` : "") +
-      `◆ *Price:* ${salePrice}\n` +
+      `PRODUCT DETAILS\n` +
+      `  Product: ${product.name}\n` +
+      (selectedSize ? `  Size: ${selectedSize}\n` : "") +
+      `  Price: ${salePrice}\n` +
       (originalPrice
-        ? `◆ *Was:* ~${originalPrice}~\n` +
-          `◆ *You Save:* Rs. ${savings.toLocaleString()} (${discountPct}% OFF)\n`
+        ? `  Original: ${originalPrice}\n` +
+          `  Discount: ${discountPct}% OFF (You Save PKR ${savings.toLocaleString()})\n`
         : "") +
       `\n` +
 
-      `◆ *Customer Details*\n` +
-      `  · Name: ${form.name}\n` +
-      `  · Phone: ${form.phone}\n` +
-      (form.altPhone ? `  · Alt Phone: ${form.altPhone}\n` : "") +
+      `CUSTOMER DETAILS\n` +
+      `  Name: ${form.name}\n` +
+      `  Phone: ${form.phone}\n` +
+      (form.altPhone ? `  Alt Phone: ${form.altPhone}\n` : "") +
       `\n` +
 
-      `◆ *Delivery Address*\n` +
-      `  · City: ${form.city}\n` +
-      (form.area ? `  · Area: ${form.area}\n` : "") +
-      `  · Address: ${form.address}\n` +
-      (form.landmark ? `  · Landmark: ${form.landmark}\n` : "") +
+      `DELIVERY ADDRESS\n` +
+      `  City: ${form.city}\n` +
+      (form.area ? `  Area: ${form.area}\n` : "") +
+      `  Address: ${form.address}\n` +
+      (form.landmark ? `  Landmark: ${form.landmark}\n` : "") +
       `\n` +
 
-      `◆ *Payment:* Cash on Delivery`;
+      `PAYMENT: Cash on Delivery\n` +
+      `---------------------------------------`;
 
     window.open(`https://wa.me/923124027080?text=${encodeURIComponent(orderText)}`, '_blank');
     setSubmitted(true);
