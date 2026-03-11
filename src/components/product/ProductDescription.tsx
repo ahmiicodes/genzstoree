@@ -89,21 +89,21 @@ const ProductDescription = () => {
         isOpen={isDeliveryOpen}
         onToggle={() => setIsDeliveryOpen(!isDeliveryOpen)}
       >
-        <div className="space-y-2.5">
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">🚚</span>
-            Delivery within 3-5 business days across Pakistan
+        <div className="space-y-3.5">
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">🚚</span>
+            Delivery within 3–5 business days across Pakistan
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">💳</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">💳</span>
             Cash on Delivery (COD) available
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">🔄</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">🔄</span>
             Easy returns within 7 days
           </p>
-          <p className="text-sm text-foreground/80 flex items-start gap-2">
-            <span className="text-primary mt-0.5">💬</span>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">💬</span>
             Order via WhatsApp for instant confirmation
           </p>
         </div>
