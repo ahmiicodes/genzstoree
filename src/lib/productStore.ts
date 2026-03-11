@@ -51,7 +51,7 @@ export async function getProducts(): Promise<Product[]> {
     console.error('Error fetching products:', error);
     return [];
   }
-  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null })) as Product[];
+  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null, sizes: (d as any).sizes || [], stock: (d as any).stock ?? null })) as Product[];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
