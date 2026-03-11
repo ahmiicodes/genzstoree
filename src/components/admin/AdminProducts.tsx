@@ -144,6 +144,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           images: product.images || [], videos: [],
           description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
+          sizes: product.sizes || [], stock: "",
         });
         setCloneDialogOpen(false);
         setCloneUrl("");
