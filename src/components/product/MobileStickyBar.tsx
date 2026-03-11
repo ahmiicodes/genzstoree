@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { getProductById, formatPrice, type Product } from "@/lib/productStore";
 import { useCart } from "@/lib/cartStore";
 import { ShoppingBag } from "lucide-react";
