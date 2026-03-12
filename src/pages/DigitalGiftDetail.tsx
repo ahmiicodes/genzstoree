@@ -88,8 +88,9 @@ const DigitalGiftDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${product.name} — Custom Website Template | Gen Z Store`}
-        description={`${product.description?.slice(0, 140) || product.name} — Order custom digital gift website. 60% OFF. Digital delivery in 24-48 hours.`}
+        title={`${product.name} — Custom Website Template | 60% OFF | Gen Z Store`}
+        description={`${product.description?.slice(0, 120) || product.name}. Order custom digital gift website starting from $1.79. 60% OFF. Digital delivery in 24-48 hours. Birthday, anniversary, proposal & love websites.`}
+        keywords={`${product.name}, custom website template, digital gift website, personalized website, birthday website, anniversary website, love proposal website, surprise website, custom gift, digital gift, 60% off website template`}
         canonical={`/product/${productId}`}
         ogType="product"
         ogImage={thumbnailImage}
