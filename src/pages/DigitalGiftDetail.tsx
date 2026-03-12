@@ -322,20 +322,6 @@ const DigitalGiftDetail = () => {
                 </Button>
               </div>
 
-              {/* Payment Methods */}
-              {!isFree && (
-                <div className="rounded-2xl border border-border bg-card p-5">
-                  <h3 className="text-sm font-bold text-foreground mb-3">Payment Methods</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {["JazzCash", "Easypaisa", "Bank Transfer", "Binance", "PayPal"].map(method => (
-                      <span key={method} className="px-3 py-1.5 rounded-lg bg-muted/50 border border-border/50 text-xs font-medium text-muted-foreground">{method}</span>
-                    ))}
-                  </div>
-                  <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-primary hover:underline mt-3">
-                    Get Payment Details on WhatsApp
-                  </a>
-                </div>
-              )}
 
               {/* Custom Order */}
               <div className="rounded-2xl border border-border bg-card p-5">
