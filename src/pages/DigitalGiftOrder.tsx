@@ -7,7 +7,7 @@ import SEOHead from "../components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getProductById, formatPrice, type Product } from "@/lib/productStore";
+import { getProductById, formatUSD, type Product } from "@/lib/productStore";
 
 const DigitalGiftOrder = () => {
   const [searchParams] = useSearchParams();
