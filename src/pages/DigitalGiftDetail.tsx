@@ -316,12 +316,14 @@ const DigitalGiftDetail = () => {
 
                 {/* Order Button */}
                 <Button
-                  onClick={() => navigate(`/order/digital?product=${product.id}`)}
+                  onClick={() => setOrderDialogOpen(true)}
                   className="w-full h-14 rounded-2xl font-black text-base bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white shadow-[0_6px_30px_hsl(142_70%_45%/0.5)] hover:shadow-[0_10px_40px_hsl(142_70%_45%/0.6)] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <Zap size={18} className="mr-2" />
                   {isFree ? "Get Free Website!" : "Order Now - 60% OFF!"}
                 </Button>
+
+                <OrderOptionDialog open={orderDialogOpen} onOpenChange={setOrderDialogOpen} product={product} />
               </div>
 
 
