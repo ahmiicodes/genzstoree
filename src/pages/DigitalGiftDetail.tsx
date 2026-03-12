@@ -282,9 +282,9 @@ const DigitalGiftDetail = () => {
                   ) : (
                     <div className="flex items-baseline gap-3">
                       {product.original_price && (
-                        <span className="text-lg text-muted-foreground line-through">{formatUSD(product.original_price)}</span>
+                        <span className="text-lg text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
                       )}
-                      <span className="text-3xl font-black text-primary">{formatUSD(product.price)}</span>
+                      <span className="text-3xl font-black text-primary">{formatPrice(product.price)}</span>
                     </div>
                   )}
                   {product.discount_percent && savings > 0 && !isFree && (
