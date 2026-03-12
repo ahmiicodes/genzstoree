@@ -408,8 +408,8 @@ const DigitalGiftDetail = () => {
                               <span className="text-sm font-bold text-green-500">🎉 FREE</span>
                             ) : (
                               <>
-                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatINR(p.original_price)}</span>}
-                                <span className="text-sm font-bold text-primary">{formatINR(p.price)}</span>
+                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatUSD(p.original_price)}</span>}
+                                <span className="text-sm font-bold text-primary">{formatUSD(p.price)}</span>
                               </>
                             )}
                           </div>
