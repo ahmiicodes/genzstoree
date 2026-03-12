@@ -18,6 +18,7 @@ const slugToCategoryMap: Record<string, string[]> = {
   "home-gifts": ["Home & Gifts"],
   "bags-clutches": ["Bags & Clutches"],
   "kids-baby": ["Kids & Baby"],
+  "digital-gifts": ["Digital Gifts"],
   "women": ["Women's Unstitched", "Women's Stitched"],
   "men": ["Men's Clothing"],
   "kids": ["Kids & Baby"],
