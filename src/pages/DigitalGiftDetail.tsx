@@ -5,7 +5,14 @@ import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
+import { getProductById, getProducts, getProductReviewStats, type Product, type ProductReviewStats } from "@/lib/productStore";
+
+const formatINR = (price: string | null | undefined): string => {
+  if (!price) return "";
+  const num = price.replace(/[^0-9]/g, "");
+  if (!num) return price;
+  return `₹ ${Number(num).toLocaleString("en-IN")}`;
+};
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
