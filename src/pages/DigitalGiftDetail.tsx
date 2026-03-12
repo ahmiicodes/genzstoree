@@ -8,6 +8,7 @@ import WhatsAppButton from "../components/WhatsAppButton";
 import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import OrderOptionDialog from "@/components/digital-gift/OrderOptionDialog";
 
 const getYouTubeId = (url: string): string | null => {
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([^&?#]+)/);
