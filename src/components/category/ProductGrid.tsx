@@ -1,15 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Pagination from "./Pagination";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, formatUSD, type Product } from "@/lib/productStore";
 import { Flame, ShoppingBag } from "lucide-react";
-
-const formatDigitalPrice = (price: string | null | undefined): string => {
-  if (!price) return "";
-  const num = price.replace(/[^0-9]/g, "");
-  if (!num) return price;
-  return `₹ ${Number(num).toLocaleString("en-IN")}`;
-};
 
 // Map URL slugs to database category values
 const slugToCategoryMap: Record<string, string[]> = {
@@ -102,9 +95,9 @@ const ProductGrid = () => {
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-bold text-primary">{product.category === "Digital Gifts" ? formatDigitalPrice(product.price) : formatPrice(product.price)}</span>
+                      <span className="text-sm font-bold text-primary">{product.category === "Digital Gifts" ? formatUSD(product.price) : formatPrice(product.price)}</span>
                       {product.original_price && (
-                        <span className="text-xs text-muted-foreground line-through">{product.category === "Digital Gifts" ? formatDigitalPrice(product.original_price) : formatPrice(product.original_price)}</span>
+                        <span className="text-xs text-muted-foreground line-through">{product.category === "Digital Gifts" ? formatUSD(product.original_price) : formatPrice(product.original_price)}</span>
                       )}
                     </div>
                     {product.discount_percent && (

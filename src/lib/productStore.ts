@@ -7,6 +7,13 @@ export function formatPrice(price: string | null | undefined): string {
   return `PKR ${Number(num).toLocaleString()}`;
 }
 
+export function formatUSD(price: string | null | undefined): string {
+  if (!price) return "";
+  const num = price.replace(/[^0-9.]/g, "");
+  if (!num) return price;
+  return `$${Number(num).toFixed(2)}`;
+}
+
 export interface SizeVariant {
   size: string;
   stock: number;

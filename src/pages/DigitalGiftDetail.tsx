@@ -5,14 +5,7 @@ import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getProductById, getProducts, getProductReviewStats, type Product, type ProductReviewStats } from "@/lib/productStore";
-
-const formatINR = (price: string | null | undefined): string => {
-  if (!price) return "";
-  const num = price.replace(/[^0-9]/g, "");
-  if (!num) return price;
-  return `₹ ${Number(num).toLocaleString("en-IN")}`;
-};
+import { getProductById, getProducts, getProductReviewStats, formatUSD, type Product, type ProductReviewStats } from "@/lib/productStore";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -95,8 +88,9 @@ const DigitalGiftDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${product.name} — Custom Website Template | Gen Z Store`}
-        description={`${product.description?.slice(0, 140) || product.name} — Order custom digital gift website. 60% OFF. Digital delivery in 24-48 hours.`}
+        title={`${product.name} — Custom Website Template | 60% OFF | Gen Z Store`}
+        description={`${product.description?.slice(0, 120) || product.name}. Order custom digital gift website starting from $1.79. 60% OFF. Digital delivery in 24-48 hours. Birthday, anniversary, proposal & love websites.`}
+        keywords={`${product.name}, custom website template, digital gift website, personalized website, birthday website, anniversary website, love proposal website, surprise website, custom gift, digital gift, 60% off website template`}
         canonical={`/product/${productId}`}
         ogType="product"
         ogImage={thumbnailImage}
@@ -288,9 +282,9 @@ const DigitalGiftDetail = () => {
                   ) : (
                     <div className="flex items-baseline gap-3">
                       {product.original_price && (
-                        <span className="text-lg text-muted-foreground line-through">{formatINR(product.original_price)}</span>
+                        <span className="text-lg text-muted-foreground line-through">{formatUSD(product.original_price)}</span>
                       )}
-                      <span className="text-3xl font-black text-primary">{formatINR(product.price)}</span>
+                      <span className="text-3xl font-black text-primary">{formatUSD(product.price)}</span>
                     </div>
                   )}
                   {product.discount_percent && savings > 0 && !isFree && (
@@ -408,8 +402,8 @@ const DigitalGiftDetail = () => {
                               <span className="text-sm font-bold text-green-500">🎉 FREE</span>
                             ) : (
                               <>
-                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatINR(p.original_price)}</span>}
-                                <span className="text-sm font-bold text-primary">{formatINR(p.price)}</span>
+                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatUSD(p.original_price)}</span>}
+                                <span className="text-sm font-bold text-primary">{formatUSD(p.price)}</span>
                               </>
                             )}
                           </div>

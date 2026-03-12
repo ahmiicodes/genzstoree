@@ -7,7 +7,7 @@ import SEOHead from "../components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getProductById, formatPrice, type Product } from "@/lib/productStore";
+import { getProductById, formatUSD, type Product } from "@/lib/productStore";
 
 const DigitalGiftOrder = () => {
   const [searchParams] = useSearchParams();
@@ -40,8 +40,8 @@ const DigitalGiftOrder = () => {
   const handleSubmit = () => {
     if (!isValid || !product) return;
 
-    const salePrice = isFree ? "FREE" : formatPrice(product.price);
-    const originalPrice = product.original_price ? formatPrice(product.original_price) : null;
+    const salePrice = isFree ? "FREE" : formatUSD(product.price);
+    const originalPrice = product.original_price ? formatUSD(product.original_price) : null;
     const discountPct = product.discount_percent || 0;
 
     const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
@@ -157,9 +157,9 @@ const DigitalGiftOrder = () => {
                         <span className="text-xl font-black text-green-500">🎉 FREE</span>
                       ) : (
                         <>
-                          <span className="text-xl font-black text-primary">{formatPrice(product.price)}</span>
+                          <span className="text-xl font-black text-primary">{formatUSD(product.price)}</span>
                           {product.original_price && (
-                            <span className="text-sm text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                            <span className="text-sm text-muted-foreground line-through">{formatUSD(product.original_price)}</span>
                           )}
                         </>
                       )}

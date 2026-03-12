@@ -21,7 +21,7 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": ["GenZ Store", "Gen Z Storee", "GenZ Storee", "Gen Z Store Pakistan"],
       "url": "https://www.genzstoree.site",
-      "description": "Pakistan's trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection and more. Cash on Delivery available nationwide.",
+      "description": "Pakistan's trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection, digital gift websites and more. Cash on Delivery available nationwide.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://www.genzstoree.site/category/shop?q={search_term_string}",
@@ -34,9 +34,9 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": "GenZ Store Pakistan",
       "url": "https://www.genzstoree.site",
-      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing & more at lowest prices with Cash on Delivery.",
+      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
       "priceRange": "PKR 500 - PKR 50000",
-      "currenciesAccepted": "PKR",
+      "currenciesAccepted": "PKR, USD",
       "paymentAccepted": "Cash on Delivery",
       "areaServed": {
         "@type": "Country",
@@ -69,7 +69,8 @@ const Index = () => {
           {"@type": "OfferCatalog", "name": "Mobile Accessories"},
           {"@type": "OfferCatalog", "name": "Home & Kitchen"},
           {"@type": "OfferCatalog", "name": "Bags & Clutches"},
-          {"@type": "OfferCatalog", "name": "Kids & Baby"}
+          {"@type": "OfferCatalog", "name": "Kids & Baby"},
+          {"@type": "OfferCatalog", "name": "Digital Gift Websites"}
         ]
       }
     }
@@ -79,8 +80,8 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Gen Z Store — Online Shopping in Pakistan | Fashion, Electronics, Beauty & More"
-        description="Shop online at Gen Z Store Pakistan. Buy trendy eid collection, women's unstitched & stitched suits, men's clothing, perfumes, jewellery, electronics, beauty products & more. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities. Best prices guaranteed."
-        keywords="online shopping Pakistan, buy online Pakistan, Gen Z Store, GenZ Store, cash on delivery Pakistan, COD Pakistan, women fashion Pakistan, eid collection 2026, eid dresses Pakistan, unstitched suits online, stitched dresses Pakistan, men clothing online Pakistan, perfumes Pakistan, branded perfumes Pakistan, jewellery online Pakistan, beauty products Pakistan, skincare Pakistan, electronics Pakistan, mobile accessories Pakistan, cheap online shopping Pakistan, best prices Pakistan, Lahore online shopping, Karachi online shopping, Islamabad online store, home decor Pakistan, bags online Pakistan, kids clothing Pakistan, watches online Pakistan"
+        description="Shop online at Gen Z Store Pakistan. Buy trendy eid collection, women's unstitched & stitched suits, men's clothing, perfumes, jewellery, electronics, beauty products, custom digital gift websites & more. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities. Best prices guaranteed."
+        keywords="online shopping Pakistan, buy online Pakistan, Gen Z Store, GenZ Store, cash on delivery Pakistan, COD Pakistan, women fashion Pakistan, eid collection 2026, eid dresses Pakistan, unstitched suits online, stitched dresses Pakistan, men clothing online Pakistan, perfumes Pakistan, branded perfumes Pakistan, jewellery online Pakistan, beauty products Pakistan, skincare Pakistan, electronics Pakistan, mobile accessories Pakistan, cheap online shopping Pakistan, best prices Pakistan, Lahore online shopping, Karachi online shopping, Islamabad online store, home decor Pakistan, bags online Pakistan, kids clothing Pakistan, watches online Pakistan, digital gift websites, custom birthday website, personalized love website, surprise website template, digital gifts online"
         canonical="/"
         jsonLd={homepageJsonLd}
       />

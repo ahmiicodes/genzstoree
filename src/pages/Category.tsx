@@ -69,6 +69,11 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
     description: "Shop kids clothing, baby products & toys online in Pakistan. Best prices with Cash on Delivery across all cities. Gen Z Store.",
     keywords: "kids clothing Pakistan, baby products online, buy kids clothes Pakistan, baby toys online Pakistan, children fashion Pakistan"
   },
+  "digital-gifts": {
+    title: "Digital Gift Websites — Custom Birthday, Anniversary & Love Templates | Gen Z Store",
+    description: "Order custom digital gift websites for birthdays, anniversaries, love proposals & special occasions. 60% OFF all templates. Personalized websites delivered in 24-48 hours. Starting from $1.79.",
+    keywords: "digital gift website, custom birthday website, personalized love website, anniversary website template, surprise website, proposal website, custom website template, digital gifts online, birthday surprise website, valentine website, romantic website template, 60% off website"
+  },
   "shop": {
     title: "All Products — Online Shopping Pakistan | Gen Z Store",
     description: "Browse all products at Gen Z Store Pakistan. Fashion, electronics, beauty, perfumes & more at best prices. Cash on Delivery nationwide.",
