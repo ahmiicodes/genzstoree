@@ -157,9 +157,9 @@ const DigitalGiftOrder = () => {
                         <span className="text-xl font-black text-green-500">🎉 FREE</span>
                       ) : (
                         <>
-                          <span className="text-xl font-black text-primary">{formatPrice(product.price)}</span>
+                          <span className="text-xl font-black text-primary">{formatUSD(product.price)}</span>
                           {product.original_price && (
-                            <span className="text-sm text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                            <span className="text-sm text-muted-foreground line-through">{formatUSD(product.original_price)}</span>
                           )}
                         </>
                       )}
