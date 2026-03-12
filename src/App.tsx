@@ -24,6 +24,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import FAQ from "./pages/FAQ";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import DigitalGiftOrder from "./pages/DigitalGiftOrder";
 
 const queryClient = new QueryClient();
 
