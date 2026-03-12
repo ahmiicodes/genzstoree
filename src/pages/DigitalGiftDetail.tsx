@@ -5,7 +5,14 @@ import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
+import { getProductById, getProducts, getProductReviewStats, type Product, type ProductReviewStats } from "@/lib/productStore";
+
+const formatINR = (price: string | null | undefined): string => {
+  if (!price) return "";
+  const num = price.replace(/[^0-9]/g, "");
+  if (!num) return price;
+  return `₹ ${Number(num).toLocaleString("en-IN")}`;
+};
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -281,9 +288,9 @@ const DigitalGiftDetail = () => {
                   ) : (
                     <div className="flex items-baseline gap-3">
                       {product.original_price && (
-                        <span className="text-lg text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                        <span className="text-lg text-muted-foreground line-through">{formatINR(product.original_price)}</span>
                       )}
-                      <span className="text-3xl font-black text-primary">{formatPrice(product.price)}</span>
+                      <span className="text-3xl font-black text-primary">{formatINR(product.price)}</span>
                     </div>
                   )}
                   {product.discount_percent && savings > 0 && !isFree && (
@@ -401,8 +408,8 @@ const DigitalGiftDetail = () => {
                               <span className="text-sm font-bold text-green-500">🎉 FREE</span>
                             ) : (
                               <>
-                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatPrice(p.original_price)}</span>}
-                                <span className="text-sm font-bold text-primary">{formatPrice(p.price)}</span>
+                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatINR(p.original_price)}</span>}
+                                <span className="text-sm font-bold text-primary">{formatINR(p.price)}</span>
                               </>
                             )}
                           </div>
