@@ -38,6 +38,7 @@ const categorySlugMap: Record<string, string> = {
   "Beauty & Health": "beauty-health",
   "Mobile Accessories": "mobile-accessories",
   "Bags & Clutches": "bags-clutches",
+  "Digital Gifts": "digital-gifts",
   "Shop": "shop",
 };
 
