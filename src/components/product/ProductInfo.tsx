@@ -193,7 +193,11 @@ const ProductInfo = () => {
         </Button>
 
         <Button
-          onClick={() => navigate(`/order?product=${productId}${selectedSize ? `&size=${encodeURIComponent(selectedSize)}` : ''}`)}
+          onClick={() => {
+            const isDigital = product?.category === "Digital Gifts";
+            const orderPath = isDigital ? "/order/digital" : "/order";
+            navigate(`${orderPath}?product=${productId}${selectedSize ? `&size=${encodeURIComponent(selectedSize)}` : ''}`);
+          }}
           className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
         >
           <Flame size={18} />
