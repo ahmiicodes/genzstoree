@@ -4,11 +4,11 @@ import Pagination from "./Pagination";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { Flame, ShoppingBag } from "lucide-react";
 
-const formatDigitalPrice = (price: string | null | undefined): string => {
+const formatUSD = (price: string | null | undefined): string => {
   if (!price) return "";
-  const num = price.replace(/[^0-9]/g, "");
+  const num = price.replace(/[^0-9.]/g, "");
   if (!num) return price;
-  return `₹ ${Number(num).toLocaleString("en-IN")}`;
+  return `$${Number(num).toFixed(2)}`;
 };
 
 // Map URL slugs to database category values
