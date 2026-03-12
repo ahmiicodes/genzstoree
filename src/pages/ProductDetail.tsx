@@ -9,6 +9,7 @@ import ProductCarousel from "../components/content/ProductCarousel";
 import WhatsAppButton from "../components/WhatsAppButton";
 import MobileStickyBar from "../components/product/MobileStickyBar";
 import SEOHead from "../components/SEOHead";
+import DigitalGiftDetail from "./DigitalGiftDetail";
 import {
   getProductById,
   getProductReviewStats,
@@ -55,14 +56,17 @@ const ProductDetail = () => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [reviewStats, setReviewStats] = useState<ProductReviewStats | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
+    setIsLoading(true);
 
     const loadProductPageData = async () => {
       if (!productId) {
         setProduct(null);
         setReviewStats(null);
+        setIsLoading(false);
         return;
       }
 
@@ -75,6 +79,7 @@ const ProductDetail = () => {
 
       setProduct(productData);
       setReviewStats(stats);
+      setIsLoading(false);
     };
 
     loadProductPageData();
@@ -83,6 +88,11 @@ const ProductDetail = () => {
       isActive = false;
     };
   }, [productId]);
+
+  // If product is Digital Gifts, render the dedicated page
+  if (!isLoading && product?.category === "Digital Gifts") {
+    return <DigitalGiftDetail />;
+  }
 
   const productName = product?.name || "Product";
   const productPrice = formatPrice(product?.price) || "";
