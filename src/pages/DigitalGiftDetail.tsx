@@ -8,6 +8,7 @@ import WhatsAppButton from "../components/WhatsAppButton";
 import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import OrderOptionDialog from "@/components/digital-gift/OrderOptionDialog";
 
 const getYouTubeId = (url: string): string | null => {
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([^&?#]+)/);
@@ -22,6 +23,7 @@ const DigitalGiftDetail = () => {
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [countdown, setCountdown] = useState({ hours: 23, minutes: 59, seconds: 59 });
+  const [orderDialogOpen, setOrderDialogOpen] = useState(false);
 
   useEffect(() => {
     if (productId) {
@@ -314,12 +316,14 @@ const DigitalGiftDetail = () => {
 
                 {/* Order Button */}
                 <Button
-                  onClick={() => navigate(`/order/digital?product=${product.id}`)}
+                  onClick={() => setOrderDialogOpen(true)}
                   className="w-full h-14 rounded-2xl font-black text-base bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white shadow-[0_6px_30px_hsl(142_70%_45%/0.5)] hover:shadow-[0_10px_40px_hsl(142_70%_45%/0.6)] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <Zap size={18} className="mr-2" />
                   {isFree ? "Get Free Website!" : "Order Now - 60% OFF!"}
                 </Button>
+
+                <OrderOptionDialog open={orderDialogOpen} onOpenChange={setOrderDialogOpen} product={product} />
               </div>
 
 
