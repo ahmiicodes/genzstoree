@@ -11,6 +11,7 @@ const tabs = [
   { label: "Perfumes", slug: "perfumes" },
   { label: "Jewellery", slug: "jewellery" },
   { label: "Home & Gifts", slug: "home-gifts" },
+  { label: "Digital Gifts", slug: "digital-gifts" },
 ];
 
 const slugToCategoryMap: Record<string, string[]> = {
@@ -21,6 +22,7 @@ const slugToCategoryMap: Record<string, string[]> = {
   "perfumes": ["Perfumes"],
   "jewellery": ["Jewellery"],
   "home-gifts": ["Home & Gifts"],
+  "digital-gifts": ["Digital Gifts"],
 };
 
 const CategoryTabs = () => {
