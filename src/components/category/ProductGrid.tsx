@@ -95,9 +95,9 @@ const ProductGrid = () => {
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-bold text-primary">{product.category === "Digital Gifts" ? formatUSD(product.price) : formatPrice(product.price)}</span>
+                      <span className="text-sm font-bold text-primary">{formatPrice(product.price)}</span>
                       {product.original_price && (
-                        <span className="text-xs text-muted-foreground line-through">{product.category === "Digital Gifts" ? formatUSD(product.original_price) : formatPrice(product.original_price)}</span>
+                        <span className="text-xs text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
                       )}
                     </div>
                     {product.discount_percent && (

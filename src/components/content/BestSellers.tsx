@@ -86,9 +86,9 @@ const BestSellers = () => {
                   {product.name}
                 </h3>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-primary font-bold">{product.category === "Digital Gifts" ? formatUSD(product.price) : formatPrice(product.price)}</span>
+                  <span className="text-primary font-bold">{formatPrice(product.price)}</span>
                   {product.original_price && (
-                    <span className="text-muted-foreground text-xs line-through">{product.category === "Digital Gifts" ? formatUSD(product.original_price) : formatPrice(product.original_price)}</span>
+                    <span className="text-muted-foreground text-xs line-through">{formatPrice(product.original_price)}</span>
                   )}
                 </div>
               </div>
