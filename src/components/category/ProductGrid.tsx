@@ -1,15 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Pagination from "./Pagination";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, formatUSD, type Product } from "@/lib/productStore";
 import { Flame, ShoppingBag } from "lucide-react";
-
-const formatUSD = (price: string | null | undefined): string => {
-  if (!price) return "";
-  const num = price.replace(/[^0-9.]/g, "");
-  if (!num) return price;
-  return `$${Number(num).toFixed(2)}`;
-};
 
 // Map URL slugs to database category values
 const slugToCategoryMap: Record<string, string[]> = {

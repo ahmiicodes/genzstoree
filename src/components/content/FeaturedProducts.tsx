@@ -95,10 +95,10 @@ const FeaturedProducts = () => {
                   {product.name}
                 </h3>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-primary font-bold text-base">{formatPrice(product.price)}</span>
+                  <span className="text-primary font-bold text-base">{product.category === "Digital Gifts" ? formatUSD(product.price) : formatPrice(product.price)}</span>
                   {product.original_price && (
                     <span className="text-muted-foreground text-xs line-through">
-                      {formatPrice(product.original_price)}
+                      {product.category === "Digital Gifts" ? formatUSD(product.original_price) : formatPrice(product.original_price)}
                     </span>
                   )}
                 </div>
