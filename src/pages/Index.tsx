@@ -34,7 +34,7 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": "GenZ Store Pakistan",
       "url": "https://www.genzstoree.site",
-      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing & more at lowest prices with Cash on Delivery.",
+      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
       "priceRange": "PKR 500 - PKR 50000",
       "currenciesAccepted": "PKR",
       "paymentAccepted": "Cash on Delivery",
