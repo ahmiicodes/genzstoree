@@ -40,8 +40,8 @@ const DigitalGiftOrder = () => {
   const handleSubmit = () => {
     if (!isValid || !product) return;
 
-    const salePrice = isFree ? "FREE" : formatUSD(product.price);
-    const originalPrice = product.original_price ? formatUSD(product.original_price) : null;
+    const salePrice = isFree ? "FREE" : formatPrice(product.price);
+    const originalPrice = product.original_price ? formatPrice(product.original_price) : null;
     const discountPct = product.discount_percent || 0;
 
     const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
