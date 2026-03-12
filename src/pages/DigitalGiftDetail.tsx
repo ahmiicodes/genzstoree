@@ -5,7 +5,7 @@ import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getProductById, getProducts, getProductReviewStats, formatUSD, type Product, type ProductReviewStats } from "@/lib/productStore";
+import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -282,9 +282,9 @@ const DigitalGiftDetail = () => {
                   ) : (
                     <div className="flex items-baseline gap-3">
                       {product.original_price && (
-                        <span className="text-lg text-muted-foreground line-through">{formatUSD(product.original_price)}</span>
+                        <span className="text-lg text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
                       )}
-                      <span className="text-3xl font-black text-primary">{formatUSD(product.price)}</span>
+                      <span className="text-3xl font-black text-primary">{formatPrice(product.price)}</span>
                     </div>
                   )}
                   {product.discount_percent && savings > 0 && !isFree && (
@@ -388,8 +388,8 @@ const DigitalGiftDetail = () => {
                               <span className="text-sm font-bold text-green-500">🎉 FREE</span>
                             ) : (
                               <>
-                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatUSD(p.original_price)}</span>}
-                                <span className="text-sm font-bold text-primary">{formatUSD(p.price)}</span>
+                                {p.original_price && <span className="text-xs text-muted-foreground line-through">{formatPrice(p.original_price)}</span>}
+                                <span className="text-sm font-bold text-primary">{formatPrice(p.price)}</span>
                               </>
                             )}
                           </div>
