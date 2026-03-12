@@ -69,7 +69,8 @@ const Index = () => {
           {"@type": "OfferCatalog", "name": "Mobile Accessories"},
           {"@type": "OfferCatalog", "name": "Home & Kitchen"},
           {"@type": "OfferCatalog", "name": "Bags & Clutches"},
-          {"@type": "OfferCatalog", "name": "Kids & Baby"}
+          {"@type": "OfferCatalog", "name": "Kids & Baby"},
+          {"@type": "OfferCatalog", "name": "Digital Gift Websites"}
         ]
       }
     }
