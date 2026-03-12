@@ -8,10 +8,26 @@ const BestSellers = () => {
 
   useEffect(() => {
     getProducts().then(all => {
-      // Show products with discounts as "best sellers"
-      const discounted = all.filter(p => p.image && p.discount_percent && p.discount_percent > 0);
-      const fallback = discounted.length > 0 ? discounted : all.filter(p => p.image);
-      setProducts(fallback.slice(0, 6));
+      const withImages = all.filter(p => p.image);
+      const discounted = withImages.filter(p => p.discount_percent && p.discount_percent > 0);
+      const pool = discounted.length > 0 ? discounted : withImages;
+      // Mix products from different categories
+      const byCategory: Record<string, Product[]> = {};
+      pool.forEach(p => {
+        if (!byCategory[p.category]) byCategory[p.category] = [];
+        byCategory[p.category].push(p);
+      });
+      const categories = Object.keys(byCategory);
+      const mixed: Product[] = [];
+      let idx = 0;
+      while (mixed.length < 6 && idx < pool.length) {
+        for (const cat of categories) {
+          if (mixed.length >= 6) break;
+          if (byCategory[cat][idx]) mixed.push(byCategory[cat][idx]);
+        }
+        idx++;
+      }
+      setProducts(mixed);
     });
   }, []);
 

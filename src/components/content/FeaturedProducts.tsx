@@ -9,7 +9,23 @@ const FeaturedProducts = () => {
   useEffect(() => {
     getProducts().then(all => {
       const withImages = all.filter(p => p.image);
-      setProducts(withImages.slice(0, 8));
+      // Mix products from different categories
+      const byCategory: Record<string, Product[]> = {};
+      withImages.forEach(p => {
+        if (!byCategory[p.category]) byCategory[p.category] = [];
+        byCategory[p.category].push(p);
+      });
+      const categories = Object.keys(byCategory);
+      const mixed: Product[] = [];
+      let idx = 0;
+      while (mixed.length < 8 && idx < withImages.length) {
+        for (const cat of categories) {
+          if (mixed.length >= 8) break;
+          if (byCategory[cat][idx]) mixed.push(byCategory[cat][idx]);
+        }
+        idx++;
+      }
+      setProducts(mixed);
     });
   }, []);
 
