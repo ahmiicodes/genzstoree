@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Pagination from "./Pagination";
-import { getProducts, formatPrice, formatUSD, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { Flame, ShoppingBag } from "lucide-react";
 
 // Map URL slugs to database category values
