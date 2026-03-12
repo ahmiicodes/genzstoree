@@ -34,8 +34,28 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
   };
 
   const handleNoCustomization = () => {
+    const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
+    const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
+    const savings = originalPriceNum - salePriceNum;
+
+    const orderText =
+      `---------------------------------------\n` +
+      `    NEW ORDER - DIGITAL GIFT\n` +
+      `       GEN Z STORE\n` +
+      `---------------------------------------\n\n` +
+      `TEMPLATE: ${product.name}\n` +
+      `PRICE: ${isFree ? "FREE" : formatPrice(product.price)}\n` +
+      (product.original_price && !isFree
+        ? `ORIGINAL: ${formatPrice(product.original_price)}\n` +
+          `DISCOUNT: ${product.discount_percent || 0}% OFF (You Save PKR ${savings.toLocaleString()})\n`
+        : "") +
+      `TYPE: Custom Website Template (NO CUSTOMIZATION)\n` +
+      `---------------------------------------\n` +
+      `Note: I want the exact same website as shown.\n` +
+      `---------------------------------------`;
+
+    window.open(`https://wa.me/923124027080?text=${encodeURIComponent(orderText)}`, '_blank');
     onOpenChange(false);
-    navigate(`/order/digital?product=${product.id}`);
   };
 
   const handleCustomizeOrder = () => {
