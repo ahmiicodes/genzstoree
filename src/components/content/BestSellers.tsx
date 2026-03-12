@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, formatPrice, formatUSD, type Product } from "@/lib/productStore";
 import { TrendingUp, ArrowRight } from "lucide-react";
 
 const BestSellers = () => {
