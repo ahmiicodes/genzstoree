@@ -154,23 +154,25 @@ const ProductInfo = () => {
         </div>
       )}
 
-      {/* Trust badges - compact row */}
-      <div className="grid grid-cols-2 gap-2.5">
-        {[
-          { icon: Truck, title: "3-5 Days Delivery", sub: "All over Pakistan" },
-          { icon: ShieldCheck, title: "Cash on Delivery", sub: "No advance payment" },
-          { icon: RotateCcw, title: "7-Day Returns", sub: "Easy exchange" },
-          { icon: ShieldCheck, title: "100% Original", sub: "Quality guaranteed" },
-        ].map(({ icon: Icon, title, sub }) => (
-          <div key={title} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-muted/40 border border-border/40">
-            <Icon size={15} className="text-primary flex-shrink-0" />
-            <div>
-              <p className="text-xs font-semibold text-foreground leading-tight">{title}</p>
-              <p className="text-[10px] text-muted-foreground">{sub}</p>
+      {/* Trust badges - compact row (hidden for digital products) */}
+      {product?.category !== "Digital Gifts" && (
+        <div className="grid grid-cols-2 gap-2.5">
+          {[
+            { icon: Truck, title: "3-5 Days Delivery", sub: "All over Pakistan" },
+            { icon: ShieldCheck, title: "Cash on Delivery", sub: "No advance payment" },
+            { icon: RotateCcw, title: "7-Day Returns", sub: "Easy exchange" },
+            { icon: ShieldCheck, title: "100% Original", sub: "Quality guaranteed" },
+          ].map(({ icon: Icon, title, sub }) => (
+            <div key={title} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-muted/40 border border-border/40">
+              <Icon size={15} className="text-primary flex-shrink-0" />
+              <div>
+                <p className="text-xs font-semibold text-foreground leading-tight">{title}</p>
+                <p className="text-[10px] text-muted-foreground">{sub}</p>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* Action Buttons */}
       <div className="space-y-3 pt-2">
