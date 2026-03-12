@@ -4,6 +4,13 @@ import Pagination from "./Pagination";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { Flame, ShoppingBag } from "lucide-react";
 
+const formatDigitalPrice = (price: string | null | undefined): string => {
+  if (!price) return "";
+  const num = price.replace(/[^0-9]/g, "");
+  if (!num) return price;
+  return `₹ ${Number(num).toLocaleString("en-IN")}`;
+};
+
 // Map URL slugs to database category values
 const slugToCategoryMap: Record<string, string[]> = {
   "eid-collection": ["Eid Collection"],
