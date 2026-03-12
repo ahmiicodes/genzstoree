@@ -23,6 +23,7 @@ const DigitalGiftDetail = () => {
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [countdown, setCountdown] = useState({ hours: 23, minutes: 59, seconds: 59 });
+  const [orderDialogOpen, setOrderDialogOpen] = useState(false);
 
   useEffect(() => {
     if (productId) {
