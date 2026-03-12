@@ -61,7 +61,10 @@ const Navigation = () => {
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              <button className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5">
+              <button
+                className="nav-link text-sm font-medium text-foreground/70 hover:text-foreground transition-colors duration-300 py-5"
+                onClick={() => setIsProductsOpen(prev => !prev)}
+              >
                 Products
               </button>
 
