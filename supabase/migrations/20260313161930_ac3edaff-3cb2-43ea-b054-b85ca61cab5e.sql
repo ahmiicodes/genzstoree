@@ -1,0 +1,1 @@
+UPDATE products SET image = '/products/eid-mubarak-my-love.jpg', images = ARRAY['/products/eid-mubarak-my-love.jpg'] WHERE id = '42d561c0-6e05-4e67-ab40-534e31f1c3e6';
