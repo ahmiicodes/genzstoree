@@ -1,5 +1,6 @@
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import SEOHead from "../components/SEOHead";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import RevealOnScroll from "../components/RevealOnScroll";
