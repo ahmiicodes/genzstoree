@@ -19,9 +19,10 @@ const Index = () => {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Gen Z Store",
-      "alternateName": ["GenZ Store", "Gen Z Storee", "GenZ Storee", "Gen Z Store Pakistan"],
+      "alternateName": ["GenZ Store", "Gen Z Storee", "GenZ Storee", "Gen Z Store Pakistan", "GenZ Store Pakistan", "Gen Z Online Store"],
       "url": "https://www.genzstoree.site",
-      "description": "Pakistan's trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection, digital gift websites and more. Cash on Delivery available nationwide.",
+      "description": "Pakistan's #1 trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection 2026, digital gift websites and more. Cash on Delivery available nationwide.",
+      "inLanguage": "en",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://www.genzstoree.site/category/shop?q={search_term_string}",
@@ -34,10 +35,10 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": "GenZ Store Pakistan",
       "url": "https://www.genzstoree.site",
-      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, eid dresses, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
-      "priceRange": "PKR 500 - PKR 50000",
-      "currenciesAccepted": "PKR, USD",
-      "paymentAccepted": "Cash on Delivery",
+      "description": "Buy online in Pakistan — eid collection 2026, fashion, electronics, beauty, perfumes, jewellery, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
+      "priceRange": "PKR 299 - PKR 50000",
+      "currenciesAccepted": "PKR",
+      "paymentAccepted": "Cash on Delivery, JazzCash, EasyPaisa, Bank Transfer",
       "areaServed": {
         "@type": "Country",
         "name": "Pakistan"
@@ -58,7 +59,6 @@ const Index = () => {
         "name": "Gen Z Store Products",
         "itemListElement": [
           {"@type": "OfferCatalog", "name": "Eid Collection 2026"},
-
           {"@type": "OfferCatalog", "name": "Women's Unstitched Suits"},
           {"@type": "OfferCatalog", "name": "Women's Stitched Dresses"},
           {"@type": "OfferCatalog", "name": "Men's Clothing"},
@@ -73,15 +73,37 @@ const Index = () => {
           {"@type": "OfferCatalog", "name": "Digital Gift Websites"}
         ]
       }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Trending Products at Gen Z Store Pakistan",
+      "description": "Top trending products available at Gen Z Store with Cash on Delivery across Pakistan",
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "numberOfItems": 12,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Eid Collection 2026 — Eid Dresses & Suits"},
+        {"@type": "ListItem", "position": 2, "name": "Women's Unstitched Lawn Suits"},
+        {"@type": "ListItem", "position": 3, "name": "Women's Ready to Wear Stitched Dresses"},
+        {"@type": "ListItem", "position": 4, "name": "Men's T-Shirts, Polos & Kurta Shalwar"},
+        {"@type": "ListItem", "position": 5, "name": "Branded Perfumes & Long Lasting Fragrances"},
+        {"@type": "ListItem", "position": 6, "name": "Artificial & Gold Plated Jewellery"},
+        {"@type": "ListItem", "position": 7, "name": "Wireless Earbuds & Smartwatches"},
+        {"@type": "ListItem", "position": 8, "name": "Skincare & Beauty Products"},
+        {"@type": "ListItem", "position": 9, "name": "Mobile Cases, Chargers & Accessories"},
+        {"@type": "ListItem", "position": 10, "name": "Home Decor & Kitchen Gadgets"},
+        {"@type": "ListItem", "position": 11, "name": "Trendy Bags & Clutches"},
+        {"@type": "ListItem", "position": 12, "name": "Custom Digital Gift Websites"}
+      ]
     }
   ];
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Gen Z Store — Online Shopping in Pakistan | Fashion, Electronics, Beauty & More"
-        description="Shop online at Gen Z Store Pakistan. Buy trendy eid collection, women's unstitched & stitched suits, men's clothing, perfumes, jewellery, electronics, beauty products, custom digital gift websites & more. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities. Best prices guaranteed."
-        keywords="online shopping Pakistan, buy online Pakistan, Gen Z Store, GenZ Store, cash on delivery Pakistan, COD Pakistan, women fashion Pakistan, eid collection 2026, eid dresses Pakistan, unstitched suits online, stitched dresses Pakistan, men clothing online Pakistan, perfumes Pakistan, branded perfumes Pakistan, jewellery online Pakistan, beauty products Pakistan, skincare Pakistan, electronics Pakistan, mobile accessories Pakistan, cheap online shopping Pakistan, best prices Pakistan, Lahore online shopping, Karachi online shopping, Islamabad online store, home decor Pakistan, bags online Pakistan, kids clothing Pakistan, watches online Pakistan, digital gift websites, custom birthday website, personalized love website, surprise website template, digital gifts online"
+        title="Gen Z Store — #1 Online Shopping Store in Pakistan | Fashion, Electronics, Beauty & More"
+        description="Gen Z Store is Pakistan's top online shopping store. Buy trending eid collection 2026, women's unstitched & stitched suits, men's clothing, perfumes, jewellery, electronics, beauty products, digital gift websites & more at best prices. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities. Free delivery available. Shop now!"
+        keywords="Gen Z Store, GenZ Store, Gen Z, GenZ, Gen Z online store, online shopping Pakistan, online store Pakistan, buy online Pakistan, shop online Pakistan, cash on delivery Pakistan, COD Pakistan, best online store Pakistan, trending products Pakistan, eid collection 2026, eid dresses Pakistan, eid sale Pakistan, women fashion Pakistan, unstitched suits online, stitched dresses Pakistan, lawn collection 2026, men clothing online Pakistan, perfumes Pakistan, branded perfumes online, jewellery online Pakistan, beauty products Pakistan, skincare online, electronics Pakistan, earbuds Pakistan, smartwatch Pakistan, mobile accessories Pakistan, home decor Pakistan, bags online Pakistan, kids clothing Pakistan, digital gift websites, custom birthday website, personalized love website, cheap online shopping Pakistan, best prices Pakistan, free delivery Pakistan, Lahore online shopping, Karachi shopping, Islamabad online store"
         canonical="/"
         jsonLd={homepageJsonLd}
       />
@@ -101,9 +123,6 @@ const Index = () => {
         <RevealOnScroll>
           <FeaturedProducts />
         </RevealOnScroll>
-
-
-
 
         <RevealOnScroll>
           <BestSellers />
