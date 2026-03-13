@@ -15,9 +15,9 @@ const BASE_URL = "https://www.genzstoree.site";
 const DEFAULT_OG_IMAGE = "https://www.genzstoree.site/og-image.png";
 
 const SEOHead = ({
-  title = "Gen Z Store — Online Shopping in Pakistan | Fashion, Electronics, Beauty & More",
-  description = "Shop online at Gen Z Store Pakistan. Buy trendy fashion, electronics, beauty, perfumes, jewellery & home products at the best prices. Cash on Delivery (COD) across all cities.",
-  keywords = "online shopping Pakistan, buy online Pakistan, Gen Z Store, cash on delivery Pakistan, COD Pakistan, women fashion Pakistan, men clothing online, perfumes Pakistan, jewellery online, beauty products Pakistan, electronics Pakistan, cheap online shopping, best prices Pakistan, Lahore shopping, Karachi shopping, Islamabad online store, eid collection Pakistan, unstitched suits Pakistan, stitched dresses Pakistan, mobile accessories Pakistan, home decor Pakistan, skincare Pakistan, watches online Pakistan, bags online Pakistan, kids clothing Pakistan",
+  title = "Gen Z Store — #1 Online Shopping Store in Pakistan | Fashion, Electronics, Beauty & More",
+  description = "Gen Z Store is Pakistan's top online shopping store. Buy trending eid collection 2026, fashion, electronics, beauty, perfumes, jewellery, digital gift websites & more at best prices. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities.",
+  keywords = "Gen Z Store, GenZ Store, Gen Z, online shopping Pakistan, online store Pakistan, buy online Pakistan, cash on delivery Pakistan, COD Pakistan, eid collection 2026, women fashion Pakistan, perfumes Pakistan, jewellery online Pakistan, electronics Pakistan, beauty products Pakistan, digital gift websites",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
@@ -39,6 +39,7 @@ const SEOHead = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:alt" content="Gen Z Store — Pakistan's Online Shopping Store" />
       {fullCanonical && <meta property="og:url" content={fullCanonical} />}
       <meta property="og:site_name" content="Gen Z Store" />
       <meta property="og:locale" content="en_PK" />
@@ -48,6 +49,7 @@ const SEOHead = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content="Gen Z Store — Pakistan's Online Shopping Store" />
 
       {/* JSON-LD */}
       {jsonLd && (

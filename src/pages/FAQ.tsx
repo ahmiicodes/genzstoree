@@ -1,5 +1,6 @@
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import SEOHead from "../components/SEOHead";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import RevealOnScroll from "../components/RevealOnScroll";
@@ -52,6 +53,21 @@ const FAQ = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="FAQ — Frequently Asked Questions | Gen Z Store Pakistan"
+        description="Find answers to common questions about Gen Z Store Pakistan. Learn about Cash on Delivery, shipping, returns, order tracking, payment methods and more. Shop with confidence!"
+        keywords="Gen Z Store FAQ, online shopping questions Pakistan, cash on delivery FAQ, shipping Pakistan, return policy Pakistan, order tracking Pakistan, Gen Z Store help"
+        canonical="/faq"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": faqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
+          }))
+        }}
+      />
       <Header />
 
       <main className="py-16 px-6">
