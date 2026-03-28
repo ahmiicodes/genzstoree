@@ -4,7 +4,7 @@ import { Star, Quote } from "lucide-react";
 const testimonials = [
   { name: "Ayesha K.", location: "Lahore", rating: 5, text: "Fabric was exactly like the picture. Super happy!" },
   { name: "Ahmed R.", location: "Karachi", rating: 5, text: "Best perfume prices in Pakistan. 10/10 would buy again." },
-  { name: "Fatima S.", location: "Islamabad", rating: 5, text: "Got so many compliments on my Eid jewellery set 😍" },
+  { name: "Fatima S.", location: "Islamabad", rating: 5, text: "Got so many compliments on my jewellery set 😍" },
   { name: "Usman M.", location: "Faisalabad", rating: 5, text: "Smartwatch arrived in 3 days. Works perfectly!" },
   { name: "Hira B.", location: "Rawalpindi", rating: 5, text: "WhatsApp ordering is so easy. Love the service!" },
   { name: "Zainab T.", location: "Multan", rating: 4, text: "Good quality bags. Packaging was neat too." },
@@ -15,7 +15,7 @@ const testimonials = [
   { name: "Maryam A.", location: "Bahawalpur", rating: 5, text: "The jewellery quality is outstanding for this price range. Love it!" },
   { name: "Bilal K.", location: "Quetta", rating: 4, text: "Even delivers to Quetta fast. Very impressed with the service." },
   { name: "Sana R.", location: "Sargodha", rating: 5, text: "My go-to store for perfumes now. Original products every time 💕" },
-  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for Eid. Everything was beautifully packed!" },
+  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for the family. Everything was beautifully packed!" },
   { name: "Rabia M.", location: "Sukkur", rating: 5, text: "Customer support on WhatsApp is so responsive. 5 stars!" },
   { name: "Kamran S.", location: "Abbottabad", rating: 5, text: "Best online shopping experience in Pakistan. Period. 🔥" },
 ];
