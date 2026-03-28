@@ -15,7 +15,7 @@ const testimonials = [
   { name: "Maryam A.", location: "Bahawalpur", rating: 5, text: "The jewellery quality is outstanding for this price range. Love it!" },
   { name: "Bilal K.", location: "Quetta", rating: 4, text: "Even delivers to Quetta fast. Very impressed with the service." },
   { name: "Sana R.", location: "Sargodha", rating: 5, text: "My go-to store for perfumes now. Original products every time 💕" },
-  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for Eid. Everything was beautifully packed!" },
+  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for the family. Everything was beautifully packed!" },
   { name: "Rabia M.", location: "Sukkur", rating: 5, text: "Customer support on WhatsApp is so responsive. 5 stars!" },
   { name: "Kamran S.", location: "Abbottabad", rating: 5, text: "Best online shopping experience in Pakistan. Period. 🔥" },
 ];
