@@ -70,9 +70,9 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
     keywords: "kids clothing Pakistan, baby products online, buy kids clothes Pakistan, baby toys online Pakistan, children fashion Pakistan, Gen Z Store kids, GenZ kids, baby dresses online, kids shoes Pakistan, newborn essentials online"
   },
   "digital-gifts": {
-    title: "Digital Gift Websites — Custom Birthday, Anniversary, Eid & Love Templates | Gen Z Store",
-    description: "Order custom digital gift websites for birthdays, anniversaries, eid, love proposals & special occasions. 60% OFF all templates. Personalized websites delivered in 24-48 hours. Gen Z Store.",
-    keywords: "digital gift website, custom birthday website, personalized love website, anniversary website template, surprise website, proposal website, eid mubarak website, Gen Z Store digital gifts, GenZ digital gifts, custom website template, digital gifts online, birthday surprise website, valentine website, romantic website template"
+    title: "Digital Gift Websites — Custom Birthday, Anniversary & Love Templates | Gen Z Store",
+    description: "Order custom digital gift websites for birthdays, anniversaries, love proposals & special occasions. 60% OFF all templates. Personalized websites delivered in 24-48 hours. Gen Z Store.",
+    keywords: "digital gift website, custom birthday website, personalized love website, anniversary website template, surprise website, proposal website, Gen Z Store digital gifts, GenZ digital gifts, custom website template, digital gifts online, birthday surprise website, romantic website template"
   },
   "shop": {
     title: "All Products — Online Shopping Pakistan | Gen Z Store",
