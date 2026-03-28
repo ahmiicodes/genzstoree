@@ -13,7 +13,7 @@ import catHome from "@/assets/cat-home.jpg";
 import catFashion from "@/assets/cat-fashion.jpg";
 
 const categoryImages: Record<string, string> = {
-  "Eid Collection": catFashion,
+  "Trending Collection": catFashion,
   "Women's Unstitched": catWomenUnstitched,
   "Women's Stitched": catWomenStitched,
   "Men's Clothing": catMens,

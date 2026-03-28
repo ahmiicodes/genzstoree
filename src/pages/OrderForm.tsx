@@ -110,7 +110,7 @@ const OrderForm = () => {
             Back to product
           </button>
 
-          {/* Eid Sale Banner */}
+          {/* Sale Banner */}
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary/90 to-accent mb-6 p-6 text-primary-foreground">
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-50" />
             <div className="relative z-10 text-center">
@@ -119,7 +119,7 @@ const OrderForm = () => {
                 LIMITED TIME OFFER
               </div>
               <h2 className="text-2xl md:text-3xl font-black tracking-tight">
-                🌙 Eid Special Sale is LIVE!
+                🔥 Mega Sale is LIVE!
               </h2>
               <p className="text-sm opacity-90 mt-2">Extra discounts on all products • Hurry, stock is limited!</p>
             </div>
@@ -159,7 +159,7 @@ const OrderForm = () => {
                   <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Flame size={14} className="text-destructive" />
-                      <span className="text-xs font-bold text-destructive">{product.discount_percent}% Eid Discount Applied</span>
+                      <span className="text-xs font-bold text-destructive">{product.discount_percent}% Discount Applied</span>
                     </div>
                     <span className="text-xs font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2.5 py-1 rounded-lg">
                       You Save Rs. {savings.toLocaleString()}
@@ -238,7 +238,7 @@ const OrderForm = () => {
                 {[
                   { icon: Truck, label: "Free Delivery 3K+" },
                   { icon: ShieldCheck, label: "Cash on Delivery" },
-                  { icon: Gift, label: "Eid Discounts" },
+                  { icon: Gift, label: "Best Deals" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-muted/30 border border-border/40 text-center">
                     <Icon size={18} className="text-primary" />

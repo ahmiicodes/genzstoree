@@ -1,0 +1,1 @@
+UPDATE products SET category = 'Trending Collection' WHERE category = 'Eid Collection';

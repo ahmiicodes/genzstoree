@@ -12,7 +12,7 @@ const Navigation = () => {
   const { itemCount, setIsOpen } = useCart();
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const popularSearches = ["Eid Suits", "Perfumes", "Jewellery", "Skincare", "Men's Track Suits", "Eid Gifts"];
+  const popularSearches = ["Trending Suits", "Perfumes", "Jewellery", "Skincare", "Men's Track Suits", "Gift Websites"];
 
   const handleMouseEnter = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);

@@ -16,8 +16,8 @@ const DEFAULT_OG_IMAGE = "https://www.genzstoree.site/og-image.png";
 
 const SEOHead = ({
   title = "Gen Z Store — #1 Online Shopping Store in Pakistan | Fashion, Electronics, Beauty & More",
-  description = "Gen Z Store is Pakistan's top online shopping store. Buy trending eid collection 2026, fashion, electronics, beauty, perfumes, jewellery, digital gift websites & more at best prices. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities.",
-  keywords = "Gen Z Store, GenZ Store, Gen Z, online shopping Pakistan, online store Pakistan, buy online Pakistan, cash on delivery Pakistan, COD Pakistan, eid collection 2026, women fashion Pakistan, perfumes Pakistan, jewellery online Pakistan, electronics Pakistan, beauty products Pakistan, digital gift websites",
+  description = "Gen Z Store is Pakistan's top online shopping store. Buy trending fashion, electronics, beauty, perfumes, jewellery, digital gift websites & more at best prices. Cash on Delivery (COD) across Lahore, Karachi, Islamabad & all cities.",
+  keywords = "Gen Z Store, GenZ Store, Gen Z, online shopping Pakistan, online store Pakistan, buy online Pakistan, cash on delivery Pakistan, COD Pakistan, women fashion Pakistan, perfumes Pakistan, jewellery online Pakistan, electronics Pakistan, beauty products Pakistan, digital gift websites",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
