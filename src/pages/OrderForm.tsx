@@ -238,7 +238,7 @@ const OrderForm = () => {
                 {[
                   { icon: Truck, label: "Free Delivery 3K+" },
                   { icon: ShieldCheck, label: "Cash on Delivery" },
-                  { icon: Gift, label: "Eid Discounts" },
+                  { icon: Gift, label: "Best Deals" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-muted/30 border border-border/40 text-center">
                     <Icon size={18} className="text-primary" />

@@ -44,7 +44,7 @@ export interface ProductReviewStats {
 }
 
 export const categories = [
-  "Eid Collection",
+  "Trending Collection",
   "Women's Unstitched",
   "Women's Stitched",
   "Men's Clothing",
