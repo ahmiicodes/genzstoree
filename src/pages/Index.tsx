@@ -35,7 +35,7 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": "GenZ Store Pakistan",
       "url": "https://www.genzstoree.site",
-      "description": "Buy online in Pakistan — eid collection 2026, fashion, electronics, beauty, perfumes, jewellery, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
+      "description": "Buy online in Pakistan — fashion, electronics, beauty, perfumes, jewellery, men's clothing, custom digital gift websites & more at lowest prices with Cash on Delivery.",
       "priceRange": "PKR 299 - PKR 50000",
       "currenciesAccepted": "PKR",
       "paymentAccepted": "Cash on Delivery, JazzCash, EasyPaisa, Bank Transfer",
