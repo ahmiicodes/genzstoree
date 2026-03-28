@@ -82,7 +82,7 @@ const Index = () => {
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "numberOfItems": 12,
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Eid Collection 2026 — Eid Dresses & Suits"},
+        {"@type": "ListItem", "position": 1, "name": "Trending Collection — Latest Fashion & Styles"},
         {"@type": "ListItem", "position": 2, "name": "Women's Unstitched Lawn Suits"},
         {"@type": "ListItem", "position": 3, "name": "Women's Ready to Wear Stitched Dresses"},
         {"@type": "ListItem", "position": 4, "name": "Men's T-Shirts, Polos & Kurta Shalwar"},
