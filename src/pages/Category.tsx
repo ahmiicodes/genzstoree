@@ -7,6 +7,7 @@ import CategoryTabs from "../components/content/CategoryTabs";
 import FilterSortBar from "../components/category/FilterSortBar";
 import ProductGrid from "../components/category/ProductGrid";
 import SEOHead from "../components/SEOHead";
+import ExploreCategoriesSection from "../components/category/ExploreCategoriesSection";
 
 const categoryMeta: Record<string, { title: string; description: string; keywords: string }> = {
   "eid-collection": {
@@ -128,6 +129,8 @@ const Category = () => {
         />
         
         <ProductGrid />
+
+        <ExploreCategoriesSection currentCategory={category} />
       </main>
       
       <Footer />

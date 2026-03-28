@@ -244,13 +244,18 @@ const ProductDetail = () => {
           </section>
         )}
 
-        {/* Related products */}
+        {/* Related products from same category */}
         <section className="w-full mt-12 lg:mt-20">
           <div className="mb-4 px-4 md:px-8 lg:px-12">
-            <h2 className="text-lg font-bold text-foreground">You Might Also Like</h2>
-            <p className="text-sm text-muted-foreground mt-1">Handpicked recommendations based on this product</p>
+            <h2 className="text-lg font-bold text-foreground">More in {productCategory}</h2>
+            <p className="text-sm text-muted-foreground mt-1">Similar products you might love</p>
           </div>
-          <ProductCarousel />
+          <ProductCarousel
+            title={`More in ${productCategory}`}
+            filterCategory={productCategory}
+            excludeProductId={productId}
+            viewAllLink={`/category/${productCategorySlug}`}
+          />
         </section>
 
         <section className="w-full mt-8">
@@ -258,7 +263,7 @@ const ProductDetail = () => {
             <h2 className="text-lg font-bold text-foreground">Trending Now</h2>
             <p className="text-sm text-muted-foreground mt-1">Best selling products across Pakistan</p>
           </div>
-          <ProductCarousel />
+          <ProductCarousel excludeProductId={productId} />
         </section>
       </main>
 

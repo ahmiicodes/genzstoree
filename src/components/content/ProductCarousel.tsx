@@ -10,14 +10,21 @@ interface ProductCarouselProps {
   title?: string;
   subtitle?: string;
   viewAllLink?: string;
+  filterCategory?: string;
+  excludeProductId?: string;
 }
 
-const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For You", viewAllLink = "/category/shop" }: ProductCarouselProps) => {
+const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For You", viewAllLink = "/category/shop", filterCategory, excludeProductId }: ProductCarouselProps) => {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    getProducts().then((data) => setProducts(data.slice(0, 10)));
-  }, []);
+    getProducts().then((data) => {
+      let filtered = data;
+      if (excludeProductId) filtered = filtered.filter(p => p.id !== excludeProductId);
+      if (filterCategory) filtered = filtered.filter(p => p.category === filterCategory);
+      setProducts(filtered.slice(0, 12));
+    });
+  }, [filterCategory, excludeProductId]);
 
   if (products.length === 0) return null;
 
