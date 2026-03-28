@@ -30,14 +30,28 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Shop */}
+          {/* Shop Categories */}
           <div>
             <h4 className="text-gold text-xs tracking-[0.2em] uppercase font-light mb-4">Shop</h4>
             <ul className="space-y-2">
-              {["Women's Unstitched", "Perfumes", "Jewellery", "Beauty", "Men's Clothing"].map((item) => (
-                <li key={item}>
-                  <Link to={`/category/${item.toLowerCase().replace(/[']\s*/g, '').replace(/\s+/g, '-')}`} className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
-                    {item}
+              {[
+                { label: "Women's Unstitched", slug: "womens-unstitched" },
+                { label: "Women's Stitched", slug: "womens-stitched" },
+                { label: "Men's Clothing", slug: "mens-clothing" },
+                { label: "Perfumes", slug: "perfumes" },
+                { label: "Jewellery", slug: "jewellery" },
+                { label: "Electronics", slug: "electronics" },
+                { label: "Beauty & Health", slug: "beauty-health" },
+                { label: "Mobile Accessories", slug: "mobile-accessories" },
+                { label: "Home & Gifts", slug: "home-gifts" },
+                { label: "Bags & Clutches", slug: "bags-clutches" },
+                { label: "Kids & Baby", slug: "kids-baby" },
+                { label: "Digital Gifts", slug: "digital-gifts" },
+                { label: "All Products", slug: "shop" },
+              ].map((item) => (
+                <li key={item.slug}>
+                  <Link to={`/category/${item.slug}`} className="text-sm font-light text-muted-foreground hover:text-gold transition-colors duration-300">
+                    {item.label}
                   </Link>
                 </li>
               ))}

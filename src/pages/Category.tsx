@@ -129,6 +129,8 @@ const Category = () => {
         />
         
         <ProductGrid />
+
+        <ExploreCategoriesSection currentCategory={category} />
       </main>
       
       <Footer />
