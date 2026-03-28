@@ -21,7 +21,7 @@ const Index = () => {
       "name": "Gen Z Store",
       "alternateName": ["GenZ Store", "Gen Z Storee", "GenZ Storee", "Gen Z Store Pakistan", "GenZ Store Pakistan", "Gen Z Online Store"],
       "url": "https://www.genzstoree.site",
-      "description": "Pakistan's #1 trending online store for fashion, electronics, beauty, perfumes, jewellery, eid collection 2026, digital gift websites and more. Cash on Delivery available nationwide.",
+      "description": "Pakistan's #1 trending online store for fashion, electronics, beauty, perfumes, jewellery, digital gift websites and more. Cash on Delivery available nationwide.",
       "inLanguage": "en",
       "potentialAction": {
         "@type": "SearchAction",
