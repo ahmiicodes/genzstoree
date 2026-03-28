@@ -4,7 +4,7 @@ import { Star, Quote } from "lucide-react";
 const testimonials = [
   { name: "Ayesha K.", location: "Lahore", rating: 5, text: "Fabric was exactly like the picture. Super happy!" },
   { name: "Ahmed R.", location: "Karachi", rating: 5, text: "Best perfume prices in Pakistan. 10/10 would buy again." },
-  { name: "Fatima S.", location: "Islamabad", rating: 5, text: "Got so many compliments on my Eid jewellery set 😍" },
+  { name: "Fatima S.", location: "Islamabad", rating: 5, text: "Got so many compliments on my jewellery set 😍" },
   { name: "Usman M.", location: "Faisalabad", rating: 5, text: "Smartwatch arrived in 3 days. Works perfectly!" },
   { name: "Hira B.", location: "Rawalpindi", rating: 5, text: "WhatsApp ordering is so easy. Love the service!" },
   { name: "Zainab T.", location: "Multan", rating: 4, text: "Good quality bags. Packaging was neat too." },
