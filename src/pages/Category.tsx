@@ -10,9 +10,9 @@ import SEOHead from "../components/SEOHead";
 
 const categoryMeta: Record<string, { title: string; description: string; keywords: string }> = {
   "eid-collection": {
-    title: "Eid Collection 2026 — Buy Eid Dresses & Suits Online Pakistan | Gen Z Store",
-    description: "Shop Eid Collection 2026 at Gen Z Store Pakistan. Buy trendy eid dresses, eid suits, eid outfits, eid sale items for women & men online. Cash on Delivery across Lahore, Karachi, Islamabad & all cities. Best eid deals!",
-    keywords: "eid collection 2026, eid dresses Pakistan, eid suits online, eid outfits Pakistan, buy eid dresses online, eid sale Pakistan, eid clothes Pakistan, eid shopping online, eid deals 2026, eid fashion Pakistan, Gen Z Store eid, GenZ Store eid collection, eid kurta Pakistan, eid lawn suits"
+    title: "Trending Collection — Buy Latest Fashion & Styles Online Pakistan | Gen Z Store",
+    description: "Shop the latest trending collection at Gen Z Store Pakistan. Buy trendy dresses, suits, outfits for women & men online. Cash on Delivery across Lahore, Karachi, Islamabad & all cities. Best deals!",
+    keywords: "trending collection Pakistan, latest fashion Pakistan, buy dresses online, suits online Pakistan, fashion Pakistan, Gen Z Store collection, GenZ Store collection, trending outfits Pakistan"
   },
   "womens-unstitched": {
     title: "Women's Unstitched Suits Online Pakistan — Lawn Collection 2026 | Gen Z Store",
