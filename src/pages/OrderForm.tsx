@@ -159,7 +159,7 @@ const OrderForm = () => {
                   <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Flame size={14} className="text-destructive" />
-                      <span className="text-xs font-bold text-destructive">{product.discount_percent}% Eid Discount Applied</span>
+                      <span className="text-xs font-bold text-destructive">{product.discount_percent}% Discount Applied</span>
                     </div>
                     <span className="text-xs font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2.5 py-1 rounded-lg">
                       You Save Rs. {savings.toLocaleString()}
