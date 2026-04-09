@@ -10,8 +10,8 @@ const LOGO_URL = `${BASE_URL}/logo.png`;
 
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
-  { path: "/blog", priority: "0.8", changefreq: "daily" },
-  { path: "/category/eid-collection", priority: "0.9", changefreq: "daily" },
+  { path: "/category/shop", priority: "0.9", changefreq: "daily" },
+  { path: "/category/trending-collection", priority: "0.9", changefreq: "daily" },
   { path: "/category/womens-unstitched", priority: "0.8", changefreq: "weekly" },
   { path: "/category/womens-stitched", priority: "0.8", changefreq: "weekly" },
   { path: "/category/mens-clothing", priority: "0.8", changefreq: "weekly" },
@@ -23,14 +23,15 @@ const STATIC_ROUTES = [
   { path: "/category/beauty-health", priority: "0.8", changefreq: "weekly" },
   { path: "/category/mobile-accessories", priority: "0.8", changefreq: "weekly" },
   { path: "/category/bags-clutches", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/shop", priority: "0.7", changefreq: "daily" },
+  { path: "/category/digital-gifts", priority: "0.8", changefreq: "weekly" },
+  { path: "/blog", priority: "0.8", changefreq: "daily" },
   { path: "/about/our-story", priority: "0.5", changefreq: "monthly" },
   { path: "/about/customer-care", priority: "0.5", changefreq: "monthly" },
   { path: "/about/delivery-info", priority: "0.5", changefreq: "monthly" },
   { path: "/about/return-policy", priority: "0.5", changefreq: "monthly" },
+  { path: "/faq", priority: "0.5", changefreq: "monthly" },
   { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
   { path: "/terms-of-service", priority: "0.3", changefreq: "yearly" },
-  { path: "/faq", priority: "0.5", changefreq: "monthly" },
 ];
 
 function escapeXml(str: string): string {
