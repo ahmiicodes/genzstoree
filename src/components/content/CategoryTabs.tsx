@@ -4,7 +4,7 @@ import { getProducts, type Product } from "@/lib/productStore";
 
 const tabs = [
   { label: "All", slug: "shop" },
-  { label: "Eid Collection", slug: "eid-collection" },
+  { label: "Trending", slug: "trending-collection" },
   { label: "Women", slug: "women" },
   { label: "Men", slug: "men" },
   { label: "Kids", slug: "kids" },
@@ -15,7 +15,7 @@ const tabs = [
 ];
 
 const slugToCategoryMap: Record<string, string[]> = {
-  "eid-collection": ["Eid Collection"],
+  "trending-collection": ["Trending Collection"],
   "women": ["Women's Unstitched", "Women's Stitched"],
   "men": ["Men's Clothing"],
   "kids": ["Kids & Baby"],

@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/breadcrumb";
 
 const categorySlugMap: Record<string, string> = {
-  "Trending Collection": "eid-collection",
+  "Trending Collection": "trending-collection",
   "Women's Unstitched": "womens-unstitched",
   "Women's Stitched": "womens-stitched",
   "Men's Clothing": "mens-clothing",
