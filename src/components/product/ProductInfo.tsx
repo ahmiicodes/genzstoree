@@ -203,7 +203,7 @@ const ProductInfo = () => {
           className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
         >
           <Flame size={18} />
-          🌙 Order Now — Eid Sale Live!
+          🔥 Order Now — 50% OFF Sale!
         </Button>
 
         <p className="text-xs text-center text-muted-foreground">

@@ -51,8 +51,8 @@ const Blog = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Blog — Fashion Trends, Shopping Guides & Tips | Gen Z Store Pakistan"
-        description="Read the latest fashion trends, eid collection guides, perfume reviews, and online shopping tips in Pakistan. Expert advice from Gen Z Store blog."
-        keywords="Gen Z Store blog, fashion trends Pakistan, eid collection guide, online shopping tips Pakistan, perfume reviews Pakistan, shopping guide Pakistan"
+        description="Read the latest fashion trends, trending collection guides, perfume reviews, and online shopping tips in Pakistan. Expert advice from Gen Z Store blog."
+        keywords="Gen Z Store blog, fashion trends Pakistan, trending collection guide, online shopping tips Pakistan, perfume reviews Pakistan, shopping guide Pakistan"
         canonical="/blog"
         jsonLd={blogJsonLd}
       />
