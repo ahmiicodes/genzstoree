@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const EidSaleBanner = () => {
+const SaleBanner = () => {
   return (
     <section className="px-4 md:px-6 py-4">
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary/90 to-accent p-8 md:p-12 text-primary-foreground">
@@ -16,10 +16,10 @@ const EidSaleBanner = () => {
               LIMITED TIME OFFER
             </div>
             <h2 className="text-2xl md:text-4xl font-black tracking-tight leading-tight">
-              🌙 Eid Special Sale
+              🔥 Mega Sale Live Now
             </h2>
             <p className="text-sm md:text-base opacity-90 mt-2 max-w-md">
-              Up to <span className="font-black text-lg">40% OFF</span> on trending fashion, perfumes & accessories. Hurry, stock is limited!
+              Up to <span className="font-black text-lg">50% OFF</span> on trending fashion, perfumes & accessories. Hurry, stock is limited!
             </p>
           </div>
 
@@ -28,9 +28,9 @@ const EidSaleBanner = () => {
               asChild
               className="bg-white text-primary hover:bg-white/90 font-bold rounded-xl px-8 h-12 text-sm shadow-lg"
             >
-              <Link to="/category/eid-collection" className="flex items-center gap-2">
+              <Link to="/category/trending-collection" className="flex items-center gap-2">
                 <Flame size={16} />
-                Shop Eid Collection
+                Shop Trending Collection
                 <ArrowRight size={14} />
               </Link>
             </Button>
@@ -54,4 +54,4 @@ const EidSaleBanner = () => {
   );
 };
 
-export default EidSaleBanner;
+export default SaleBanner;

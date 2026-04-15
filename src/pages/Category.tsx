@@ -10,7 +10,7 @@ import SEOHead from "../components/SEOHead";
 import ExploreCategoriesSection from "../components/category/ExploreCategoriesSection";
 
 const categoryMeta: Record<string, { title: string; description: string; keywords: string }> = {
-  "eid-collection": {
+  "trending-collection": {
     title: "Trending Collection — Buy Latest Fashion & Styles Online Pakistan | Gen Z Store",
     description: "Shop the latest trending collection at Gen Z Store Pakistan. Buy trendy dresses, suits, outfits for women & men online. Cash on Delivery across Lahore, Karachi, Islamabad & all cities. Best deals!",
     keywords: "trending collection Pakistan, latest fashion Pakistan, buy dresses online, suits online Pakistan, fashion Pakistan, Gen Z Store collection, GenZ Store collection, trending outfits Pakistan"

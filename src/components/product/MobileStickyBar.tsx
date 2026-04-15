@@ -61,7 +61,7 @@ const MobileStickyBar = () => {
           }}
           className="flex-1 h-12 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] transition-all duration-300"
         >
-          🌙 Order Now — Eid Sale!
+          🔥 Order Now — 50% OFF Sale!
         </button>
       </div>
     </div>

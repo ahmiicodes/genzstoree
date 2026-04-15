@@ -6,6 +6,7 @@ import { Flame, ShoppingBag } from "lucide-react";
 
 // Map URL slugs to database category values
 const slugToCategoryMap: Record<string, string[]> = {
+  "trending-collection": ["Trending Collection"],
   "eid-collection": ["Trending Collection"],
   "womens-unstitched": ["Women's Unstitched"],
   "womens-stitched": ["Women's Stitched"],
