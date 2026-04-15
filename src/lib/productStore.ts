@@ -53,6 +53,10 @@ export const categories = [
   "Jewellery",
   "Home & Gifts",
   "Digital Gifts",
+  "Electronics",
+  "Beauty & Health",
+  "Mobile Accessories",
+  "Bags & Clutches",
 ];
 
 export async function getProducts(): Promise<Product[]> {
