@@ -10,6 +10,10 @@ const tabs = [
   { label: "Kids", slug: "kids" },
   { label: "Perfumes", slug: "perfumes" },
   { label: "Jewellery", slug: "jewellery" },
+  { label: "Electronics", slug: "electronics" },
+  { label: "Beauty", slug: "beauty-health" },
+  { label: "Mobile", slug: "mobile-accessories" },
+  { label: "Bags", slug: "bags-clutches" },
   { label: "Home & Gifts", slug: "home-gifts" },
   { label: "Digital Gifts", slug: "digital-gifts" },
 ];
@@ -21,6 +25,10 @@ const slugToCategoryMap: Record<string, string[]> = {
   "kids": ["Kids & Baby"],
   "perfumes": ["Perfumes"],
   "jewellery": ["Jewellery"],
+  "electronics": ["Electronics"],
+  "beauty-health": ["Beauty & Health"],
+  "mobile-accessories": ["Mobile Accessories"],
+  "bags-clutches": ["Bags & Clutches"],
   "home-gifts": ["Home & Gifts"],
   "digital-gifts": ["Digital Gifts"],
 };
