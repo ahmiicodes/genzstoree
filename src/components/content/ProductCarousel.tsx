@@ -5,6 +5,7 @@ import {
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { TrendingUp } from "lucide-react";
+import ProductImage from "@/components/product/ProductImage";
 
 interface ProductCarouselProps {
   title?: string;
@@ -48,15 +49,12 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
               <Link to={`/product/${product.id}`} className="group block">
                 <div className="bold-card overflow-hidden">
                   <div className="aspect-square overflow-hidden relative">
-                    {product.image ? (
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground text-sm">No Image</div>
-                    )}
+                    <ProductImage
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
                     {product.discount_percent && (
                       <div className="absolute top-2 left-2 sale-tag">
                         {product.discount_percent}% OFF

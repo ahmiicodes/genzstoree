@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
 import { ArrowRight, Truck, ShieldCheck, Star } from "lucide-react";
 import heroBanner from "@/assets/hero-banner.jpg";
+import ProductImage from "@/components/product/ProductImage";
 
 const HeroBanner = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -90,7 +91,7 @@ const HeroBanner = () => {
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 <div className="aspect-[3/4] overflow-hidden">
-                  <img
+                  <ProductImage
                     src={p.image}
                     alt={p.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

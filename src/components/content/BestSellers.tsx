@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { TrendingUp, ArrowRight } from "lucide-react";
+import ProductImage from "@/components/product/ProductImage";
 
 const BestSellers = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -66,7 +67,7 @@ const BestSellers = () => {
               className="group bold-card overflow-hidden"
             >
               <div className="aspect-[4/5] overflow-hidden relative">
-                <img
+                <ProductImage
                   src={product.image}
                   alt={`${product.name} - Buy online in Pakistan`}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
