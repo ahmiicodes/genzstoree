@@ -91,6 +91,23 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     }
   };
 
+  const handleHideCategory = async (cat: string, hide: boolean) => {
+    const ids = products.filter(p => p.category === cat).map(p => p.id);
+    if (ids.length === 0) {
+      toast({ title: "No products in that category" });
+      return;
+    }
+    const ok = await setProductsHiddenBatch(ids, hide);
+    if (ok) {
+      toast({
+        title: `${cat}: ${ids.length} products ${hide ? "hidden from store" : "now visible"}`,
+      });
+      await onRefresh();
+    } else {
+      toast({ title: "Update failed", variant: "destructive" });
+    }
+  };
+
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
     
