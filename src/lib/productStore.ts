@@ -34,6 +34,7 @@ export interface Product {
   markaz_url: string;
   sizes: SizeVariant[];
   stock: number | null;
+  is_hidden: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -59,17 +60,43 @@ export const categories = [
   "Bags & Clutches",
 ];
 
+const mapRow = (d: any): Product => ({
+  ...d,
+  videos: d.videos || [],
+  original_price: d.original_price || null,
+  discount_percent: d.discount_percent || null,
+  sizes: d.sizes || [],
+  stock: d.stock ?? null,
+  is_hidden: d.is_hidden ?? false,
+});
+
+// Storefront-facing: hides products marked as hidden
 export async function getProducts(): Promise<Product[]> {
   const { data, error } = await supabase
     .from('products')
     .select('*')
+    .eq('is_hidden' as any, false)
     .order('created_at', { ascending: false });
-  
+
   if (error) {
     console.error('Error fetching products:', error);
     return [];
   }
-  return (data || []).map(d => ({ ...d, videos: (d as any).videos || [], original_price: (d as any).original_price || null, discount_percent: (d as any).discount_percent || null, sizes: (d as any).sizes || [], stock: (d as any).stock ?? null })) as Product[];
+  return (data || []).map(mapRow);
+}
+
+// Admin-facing: returns ALL products including hidden ones
+export async function getAllProductsAdmin(): Promise<Product[]> {
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching all products:', error);
+    return [];
+  }
+  return (data || []).map(mapRow);
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -78,12 +105,36 @@ export async function getProductById(id: string): Promise<Product | null> {
     .select('*')
     .eq('id', id)
     .single();
-  
+
   if (error) {
     console.error('Error fetching product:', error);
     return null;
   }
-  return { ...data, videos: (data as any).videos || [], original_price: (data as any).original_price || null, discount_percent: (data as any).discount_percent || null, sizes: (data as any).sizes || [], stock: (data as any).stock ?? null } as Product;
+  return mapRow(data);
+}
+
+export async function setProductHidden(id: string, hidden: boolean): Promise<boolean> {
+  const { error } = await supabase
+    .from('products')
+    .update({ is_hidden: hidden, updated_at: new Date().toISOString() } as any)
+    .eq('id', id);
+  if (error) {
+    console.error('Error toggling hidden:', error);
+    return false;
+  }
+  return true;
+}
+
+export async function setProductsHiddenBatch(ids: string[], hidden: boolean): Promise<boolean> {
+  const { error } = await supabase
+    .from('products')
+    .update({ is_hidden: hidden, updated_at: new Date().toISOString() } as any)
+    .in('id', ids);
+  if (error) {
+    console.error('Error batch toggling hidden:', error);
+    return false;
+  }
+  return true;
 }
 
 export async function getProductReviewStats(productId: string): Promise<ProductReviewStats | null> {
