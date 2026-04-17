@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Plus, Pencil, Trash2, Search, Link, Loader2, X,
   Upload, Download, Package, Image as ImageIcon, LayoutGrid,
-  List, Eye, Video, FileUp
+  List, Eye, Video, FileUp, GripVertical, Star
 } from "lucide-react";
 import {
   addProduct, addProductsBatch, updateProduct, deleteProduct,
