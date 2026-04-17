@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { ArrowRight, ShoppingBag, Flame } from "lucide-react";
+import ProductImage from "@/components/product/ProductImage";
 
 const FeaturedProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -64,7 +65,7 @@ const FeaturedProducts = () => {
               className="group bold-card"
             >
               <div className="aspect-square overflow-hidden relative">
-                <img
+                <ProductImage
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

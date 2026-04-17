@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
 import { Sparkles } from "lucide-react";
+import ProductImage from "@/components/product/ProductImage";
 
 const NewArrivals = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -46,7 +47,7 @@ const NewArrivals = () => {
             >
               <div className="bold-card overflow-hidden h-full">
                 <div className={`overflow-hidden relative ${isLarge ? "aspect-[3/5]" : "aspect-square"}`}>
-                  <img
+                  <ProductImage
                     src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
