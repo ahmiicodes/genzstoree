@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { getProducts, checkIsAdmin, type Product } from "@/lib/productStore";
+import { getAllProductsAdmin, checkIsAdmin, type Product } from "@/lib/productStore";
 import { useIsMobile } from "@/hooks/use-mobile";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminOverview from "@/components/admin/AdminOverview";
@@ -29,7 +29,7 @@ const AdminDashboard = () => {
   }, [navigate]);
 
   const refresh = async () => {
-    const data = await getProducts();
+    const data = await getAllProductsAdmin();
     setProducts(data);
   };
 

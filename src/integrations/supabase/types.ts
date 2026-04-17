@@ -205,6 +205,7 @@ export type Database = {
           id: string
           image: string | null
           images: string[] | null
+          is_hidden: boolean
           is_new: boolean | null
           markaz_url: string | null
           name: string
@@ -223,6 +224,7 @@ export type Database = {
           id?: string
           image?: string | null
           images?: string[] | null
+          is_hidden?: boolean
           is_new?: boolean | null
           markaz_url?: string | null
           name: string
@@ -241,6 +243,7 @@ export type Database = {
           id?: string
           image?: string | null
           images?: string[] | null
+          is_hidden?: boolean
           is_new?: boolean | null
           markaz_url?: string | null
           name?: string

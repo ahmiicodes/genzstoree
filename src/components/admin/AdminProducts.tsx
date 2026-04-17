@@ -14,12 +14,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Plus, Pencil, Trash2, Search, Link, Loader2, X,
   Upload, Download, Package, Image as ImageIcon, LayoutGrid,
-  List, Eye, Video, FileUp, GripVertical, Star
+  List, Eye, EyeOff, Video, FileUp, GripVertical, Star
 } from "lucide-react";
 import {
   addProduct, addProductsBatch, updateProduct, deleteProduct,
   deleteProductsBatch, deleteAllProducts, scrapeMarkazProduct,
-  uploadProductMedia, categories, type Product,
+  uploadProductMedia, setProductHidden, setProductsHiddenBatch,
+  categories, type Product,
 } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
 
@@ -39,6 +40,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const [visibilityFilter, setVisibilityFilter] = useState<"all" | "visible" | "hidden">("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [cloneDialogOpen, setCloneDialogOpen] = useState(false);
   const [bulkImportOpen, setBulkImportOpen] = useState(false);
@@ -60,9 +62,34 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
         p.category.toLowerCase().includes(search.toLowerCase());
       const matchesCategory = categoryFilter === "all" || p.category === categoryFilter;
-      return matchesSearch && matchesCategory;
+      const matchesVisibility =
+        visibilityFilter === "all" ||
+        (visibilityFilter === "hidden" ? p.is_hidden : !p.is_hidden);
+      return matchesSearch && matchesCategory && matchesVisibility;
     });
-  }, [products, search, categoryFilter]);
+  }, [products, search, categoryFilter, visibilityFilter]);
+
+  const hiddenCount = useMemo(() => products.filter(p => p.is_hidden).length, [products]);
+
+  const handleToggleHidden = async (p: Product) => {
+    const ok = await setProductHidden(p.id, !p.is_hidden);
+    if (ok) {
+      toast({ title: !p.is_hidden ? "Product hidden from store" : "Product is now visible" });
+      await onRefresh();
+    } else {
+      toast({ title: "Update failed", variant: "destructive" });
+    }
+  };
+
+  const handleBulkHide = async (hide: boolean) => {
+    if (selectedIds.size === 0) return;
+    const ok = await setProductsHiddenBatch([...selectedIds], hide);
+    if (ok) {
+      toast({ title: `${selectedIds.size} products ${hide ? "hidden" : "made visible"}` });
+      setSelectedIds(new Set());
+      await onRefresh();
+    }
+  };
 
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
@@ -288,7 +315,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-display font-semibold text-foreground">Products</h2>
-          <p className="text-sm text-muted-foreground mt-1">{products.length} total products</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            {products.length} total · {products.length - hiddenCount} visible · {hiddenCount} hidden
+          </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => setViewMode(viewMode === "list" ? "grid" : "list")} className="gap-1.5">
@@ -320,12 +349,28 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
             ))}
           </SelectContent>
         </Select>
+        <Select value={visibilityFilter} onValueChange={(v: any) => setVisibilityFilter(v)}>
+          <SelectTrigger className="w-40">
+            <SelectValue placeholder="Visibility" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Visibility</SelectItem>
+            <SelectItem value="visible">Visible only</SelectItem>
+            <SelectItem value="hidden">Hidden only</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Bulk actions */}
       {selectedIds.size > 0 && (
-        <div className="flex items-center gap-3 glass-card p-3">
-          <span className="text-sm font-medium">{selectedIds.size} selected</span>
+        <div className="flex flex-wrap items-center gap-2 glass-card p-3">
+          <span className="text-sm font-medium mr-2">{selectedIds.size} selected</span>
+          <Button variant="outline" size="sm" onClick={() => handleBulkHide(true)} className="gap-1.5 h-7 text-xs">
+            <EyeOff className="w-3 h-3" /> Hide Selected
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => handleBulkHide(false)} className="gap-1.5 h-7 text-xs">
+            <Eye className="w-3 h-3" /> Show Selected
+          </Button>
           <Button variant="destructive" size="sm" onClick={handleBulkDelete} className="gap-1.5 h-7 text-xs">
             <Trash2 className="w-3 h-3" /> Delete Selected
           </Button>
@@ -353,27 +398,42 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
             </div>
           )}
           {filtered.map((p) => (
-            <div key={p.id} className={`flex items-center gap-4 p-3 hover:bg-muted/10 transition-colors ${selectedIds.has(p.id) ? 'bg-gold/5' : ''}`}>
+            <div key={p.id} className={`flex items-center gap-4 p-3 hover:bg-muted/10 transition-colors ${selectedIds.has(p.id) ? 'bg-gold/5' : ''} ${p.is_hidden ? 'opacity-60' : ''}`}>
               <div className="w-8 flex justify-center">
                 <Checkbox checked={selectedIds.has(p.id)} onCheckedChange={() => toggleSelect(p.id)} />
               </div>
-              <div className="w-12 h-12 bg-muted/20 flex-shrink-0 overflow-hidden rounded-lg border border-border/50">
+              <div className="w-12 h-12 bg-muted/20 flex-shrink-0 overflow-hidden rounded-lg border border-border/50 relative">
                 {p.image ? <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                   : <div className="w-full h-full flex items-center justify-center text-muted-foreground"><ImageIcon className="w-4 h-4" /></div>}
+                {p.is_hidden && (
+                  <div className="absolute inset-0 bg-background/60 flex items-center justify-center">
+                    <EyeOff className="w-4 h-4 text-muted-foreground" />
+                  </div>
+                )}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <p className="text-sm font-medium text-foreground truncate">{p.name}</p>
                   {p.is_new && <Badge variant="outline" className="text-[9px] border-gold/30 text-gold">NEW</Badge>}
+                  {p.is_hidden && <Badge variant="secondary" className="text-[9px]">HIDDEN</Badge>}
                 </div>
                 <p className="text-xs text-muted-foreground md:hidden">{p.category} · {p.price}</p>
               </div>
               <div className="w-28 hidden md:block"><Badge variant="outline" className="text-[10px] font-normal">{p.category}</Badge></div>
               <div className="w-24 hidden md:block text-sm text-foreground">{p.price}</div>
-              <div className="w-20 flex items-center gap-0.5">
-                <Button variant="ghost" size="icon" onClick={() => setPreviewProduct(p)} className="h-7 w-7"><Eye className="w-3.5 h-3.5" /></Button>
-                <Button variant="ghost" size="icon" onClick={() => handleEdit(p)} className="h-7 w-7"><Pencil className="w-3.5 h-3.5" /></Button>
-                <Button variant="ghost" size="icon" onClick={() => setDeleteConfirm(p.id)} className="h-7 w-7 text-destructive hover:text-destructive"><Trash2 className="w-3.5 h-3.5" /></Button>
+              <div className="w-28 flex items-center gap-0.5">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleToggleHidden(p)}
+                  className="h-7 w-7"
+                  title={p.is_hidden ? "Show on store" : "Hide from store"}
+                >
+                  {p.is_hidden ? <EyeOff className="w-3.5 h-3.5 text-muted-foreground" /> : <Eye className="w-3.5 h-3.5" />}
+                </Button>
+                <Button variant="ghost" size="icon" onClick={() => setPreviewProduct(p)} className="h-7 w-7" title="Preview"><Search className="w-3.5 h-3.5" /></Button>
+                <Button variant="ghost" size="icon" onClick={() => handleEdit(p)} className="h-7 w-7" title="Edit"><Pencil className="w-3.5 h-3.5" /></Button>
+                <Button variant="ghost" size="icon" onClick={() => setDeleteConfirm(p.id)} className="h-7 w-7 text-destructive hover:text-destructive" title="Delete"><Trash2 className="w-3.5 h-3.5" /></Button>
               </div>
             </div>
           ))}
@@ -381,10 +441,15 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {filtered.map((p) => (
-            <div key={p.id} className={`glass-card group relative ${selectedIds.has(p.id) ? 'ring-2 ring-gold' : ''}`}>
+            <div key={p.id} className={`glass-card group relative ${selectedIds.has(p.id) ? 'ring-2 ring-gold' : ''} ${p.is_hidden ? 'opacity-60' : ''}`}>
               <div className="absolute top-2 left-2 z-10">
                 <Checkbox checked={selectedIds.has(p.id)} onCheckedChange={() => toggleSelect(p.id)} />
               </div>
+              {p.is_hidden && (
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10">
+                  <Badge variant="secondary" className="text-[9px]">HIDDEN</Badge>
+                </div>
+              )}
               <div className="aspect-square bg-muted/20 overflow-hidden rounded-t-2xl">
                 {p.image ? <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                   : <div className="w-full h-full flex items-center justify-center text-muted-foreground"><ImageIcon className="w-8 h-8" /></div>}
@@ -395,6 +460,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
                 <p className="text-xs font-semibold text-foreground mt-1">{p.price}</p>
               </div>
               <div className="absolute top-2 right-2 hidden group-hover:flex gap-1">
+                <Button variant="secondary" size="icon" onClick={() => handleToggleHidden(p)} className="h-6 w-6" title={p.is_hidden ? "Show" : "Hide"}>
+                  {p.is_hidden ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                </Button>
                 <Button variant="secondary" size="icon" onClick={() => handleEdit(p)} className="h-6 w-6"><Pencil className="w-3 h-3" /></Button>
                 <Button variant="destructive" size="icon" onClick={() => setDeleteConfirm(p.id)} className="h-6 w-6"><Trash2 className="w-3 h-3" /></Button>
               </div>
