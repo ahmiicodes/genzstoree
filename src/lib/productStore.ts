@@ -34,7 +34,7 @@ export interface Product {
   markaz_url: string;
   sizes: SizeVariant[];
   stock: number | null;
-  is_hidden: boolean;
+  is_hidden?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -72,10 +72,10 @@ const mapRow = (d: any): Product => ({
 
 // Storefront-facing: hides products marked as hidden
 export async function getProducts(): Promise<Product[]> {
-  const { data, error } = await supabase
-    .from('products')
+  const { data, error } = await (supabase
+    .from('products') as any)
     .select('*')
-    .eq('is_hidden' as any, false)
+    .eq('is_hidden', false)
     .order('created_at', { ascending: false });
 
   if (error) {
