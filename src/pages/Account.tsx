@@ -13,8 +13,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, LogOut, User as UserIcon } from "lucide-react";
 
 const schema = z.object({
-  full_name: z.string().trim().min(2).max(100),
-  phone: z.string().trim().min(10).max(20),
+  full_name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
+  phone: z.string().trim().max(20).optional().or(z.literal("")),
   address: z.string().trim().max(500).optional().or(z.literal("")),
   city: z.string().trim().max(100).optional().or(z.literal("")),
 });
@@ -106,8 +106,8 @@ const Account = () => {
             <Input id="full_name" value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} required className="rounded-none" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="phone">Phone</Label>
-            <Input id="phone" type="tel" value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} required className="rounded-none" />
+            <Label htmlFor="phone">Phone <span className="text-xs text-muted-foreground">(for order updates)</span></Label>
+            <Input id="phone" type="tel" value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} placeholder="03XX XXXXXXX" className="rounded-none" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="city">City</Label>
