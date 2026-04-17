@@ -327,6 +327,15 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     return m;
   }, [products]);
 
+  const catHiddenCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    products.forEach(p => {
+      if (p.is_hidden) m.set(p.category, (m.get(p.category) || 0) + 1);
+    });
+    return m;
+  }, [products]);
+
+  const [showCategoryPanel, setShowCategoryPanel] = useState(false);
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
