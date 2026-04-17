@@ -710,6 +710,189 @@ const MediaUploadForm = ({
   );
 };
 
+const ImageManager = ({
+  images, onChange, onUpload, uploading,
+}: {
+  images: string[];
+  onChange: (imgs: string[]) => void;
+  onUpload: (files: FileList | null) => void | Promise<void>;
+  uploading: boolean;
+}) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+  const [draggingIdx, setDraggingIdx] = useState<number | null>(null);
+  const [isDropZoneActive, setIsDropZoneActive] = useState(false);
+  const [newUrl, setNewUrl] = useState("");
+
+  const list = images.filter(i => typeof i === "string");
+
+  const move = (from: number, to: number) => {
+    if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return;
+    const next = [...list];
+    const [item] = next.splice(from, 1);
+    next.splice(to, 0, item);
+    onChange(next);
+  };
+
+  const remove = (i: number) => onChange(list.filter((_, idx) => idx !== i));
+  const makePrimary = (i: number) => move(i, 0);
+
+  const addUrl = () => {
+    const v = newUrl.trim();
+    if (!v) return;
+    onChange([...list, v]);
+    setNewUrl("");
+  };
+
+  const handleZoneDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDropZoneActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      await onUpload(e.dataTransfer.files);
+    }
+  };
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="text-xs text-muted-foreground flex items-center gap-1">
+          <ImageIcon className="w-3 h-3" /> Images {list.length > 0 && <span className="text-foreground/60">({list.length})</span>}
+        </label>
+        <div className="flex gap-1">
+          <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="text-xs h-7 gap-1" disabled={uploading}>
+            <FileUp className="w-3 h-3" /> Upload
+          </Button>
+        </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={(e) => onUpload(e.target.files)}
+        />
+      </div>
+
+      {/* Drop zone (and tile grid) */}
+      <div
+        onDragOver={(e) => { e.preventDefault(); if (!draggingIdx && draggingIdx !== 0) setIsDropZoneActive(true); }}
+        onDragLeave={(e) => { if (e.currentTarget === e.target) setIsDropZoneActive(false); }}
+        onDrop={handleZoneDrop}
+        className={`rounded-lg border-2 border-dashed transition-colors p-3 ${
+          isDropZoneActive ? "border-gold bg-gold/5" : "border-border bg-muted/10"
+        }`}
+      >
+        {list.length === 0 ? (
+          <div className="text-center py-6 text-xs text-muted-foreground">
+            Drop image files here or click <strong>Upload</strong>
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+            {list.map((img, i) => (
+              <div
+                key={`${img}-${i}`}
+                draggable
+                onDragStart={(e) => {
+                  setDraggingIdx(i);
+                  e.dataTransfer.effectAllowed = "move";
+                  // Required for Firefox to start drag
+                  e.dataTransfer.setData("text/plain", String(i));
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  setDragOverIdx(i);
+                }}
+                onDragLeave={() => setDragOverIdx(prev => (prev === i ? null : prev))}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (draggingIdx !== null) move(draggingIdx, i);
+                  setDragOverIdx(null);
+                  setDraggingIdx(null);
+                }}
+                onDragEnd={() => { setDraggingIdx(null); setDragOverIdx(null); }}
+                className={`group relative aspect-square rounded-lg overflow-hidden bg-muted border-2 cursor-move transition-all ${
+                  dragOverIdx === i ? "border-gold scale-105" : i === 0 ? "border-gold/60" : "border-border"
+                } ${draggingIdx === i ? "opacity-40" : ""}`}
+                title="Drag to reorder"
+              >
+                <img src={img} alt={`Image ${i + 1}`} className="w-full h-full object-cover pointer-events-none" />
+
+                {/* Position badge */}
+                <span className="absolute top-1 left-1 text-[10px] font-bold bg-background/80 backdrop-blur-sm rounded px-1.5 py-0.5">
+                  {i + 1}
+                </span>
+
+                {/* Primary badge */}
+                {i === 0 && (
+                  <span className="absolute bottom-1 left-1 flex items-center gap-1 text-[9px] font-bold bg-gold text-background rounded px-1.5 py-0.5">
+                    <Star className="w-2.5 h-2.5 fill-current" /> MAIN
+                  </span>
+                )}
+
+                {/* Drag handle hint */}
+                <span className="absolute top-1 right-1 bg-background/70 backdrop-blur-sm rounded p-0.5 opacity-60 group-hover:opacity-100">
+                  <GripVertical className="w-3 h-3" />
+                </span>
+
+                {/* Hover actions */}
+                <div className="absolute inset-0 bg-background/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1">
+                  {i !== 0 && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      onClick={(e) => { e.stopPropagation(); makePrimary(i); }}
+                      className="h-6 text-[10px] gap-1 px-2"
+                    >
+                      <Star className="w-3 h-3" /> Set Main
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="destructive"
+                    onClick={(e) => { e.stopPropagation(); remove(i); }}
+                    className="h-6 text-[10px] gap-1 px-2"
+                  >
+                    <Trash2 className="w-3 h-3" /> Remove
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Add by URL */}
+      <div className="flex gap-2 items-center">
+        <Input
+          placeholder="Paste image URL and press Enter"
+          value={newUrl}
+          onChange={(e) => setNewUrl(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addUrl(); } }}
+          className="flex-1 text-xs"
+        />
+        <Button type="button" variant="outline" size="sm" onClick={addUrl} disabled={!newUrl.trim()} className="text-xs h-9 gap-1">
+          <Plus className="w-3 h-3" /> Add
+        </Button>
+      </div>
+
+      {uploading && (
+        <p className="text-xs text-muted-foreground flex items-center gap-1">
+          <Loader2 className="w-3 h-3 animate-spin" /> Uploading...
+        </p>
+      )}
+      {list.length > 0 && (
+        <p className="text-[10px] text-muted-foreground">
+          Drag tiles to reorder. The first image is the main product photo.
+        </p>
+      )}
+    </div>
+  );
+};
+
 function parseCSVLine(line: string): string[] {
   const result: string[] = [];
   let current = '';
