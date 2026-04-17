@@ -607,41 +607,13 @@ const MediaUploadForm = ({
         </div>
       </div>
 
-      {/* Images */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <label className="text-xs text-muted-foreground flex items-center gap-1"><ImageIcon className="w-3 h-3" /> Images</label>
-          <div className="flex gap-1">
-            <Button type="button" variant="outline" size="sm" onClick={() => imageInputRef.current?.click()} className="text-xs h-7 gap-1" disabled={uploading}>
-              <FileUp className="w-3 h-3" /> Upload
-            </Button>
-            <Button type="button" variant="outline" size="sm" onClick={addImageUrl} className="text-xs h-7 gap-1">
-              <Plus className="w-3 h-3" /> URL
-            </Button>
-          </div>
-          <input ref={imageInputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => handleFileUpload(e.target.files, 'images')} />
-        </div>
-        {form.images.length > 0 && (
-          <div className="flex gap-2 flex-wrap">
-            {form.images.filter(img => img).map((img, i) => (
-              <img key={i} src={img} alt="" className={`w-16 h-16 object-cover rounded-lg ${i === 0 ? 'border-2 border-gold' : 'border border-border'}`} />
-            ))}
-          </div>
-        )}
-        {form.images.map((img, i) => (
-          <div key={i} className="flex gap-2 items-center">
-            <Input placeholder={i === 0 ? "Main image URL" : `Image URL ${i + 1}`} value={img} onChange={(e) => updateImageUrl(i, e.target.value)} className="flex-1 text-xs" />
-            <Button type="button" variant="ghost" size="icon" onClick={() => removeImageUrl(i)} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
-          </div>
-        ))}
-        {form.images.length === 0 && (
-          <Input placeholder="Main image URL" value={form.image} onChange={(e) => {
-            const val = e.target.value;
-            setForm({ ...form, image: val, images: val.trim() ? [val] : [] });
-          }} />
-        )}
-        {uploading && <p className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</p>}
-      </div>
+      {/* Images with drag-and-drop reordering */}
+      <ImageManager
+        images={form.images.length > 0 ? form.images : (form.image ? [form.image] : [])}
+        onChange={(imgs) => setForm({ ...form, images: imgs, image: imgs[0] || "" })}
+        onUpload={(files) => handleFileUpload(files, 'images')}
+        uploading={uploading}
+      />
 
       {/* Videos */}
       <div className="space-y-2">
