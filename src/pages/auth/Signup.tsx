@@ -8,11 +8,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Mail, Lock, User as UserIcon, Phone } from "lucide-react";
+import { Loader2, Mail, Lock, User as UserIcon } from "lucide-react";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
-  phone: z.string().trim().min(10, "Enter a valid phone").max(20),
   email: z.string().trim().email("Enter a valid email").max(255),
   password: z.string().min(6, "At least 6 characters").max(72),
 });
@@ -21,7 +20,7 @@ const Signup = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user, loading } = useAuth();
-  const [form, setForm] = useState({ fullName: "", phone: "", email: "", password: "" });
+  const [form, setForm] = useState({ fullName: "", email: "", password: "" });
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -44,7 +43,6 @@ const Signup = () => {
         emailRedirectTo: `${window.location.origin}/account`,
         data: {
           full_name: parsed.data.fullName,
-          phone: parsed.data.phone,
         },
       },
     });
@@ -112,13 +110,6 @@ const Signup = () => {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="phone">Phone</Label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input id="phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required className="rounded-none pl-10" placeholder="03XX XXXXXXX" />
-            </div>
-          </div>
-          <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -135,6 +126,9 @@ const Signup = () => {
           <Button type="submit" className="w-full h-11 rounded-none font-light mt-2" disabled={submitting}>
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Create account"}
           </Button>
+          <p className="text-xs text-muted-foreground text-center pt-1">
+            You can add your phone & delivery address later in your account.
+          </p>
         </form>
 
         <p className="text-center text-sm text-muted-foreground">
