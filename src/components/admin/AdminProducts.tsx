@@ -14,12 +14,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Plus, Pencil, Trash2, Search, Link, Loader2, X,
   Upload, Download, Package, Image as ImageIcon, LayoutGrid,
-  List, Eye, Video, FileUp, GripVertical, Star
+  List, Eye, EyeOff, Video, FileUp, GripVertical, Star
 } from "lucide-react";
 import {
   addProduct, addProductsBatch, updateProduct, deleteProduct,
   deleteProductsBatch, deleteAllProducts, scrapeMarkazProduct,
-  uploadProductMedia, categories, type Product,
+  uploadProductMedia, setProductHidden, setProductsHiddenBatch,
+  categories, type Product,
 } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
 
@@ -39,6 +40,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const { toast } = useToast();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const [visibilityFilter, setVisibilityFilter] = useState<"all" | "visible" | "hidden">("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [cloneDialogOpen, setCloneDialogOpen] = useState(false);
   const [bulkImportOpen, setBulkImportOpen] = useState(false);
@@ -60,9 +62,34 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
         p.category.toLowerCase().includes(search.toLowerCase());
       const matchesCategory = categoryFilter === "all" || p.category === categoryFilter;
-      return matchesSearch && matchesCategory;
+      const matchesVisibility =
+        visibilityFilter === "all" ||
+        (visibilityFilter === "hidden" ? p.is_hidden : !p.is_hidden);
+      return matchesSearch && matchesCategory && matchesVisibility;
     });
-  }, [products, search, categoryFilter]);
+  }, [products, search, categoryFilter, visibilityFilter]);
+
+  const hiddenCount = useMemo(() => products.filter(p => p.is_hidden).length, [products]);
+
+  const handleToggleHidden = async (p: Product) => {
+    const ok = await setProductHidden(p.id, !p.is_hidden);
+    if (ok) {
+      toast({ title: !p.is_hidden ? "Product hidden from store" : "Product is now visible" });
+      await onRefresh();
+    } else {
+      toast({ title: "Update failed", variant: "destructive" });
+    }
+  };
+
+  const handleBulkHide = async (hide: boolean) => {
+    if (selectedIds.size === 0) return;
+    const ok = await setProductsHiddenBatch([...selectedIds], hide);
+    if (ok) {
+      toast({ title: `${selectedIds.size} products ${hide ? "hidden" : "made visible"}` });
+      setSelectedIds(new Set());
+      await onRefresh();
+    }
+  };
 
   const handleSave = async () => {
     if (!form.name || !form.category || !form.price) return;
