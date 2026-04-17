@@ -385,7 +385,71 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
             <SelectItem value="hidden">Hidden only</SelectItem>
           </SelectContent>
         </Select>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setShowCategoryPanel(v => !v)}
+          className="gap-1.5"
+        >
+          <EyeOff className="w-3.5 h-3.5" /> Hide by Category
+        </Button>
       </div>
+
+      {/* Category visibility panel */}
+      {showCategoryPanel && (
+        <div className="glass-card p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-semibold text-foreground">Hide / Show by Category</p>
+              <p className="text-xs text-muted-foreground">
+                Pause an entire category from the storefront in one click.
+              </p>
+            </div>
+            <Button variant="ghost" size="sm" onClick={() => setShowCategoryPanel(false)} className="h-7 text-xs gap-1">
+              <X className="w-3 h-3" /> Close
+            </Button>
+          </div>
+          <div className="divide-y divide-border/50 max-h-72 overflow-y-auto">
+            {[...catCounts.entries()]
+              .sort((a, b) => a[0].localeCompare(b[0]))
+              .map(([cat, total]) => {
+                const hidden = catHiddenCounts.get(cat) || 0;
+                const allHidden = hidden === total;
+                const noneHidden = hidden === 0;
+                return (
+                  <div key={cat} className="flex items-center justify-between gap-3 py-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-foreground truncate">{cat}</p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {total} total · {total - hidden} visible · {hidden} hidden
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={allHidden}
+                        onClick={() => handleHideCategory(cat, true)}
+                        className="gap-1.5 h-7 text-xs"
+                      >
+                        <EyeOff className="w-3 h-3" /> Hide All
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={noneHidden}
+                        onClick={() => handleHideCategory(cat, false)}
+                        className="gap-1.5 h-7 text-xs"
+                      >
+                        <Eye className="w-3 h-3" /> Show All
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      )}
 
       {/* Bulk actions */}
       {selectedIds.size > 0 && (
