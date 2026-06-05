@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, Settings, LogOut, Store,
-  Upload, Tag, ChevronLeft, ChevronRight, ShoppingCart, Menu, X
+  Tag, ChevronLeft, ChevronRight, ShoppingCart, Menu, X
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useState, useEffect } from "react";
