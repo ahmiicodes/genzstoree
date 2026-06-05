@@ -2,9 +2,13 @@ import { supabase } from "@/integrations/supabase/client";
 
 export function formatPrice(price: string | null | undefined): string {
   if (!price) return "";
-  const num = price.replace(/[^0-9]/g, "");
+  const num = price.replace(/[^0-9.]/g, "");
   if (!num) return price;
-  return `PKR ${Number(num).toLocaleString()}`;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 2,
+  }).format(Number(num));
 }
 
 export function formatUSD(price: string | null | undefined): string {

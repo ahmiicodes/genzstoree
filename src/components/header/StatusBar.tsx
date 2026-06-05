@@ -4,9 +4,9 @@ const StatusBar = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const usps = [
-    "🚚 Cash on Delivery — All Over Pakistan",
-    "📦 3-5 Days Delivery All Over Pakistan",
-    "💯 100% Original Products Guaranteed"
+    "Free worldwide shipping on orders over $50",
+    "Secure checkout · Apple Pay · Google Pay · Cards",
+    "30-day hassle-free returns · 100% authentic"
   ];
 
   useEffect(() => {
