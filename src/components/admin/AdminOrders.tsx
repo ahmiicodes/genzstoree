@@ -3,38 +3,57 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ShoppingCart, Search, CheckCircle, Truck, Package, Clock, Plus, Trash2 } from "lucide-react";
+import { ShoppingCart, Search, CheckCircle, Truck, Package, Clock, Trash2, Eye, MapPin, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 interface Order {
   id: string;
+  order_number: string | null;
   product_id: string | null;
   product_name: string;
   product_price: string;
   customer_name: string | null;
+  customer_email: string | null;
   customer_phone: string | null;
   status: string;
+  payment_status: string | null;
+  fulfillment_status: string | null;
+  tracking_number: string | null;
+  tracking_carrier: string | null;
+  country: string | null;
+  shipping_address: any;
+  subtotal: number | null;
+  shipping_total: number | null;
+  total: number | null;
+  currency: string | null;
+  notes: string | null;
   created_at: string;
   updated_at: string;
 }
 
-const emptyOrderForm = {
-  product_name: "",
-  product_price: "",
-  customer_name: "",
-  customer_phone: "",
-  status: "pending",
-};
+interface OrderItem {
+  id: string;
+  product_name: string;
+  product_image: string | null;
+  unit_price: number;
+  quantity: number;
+  size: string | null;
+  line_total: number;
+}
+
+const fmtUSD = (n: number | null | undefined) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(Number(n) || 0);
 
 const AdminOrders = () => {
   const { toast } = useToast();
   const [orders, setOrders] = useState<Order[]>([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [createOpen, setCreateOpen] = useState(false);
-  const [form, setForm] = useState(emptyOrderForm);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<Order | null>(null);
+  const [items, setItems] = useState<OrderItem[]>([]);
+  const [trackingDraft, setTrackingDraft] = useState({ number: "", carrier: "" });
 
   const fetchOrders = async () => {
     const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
@@ -49,23 +68,34 @@ const AdminOrders = () => {
     fetchOrders();
   };
 
-  const handleCreate = async () => {
-    if (!form.product_name || !form.product_price) return;
-    const { error } = await supabase.from("orders").insert({
-      product_name: form.product_name,
-      product_price: form.product_price,
-      customer_name: form.customer_name || null,
-      customer_phone: form.customer_phone || null,
-      status: form.status,
-    } as any);
-    if (error) {
-      toast({ title: "Failed to create order", variant: "destructive" });
-    } else {
-      toast({ title: "Order created!" });
-      setCreateOpen(false);
-      setForm(emptyOrderForm);
-      fetchOrders();
-    }
+  const updatePayment = async (id: string, payment_status: string) => {
+    await supabase.from("orders").update({ payment_status, updated_at: new Date().toISOString() } as any).eq("id", id);
+    toast({ title: `Payment marked ${payment_status}` });
+    fetchOrders();
+  };
+
+  const openOrder = async (o: Order) => {
+    setViewing(o);
+    setTrackingDraft({ number: o.tracking_number || "", carrier: o.tracking_carrier || "" });
+    const { data } = await supabase.from("order_items").select("*").eq("order_id", o.id);
+    if (data) setItems(data as any);
+  };
+
+  const saveTracking = async () => {
+    if (!viewing) return;
+    await supabase
+      .from("orders")
+      .update({
+        tracking_number: trackingDraft.number || null,
+        tracking_carrier: trackingDraft.carrier || null,
+        fulfillment_status: trackingDraft.number ? "shipped" : viewing.fulfillment_status,
+        status: trackingDraft.number ? "shipped" : viewing.status,
+        updated_at: new Date().toISOString(),
+      } as any)
+      .eq("id", viewing.id);
+    toast({ title: "Tracking saved" });
+    setViewing(null);
+    fetchOrders();
   };
 
   const handleDelete = async (id: string) => {
@@ -77,9 +107,13 @@ const AdminOrders = () => {
 
   const filtered = useMemo(() => {
     return orders.filter(o => {
-      const matchSearch = o.product_name.toLowerCase().includes(search.toLowerCase()) ||
-        (o.customer_name || "").toLowerCase().includes(search.toLowerCase()) ||
-        (o.customer_phone || "").includes(search);
+      const q = search.toLowerCase();
+      const matchSearch =
+        o.product_name.toLowerCase().includes(q) ||
+        (o.customer_name || "").toLowerCase().includes(q) ||
+        (o.customer_email || "").toLowerCase().includes(q) ||
+        (o.order_number || "").toLowerCase().includes(q) ||
+        (o.country || "").toLowerCase().includes(q);
       const matchStatus = statusFilter === "all" || o.status === statusFilter;
       return matchSearch && matchStatus;
     });
@@ -112,14 +146,9 @@ const AdminOrders = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-display font-semibold text-foreground">Orders</h2>
-          <p className="text-sm text-muted-foreground mt-1">{orders.length} total orders</p>
-        </div>
-        <Button size="sm" onClick={() => { setForm(emptyOrderForm); setCreateOpen(true); }} className="gap-1.5">
-          <Plus className="w-3.5 h-3.5" /> Add Order
-        </Button>
+      <div>
+        <h2 className="text-2xl font-display font-semibold text-foreground">Orders</h2>
+        <p className="text-sm text-muted-foreground mt-1">{orders.length} total orders · global fulfillment</p>
       </div>
 
       {/* Status summary cards */}
@@ -176,26 +205,32 @@ const AdminOrders = () => {
         {filtered.length === 0 && (
           <div className="p-12 text-center text-muted-foreground text-sm">
             <ShoppingCart className="w-12 h-12 mx-auto mb-3 opacity-30" />
-            {orders.length === 0 ? "No orders yet. Add your first WhatsApp order!" : "No orders match your filters."}
+            {orders.length === 0 ? "No orders yet. Customer orders from checkout will appear here." : "No orders match your filters."}
           </div>
         )}
         {filtered.map(o => (
           <div key={o.id} className="flex items-center gap-4 p-3 hover:bg-muted/10 transition-colors">
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">{o.product_name}</p>
-              <p className="text-[10px] text-muted-foreground">{new Date(o.created_at).toLocaleString()}</p>
+              <p className="text-sm font-medium text-foreground truncate">
+                {o.order_number || o.id.slice(0, 8)} · {o.product_name}
+              </p>
+              <p className="text-[10px] text-muted-foreground">
+                {new Date(o.created_at).toLocaleString()} {o.country ? `· ${o.country}` : ""}
+              </p>
             </div>
             <div className="w-32 hidden md:block">
               <p className="text-xs text-foreground truncate">{o.customer_name || "—"}</p>
-              <p className="text-[10px] text-muted-foreground">{o.customer_phone || "—"}</p>
+              <p className="text-[10px] text-muted-foreground truncate">{o.customer_email || o.customer_phone || "—"}</p>
             </div>
-            <div className="w-24 hidden md:block text-sm font-medium text-foreground">{o.product_price}</div>
+            <div className="w-24 hidden md:block text-sm font-medium text-foreground">
+              {o.total ? fmtUSD(o.total) : o.product_price}
+            </div>
             <div className="w-24">
               <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-1 rounded-full font-medium ${statusColor(o.status)}`}>
                 {statusIcon(o.status)} {o.status}
               </span>
             </div>
-            <div className="w-36 flex items-center gap-1.5">
+            <div className="w-44 flex items-center gap-1.5">
               <Select value={o.status} onValueChange={(v) => updateStatus(o.id, v)}>
                 <SelectTrigger className="h-7 text-xs flex-1"><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -203,13 +238,24 @@ const AdminOrders = () => {
                   <SelectItem value="confirmed">Confirmed</SelectItem>
                   <SelectItem value="shipped">Shipped</SelectItem>
                   <SelectItem value="delivered">Delivered</SelectItem>
+                  <SelectItem value="cancelled">Cancelled</SelectItem>
                 </SelectContent>
               </Select>
               <Button
                 variant="ghost"
                 size="icon"
+                className="h-7 w-7"
+                onClick={() => openOrder(o)}
+                aria-label="View order"
+              >
+                <Eye className="w-3.5 h-3.5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
                 className="h-7 w-7 text-destructive hover:text-destructive"
                 onClick={() => setDeleteConfirm(o.id)}
+                aria-label="Delete order"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </Button>
@@ -222,46 +268,120 @@ const AdminOrders = () => {
         Showing {filtered.length} of {orders.length} orders
       </p>
 
-      {/* Create Order Dialog */}
-      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Add New Order</DialogTitle>
-            <DialogDescription>Manually add a WhatsApp order to track it.</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div>
-              <label className="text-xs font-medium text-foreground mb-1.5 block">Product Name *</label>
-              <Input placeholder="e.g. Women's Unstitched Suit" value={form.product_name} onChange={e => setForm({ ...form, product_name: e.target.value })} />
-            </div>
-            <div>
-              <label className="text-xs font-medium text-foreground mb-1.5 block">Price *</label>
-              <Input placeholder="e.g. Rs. 2,499" value={form.product_price} onChange={e => setForm({ ...form, product_price: e.target.value })} />
-            </div>
-            <div>
-              <label className="text-xs font-medium text-foreground mb-1.5 block">Customer Name</label>
-              <Input placeholder="Customer name" value={form.customer_name} onChange={e => setForm({ ...form, customer_name: e.target.value })} />
-            </div>
-            <div>
-              <label className="text-xs font-medium text-foreground mb-1.5 block">Customer Phone</label>
-              <Input placeholder="03XX-XXXXXXX" value={form.customer_phone} onChange={e => setForm({ ...form, customer_phone: e.target.value })} />
-            </div>
-            <div>
-              <label className="text-xs font-medium text-foreground mb-1.5 block">Status</label>
-              <Select value={form.status} onValueChange={v => setForm({ ...form, status: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="confirmed">Confirmed</SelectItem>
-                  <SelectItem value="shipped">Shipped</SelectItem>
-                  <SelectItem value="delivered">Delivered</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <Button onClick={handleCreate} className="w-full" disabled={!form.product_name || !form.product_price}>
-              Create Order
-            </Button>
-          </div>
+      {/* Order Detail Dialog */}
+      <Dialog open={!!viewing} onOpenChange={(o) => !o && setViewing(null)}>
+        <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+          {viewing && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="font-display">
+                  Order {viewing.order_number || viewing.id.slice(0, 8)}
+                </DialogTitle>
+                <DialogDescription>
+                  Placed {new Date(viewing.created_at).toLocaleString()}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                <div className="glass-card p-4 space-y-1">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Customer</p>
+                  <p className="font-medium text-foreground">{viewing.customer_name || "—"}</p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1.5"><Mail className="w-3 h-3" />{viewing.customer_email || "—"}</p>
+                  {viewing.customer_phone && <p className="text-xs text-muted-foreground">{viewing.customer_phone}</p>}
+                </div>
+                <div className="glass-card p-4 space-y-1">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1 flex items-center gap-1.5"><MapPin className="w-3 h-3" />Shipping</p>
+                  {viewing.shipping_address ? (
+                    <div className="text-xs text-muted-foreground space-y-0.5">
+                      <p>{viewing.shipping_address.line1}</p>
+                      {viewing.shipping_address.line2 && <p>{viewing.shipping_address.line2}</p>}
+                      <p>{[viewing.shipping_address.city, viewing.shipping_address.state, viewing.shipping_address.postal_code].filter(Boolean).join(", ")}</p>
+                      <p>{viewing.country}</p>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">No address on file</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="glass-card p-4">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-3">Items</p>
+                {items.length > 0 ? (
+                  <div className="divide-y divide-border/40">
+                    {items.map(it => (
+                      <div key={it.id} className="flex items-center gap-3 py-2">
+                        {it.product_image && <img src={it.product_image} alt="" className="w-10 h-10 rounded object-cover" />}
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-foreground truncate">{it.product_name}</p>
+                          <p className="text-[10px] text-muted-foreground">Qty {it.quantity}{it.size ? ` · ${it.size}` : ""} · {fmtUSD(it.unit_price)} ea</p>
+                        </div>
+                        <p className="text-sm font-medium text-foreground">{fmtUSD(it.line_total)}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">{viewing.product_name} — {viewing.product_price}</p>
+                )}
+                <div className="mt-3 pt-3 border-t border-border/50 space-y-1 text-xs">
+                  <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{fmtUSD(viewing.subtotal)}</span></div>
+                  <div className="flex justify-between text-muted-foreground"><span>Shipping</span><span>{fmtUSD(viewing.shipping_total)}</span></div>
+                  <div className="flex justify-between text-sm font-semibold text-foreground pt-1"><span>Total</span><span>{fmtUSD(viewing.total)}</span></div>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-medium text-foreground mb-1.5 block">Payment Status</label>
+                  <Select value={viewing.payment_status || "unpaid"} onValueChange={(v) => updatePayment(viewing.id, v)}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="unpaid">Unpaid</SelectItem>
+                      <SelectItem value="paid">Paid</SelectItem>
+                      <SelectItem value="refunded">Refunded</SelectItem>
+                      <SelectItem value="failed">Failed</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-foreground mb-1.5 block">Order Status</label>
+                  <Select value={viewing.status} onValueChange={(v) => updateStatus(viewing.id, v)}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="pending">Pending</SelectItem>
+                      <SelectItem value="confirmed">Confirmed</SelectItem>
+                      <SelectItem value="shipped">Shipped</SelectItem>
+                      <SelectItem value="delivered">Delivered</SelectItem>
+                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="glass-card p-4 space-y-3">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground flex items-center gap-1.5"><Truck className="w-3 h-3" />Tracking</p>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <Input
+                    placeholder="Carrier (e.g. DHL, UPS, FedEx)"
+                    value={trackingDraft.carrier}
+                    onChange={e => setTrackingDraft({ ...trackingDraft, carrier: e.target.value })}
+                  />
+                  <Input
+                    placeholder="Tracking number"
+                    value={trackingDraft.number}
+                    onChange={e => setTrackingDraft({ ...trackingDraft, number: e.target.value })}
+                  />
+                </div>
+                <Button onClick={saveTracking} size="sm" className="w-full">Save tracking & mark shipped</Button>
+              </div>
+
+              {viewing.notes && (
+                <div className="glass-card p-4">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Customer Note</p>
+                  <p className="text-xs text-foreground whitespace-pre-wrap">{viewing.notes}</p>
+                </div>
+              )}
+            </>
+          )}
         </DialogContent>
       </Dialog>
 
