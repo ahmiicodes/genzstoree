@@ -17,7 +17,6 @@ const menuItems = [
   { id: "orders", label: "Orders", icon: ShoppingCart },
   { id: "products", label: "Products", icon: Package },
   { id: "categories", label: "Categories", icon: Tag },
-  { id: "import", label: "Import", icon: Upload },
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
