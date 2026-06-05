@@ -52,7 +52,7 @@ const CustomerCare = () => {
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="cod" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                How does Cash on Delivery (COD) work?
+                How does Secure global checkout (COD) work?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
                 Simply place your order via WhatsApp. We'll confirm your order and ship it to your address. You pay the delivery person in cash when you receive your package. No upfront payment or credit card required.
@@ -64,7 +64,7 @@ const CustomerCare = () => {
                 What are your delivery timeframes?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We deliver across all of Pakistan within 3-5 business days. Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad) usually receive orders within 2-3 days. Remote areas may take 5-7 days.
+                We deliver across all of within 3-5 business days. Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad) usually receive orders within 2-3 days. Remote areas may take 5-7 days.
               </AccordionContent>
             </AccordionItem>
 
@@ -100,7 +100,7 @@ const CustomerCare = () => {
                 Which areas do you deliver to?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We deliver to all cities and towns across Pakistan including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, and all other areas covered by courier services.
+                We deliver to all cities and towns across including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, and all other areas covered by courier services.
               </AccordionContent>
             </AccordionItem>
           </Accordion>

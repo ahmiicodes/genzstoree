@@ -36,7 +36,7 @@ const TermsOfService = () => {
                 <li>Click "Order on WhatsApp" to start a chat</li>
                 <li>Confirm your order details (product, quantity, delivery address)</li>
                 <li>We process and ship your order via trusted courier partners</li>
-                <li>Pay in cash when you receive your order (Cash on Delivery)</li>
+                <li>Pay in cash when you receive your order (Secure global checkout)</li>
               </ul>
             </section>
 
@@ -46,13 +46,13 @@ const TermsOfService = () => {
                 <div>
                   <h3 className="text-xl font-light text-foreground mb-2">Prices</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    All prices are listed in Pakistani Rupees (Rs. / PKR). Prices include shipping charges unless otherwise stated. We reserve the right to update prices without prior notice.
+                    All prices are listed ini Rupees (Rs. / PKR). Prices include shipping charges unless otherwise stated. We reserve the right to update prices without prior notice.
                   </p>
                 </div>
                 <div>
                   <h3 className="text-xl font-light text-foreground mb-2">Payment Method</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    We exclusively accept Cash on Delivery (COD). You pay the full order amount to the delivery person when you receive your parcel. No advance payment or online payment is required.
+                    We exclusively accept Secure global checkout (COD). You pay the full order amount to the delivery person when you receive your parcel. No advance payment or online payment is required.
                   </p>
                 </div>
               </div>
@@ -61,7 +61,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Shipping & Delivery</h2>
               <p className="text-muted-foreground leading-relaxed">
-                We deliver across all of Pakistan via trusted courier partners (TCS, Leopards, M&P). Standard delivery takes 3-5 business days for major cities and 5-7 days for remote areas. Delivery dates are estimates and may vary due to courier delays or unforeseen circumstances.
+                We deliver across all of via trusted courier partners (TCS, Leopards, M&P). Standard delivery takes 3-5 business days for major cities and 5-7 days for remote areas. Delivery dates are estimates and may vary due to courier delays or unforeseen circumstances.
               </p>
             </section>
 
@@ -95,7 +95,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Governing Law</h2>
               <p className="text-muted-foreground leading-relaxed">
-                These terms are governed by and construed in accordance with the laws of Pakistan. Any disputes shall be subject to the jurisdiction of courts in Pakistan.
+                These terms are governed by and construed in accordance with the laws of. Any disputes shall be subject to the jurisdiction of courts in.
               </p>
             </section>
 

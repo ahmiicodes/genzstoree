@@ -47,7 +47,7 @@ const BestSellers = () => {
               Best Sellers
             </h2>
             <p className="text-muted-foreground text-sm mt-1">
-              Our customers' top picks across Pakistan
+              Our customers' top picks across
             </p>
           </div>
           <Link
@@ -69,7 +69,7 @@ const BestSellers = () => {
               <div className="aspect-[4/5] overflow-hidden relative">
                 <ProductImage
                   src={product.image}
-                  alt={`${product.name} - Buy online in Pakistan`}
+                  alt={`${product.name} - Buy`}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   loading="lazy"
                 />

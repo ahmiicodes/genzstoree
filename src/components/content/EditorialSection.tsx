@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 
 const EditorialSection = () => {
   const features = [
-    "Cash on Delivery available all over Pakistan",
+    "Secure global checkout available all over",
     "Order easily via WhatsApp",
     "Delivery across all major cities",
     "Best prices guaranteed",
@@ -23,7 +23,7 @@ const EditorialSection = () => {
             <span className="gradient-text">Premium Shop</span>
           </h2>
           <p className="text-foreground/60 text-sm font-light leading-relaxed">
-            Gen Z Store brings you the most trending products from across Pakistan's top marketplaces. Browse, pick your favorites, and order via WhatsApp. We handle the rest!
+            Gen Z Store brings you the most trending products from across's top marketplaces. Browse, pick your favorites, and order via WhatsApp. We handle the rest!
           </p>
           <div className="space-y-3 text-sm text-foreground/70">
             {features.map((item, i) => (

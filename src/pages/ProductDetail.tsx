@@ -108,7 +108,7 @@ const ProductDetail = () => {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": product.name,
-      "description": product.description || `Buy ${product.name} online in Pakistan at Gen Z Store. Cash on Delivery available.`,
+      "description": product.description || `Buy ${product.name} at Gen Z Store. Worldwide shipping available.`,
       "image": allImages.length > 0 ? allImages : product.image,
       "sku": product.id,
       "brand": { "@type": "Brand", "name": "Gen Z Store" },
@@ -126,7 +126,7 @@ const ProductDetail = () => {
         "offers": {
           "@type": "Offer",
           "price": salePrice,
-          "priceCurrency": "PKR",
+          "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "priceValidUntil": new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0],
           "seller": { "@type": "Organization", "name": "Gen Z Store" },
@@ -138,7 +138,7 @@ const ProductDetail = () => {
           },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "PKR" },
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
             "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
             "deliveryTime": {
               "@type": "ShippingDeliveryTime",
@@ -151,7 +151,7 @@ const ProductDetail = () => {
         "offers": {
           "@type": "Offer",
           "price": salePrice,
-          "priceCurrency": "PKR",
+          "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "seller": { "@type": "Organization", "name": "Gen Z Store" },
           "hasMerchantReturnPolicy": {
@@ -162,7 +162,7 @@ const ProductDetail = () => {
           },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "PKR" },
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
             "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
             "deliveryTime": {
               "@type": "ShippingDeliveryTime",
@@ -187,9 +187,9 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={product ? `${productName} — Buy Online in Pakistan | Gen Z Store` : "Loading Product... | Gen Z Store"}
-        description={product ? `Buy ${productName} at ${productPrice} online in Pakistan. ${product.description?.slice(0, 100) || `Shop ${productCategory} at Gen Z Store.`} Cash on Delivery across Pakistan.` : "Loading product details..."}
-        keywords={product ? `buy ${productName} Pakistan, ${productName} price Pakistan, ${productCategory} online Pakistan, ${productName} Gen Z Store, COD Pakistan` : ""}
+        title={product ? `${productName} — Buy Online in | Gen Z Store` : "Loading Product... | Gen Z Store"}
+        description={product ? `Buy ${productName} at ${productPrice}. ${product.description?.slice(0, 100) || `Shop ${productCategory} at Gen Z Store.`} Secure global checkout across.` : "Loading product details..."}
+        keywords={product ? `buy ${productName}, ${productName} price, ${productCategory} , ${productName} Gen Z Store, COD` : ""}
         canonical={`/product/${productId}`}
         ogType="product"
         ogImage={productImage || undefined}
@@ -260,7 +260,7 @@ const ProductDetail = () => {
         <section className="w-full mt-8">
           <div className="mb-4 px-4 md:px-8 lg:px-12">
             <h2 className="text-lg font-bold text-foreground">Trending Now</h2>
-            <p className="text-sm text-muted-foreground mt-1">Best selling products across Pakistan</p>
+            <p className="text-sm text-muted-foreground mt-1">Best selling products across</p>
           </div>
           <ProductCarousel excludeProductId={productId} />
         </section>

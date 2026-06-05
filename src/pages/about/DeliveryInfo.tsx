@@ -17,21 +17,21 @@ const DeliveryInfo = () => {
         <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
           <PageHeader 
             title="Delivery Information" 
-            subtitle="Fast and reliable delivery across all of Pakistan"
+            subtitle="Fast and reliable delivery across all of"
           />
           
-          <ContentSection title="Delivery Across Pakistan">
+          <ContentSection title="Delivery Across">
             <div className="grid md:grid-cols-2 gap-12 mb-16">
               <div className="space-y-6">
                 <h3 className="text-xl font-light text-foreground">Standard Delivery</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  All orders are delivered via trusted courier partners across Pakistan. Standard delivery takes 3-5 business days for major cities and 5-7 business days for remote areas.
+                  All orders are delivered via trusted courier partners across. Standard delivery takes 3-5 business days for major cities and 5-7 business days for remote areas.
                 </p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">Cash on Delivery (COD)</h3>
+                <h3 className="text-xl font-light text-foreground">Secure global checkout (COD)</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Pay in cash when your order arrives at your doorstep. No credit card or online payment needed. COD is available for all orders across Pakistan.
+                  Pay in cash when your order arrives at your doorstep. No credit card or online payment needed. is available for all orders across.
                 </p>
               </div>
             </div>
@@ -81,7 +81,7 @@ const DeliveryInfo = () => {
           <ContentSection title="Cities We Deliver To">
             <div className="space-y-6">
               <p className="text-muted-foreground leading-relaxed">
-                We deliver to all major and minor cities across Pakistan, including but not limited to:
+                We deliver to all major and minor cities across, including but not limited to:
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Sialkot", "Gujranwala", "Hyderabad", "Bahawalpur", "Sargodha", "Sukkur", "Abbottabad", "Mardan"].map((city) => (
