@@ -6,7 +6,6 @@ import ProductImageGallery from "../components/product/ProductImageGallery";
 import ProductInfo from "../components/product/ProductInfo";
 import ProductReviews from "../components/product/ProductReviews";
 import ProductCarousel from "../components/content/ProductCarousel";
-import WhatsAppButton from "../components/WhatsAppButton";
 import MobileStickyBar from "../components/product/MobileStickyBar";
 import SEOHead from "../components/SEOHead";
 import DigitalGiftDetail from "./DigitalGiftDetail";
@@ -268,7 +267,6 @@ const ProductDetail = () => {
       </main>
 
       <Footer />
-      <WhatsAppButton />
       <MobileStickyBar />
     </div>
   );
