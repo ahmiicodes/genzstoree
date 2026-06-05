@@ -77,7 +77,7 @@ const AdminOrders = () => {
   const openOrder = async (o: Order) => {
     setViewing(o);
     setTrackingDraft({ number: o.tracking_number || "", carrier: o.tracking_carrier || "" });
-    const { data } = await supabase.from("order_items").select("*").eq("order_id", o.id);
+    const { data } = await (supabase as any).from("order_items").select("*").eq("order_id", o.id);
     if (data) setItems(data as any);
   };
 
