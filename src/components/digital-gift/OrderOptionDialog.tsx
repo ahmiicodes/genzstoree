@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { type Product, formatPrice } from "@/lib/productStore";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface OrderOptionDialogProps {
   open: boolean;
@@ -16,6 +18,7 @@ interface OrderOptionDialogProps {
 
 const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogProps) => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [step, setStep] = useState<"choose" | "customize">("choose");
   const isFree = Number(product.price.replace(/[^0-9.]/g, "")) === 0;
 
@@ -33,63 +36,13 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
     setForm(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleNoCustomization = () => {
-    const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
-    const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
-    const savings = originalPriceNum - salePriceNum;
-
-    const orderText =
-      `---------------------------------------\n` +
-      `    NEW ORDER - DIGITAL GIFT\n` +
-      `       GEN Z STORE\n` +
-      `---------------------------------------\n\n` +
-      `TEMPLATE: ${product.name}\n` +
-      `PRICE: ${isFree ? "FREE" : formatPrice(product.price)}\n` +
-      (product.original_price && !isFree
-        ? `ORIGINAL: ${formatPrice(product.original_price)}\n` +
-          `DISCOUNT: ${product.discount_percent || 0}% OFF (You Save PKR ${savings.toLocaleString()})\n`
-        : "") +
-      `TYPE: Custom Website Template (NO CUSTOMIZATION)\n` +
-      `---------------------------------------\n` +
-      `Note: I want the exact same website as shown.\n` +
-      `---------------------------------------`;
-
-    window.open(`https://wa.me/923124027080?text=${encodeURIComponent(orderText)}`, '_blank');
+  const goToOrderPage = () => {
     onOpenChange(false);
+    navigate(`/order/digital?product=${product.id}`);
   };
 
-  const handleCustomizeOrder = () => {
-    const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
-    const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
-    const savings = originalPriceNum - salePriceNum;
-
-    const orderText =
-      `---------------------------------------\n` +
-      `    NEW ORDER - CUSTOMIZED DIGITAL GIFT\n` +
-      `       GEN Z STORE\n` +
-      `---------------------------------------\n\n` +
-      `TEMPLATE: ${product.name}\n` +
-      `PRICE: ${isFree ? "FREE" : formatPrice(product.price)}\n` +
-      (product.original_price && !isFree
-        ? `ORIGINAL: ${formatPrice(product.original_price)}\n` +
-          `DISCOUNT: ${product.discount_percent || 0}% OFF (You Save PKR ${savings.toLocaleString()})\n`
-        : "") +
-      `TYPE: Custom Website Template (WITH CUSTOMIZATION)\n\n` +
-      `----------- CUSTOMIZATION DETAILS -----------\n` +
-      (form.yourName ? `Your Name: ${form.yourName}\n` : "") +
-      (form.partnerName ? `Partner Name: ${form.partnerName}\n` : "") +
-      (form.song ? `Song: ${form.song}\n` : "") +
-      (form.letter ? `Letter/Message: ${form.letter}\n` : "") +
-      (form.colorTheme ? `Color Theme: ${form.colorTheme}\n` : "") +
-      (form.specialRequest ? `Special Request: ${form.specialRequest}\n` : "") +
-      `Images to Send: ${form.imageCount}\n` +
-      `---------------------------------------\n` +
-      `Note: I will send ${form.imageCount} image(s) on WhatsApp\n` +
-      `---------------------------------------`;
-
-    window.open(`https://wa.me/923124027080?text=${encodeURIComponent(orderText)}`, '_blank');
-    onOpenChange(false);
-  };
+  const handleNoCustomization = () => goToOrderPage();
+  const handleCustomizeOrder = goToOrderPage;
 
   const handleBack = () => setStep("choose");
 
@@ -153,12 +106,10 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
             </div>
 
             <a
-              href={`https://wa.me/923124027080?text=${encodeURIComponent(`Hi! I'm interested in "${product.name}" but I'm not sure which option to pick. Can we discuss?`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:Supportgenz@gmail.com"
               className="block text-center text-sm text-primary hover:underline font-medium"
             >
-              Not sure? Let's discuss your order directly →
+              Not sure? Email us at Supportgenz@gmail.com →
             </a>
           </div>
         ) : (
@@ -223,10 +174,10 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
             {/* Submit */}
             <Button
               onClick={handleCustomizeOrder}
-              className="w-full h-13 rounded-2xl font-black text-sm mt-6 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white shadow-[0_6px_30px_hsl(142_70%_45%/0.5)]"
+              className="w-full h-13 rounded-2xl font-black text-sm mt-6 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <Send size={16} className="mr-2" />
-              Order Now on WhatsApp
+              Continue to order
             </Button>
 
             <div className="flex items-center gap-3 my-4">
@@ -236,12 +187,10 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
             </div>
 
             <a
-              href={`https://wa.me/923124027080?text=${encodeURIComponent(`Hi! I want to customize "${product.name}" but have too many options. Can we discuss?`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:Supportgenz@gmail.com"
               className="block text-center text-sm text-primary hover:underline font-medium mb-2"
             >
-              Too many options? Let's discuss directly →
+              Too many options? Email Supportgenz@gmail.com →
             </a>
 
             <button
