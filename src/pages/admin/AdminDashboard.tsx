@@ -7,7 +7,6 @@ import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminOverview from "@/components/admin/AdminOverview";
 import AdminProducts from "@/components/admin/AdminProducts";
 import AdminCategories from "@/components/admin/AdminCategories";
-import AdminImport from "@/components/admin/AdminImport";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminOrders from "@/components/admin/AdminOrders";
 
@@ -50,7 +49,6 @@ const AdminDashboard = () => {
           {activeSection === "orders" && <AdminOrders />}
           {activeSection === "products" && <AdminProducts products={products} onRefresh={refresh} />}
           {activeSection === "categories" && <AdminCategories products={products} />}
-          {activeSection === "import" && <AdminImport onRefresh={refresh} />}
           {activeSection === "settings" && <AdminSettings />}
         </div>
       </main>

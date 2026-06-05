@@ -858,8 +858,6 @@ const MediaUploadForm = ({
         </div>
       </div>
 
-      <Input placeholder="Markaz URL (optional)" value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} className="text-xs" />
-
       <label className="flex items-center gap-2 text-sm cursor-pointer">
         <Checkbox checked={form.is_new} onCheckedChange={(v) => setForm({ ...form, is_new: !!v })} />
         Mark as New Arrival
