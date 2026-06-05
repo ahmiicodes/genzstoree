@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 interface Review {
   id: string;
@@ -43,6 +45,8 @@ const StarRating = ({ rating, onRate, interactive = false, size = "w-4 h-4" }: {
 
 const ProductReviews = ({ productId }: ProductReviewsProps) => {
   const { toast } = useToast();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -77,6 +81,11 @@ const ProductReviews = ({ productId }: ProductReviewsProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!comment.trim()) return;
+    if (!user) {
+      toast({ title: "Please sign in", description: "You need an account to post a review." });
+      navigate("/login");
+      return;
+    }
     setSubmitting(true);
 
     const { error } = await supabase.from("reviews").insert({
@@ -84,6 +93,7 @@ const ProductReviews = ({ productId }: ProductReviewsProps) => {
       reviewer_name: name.trim() || "Anonymous",
       rating,
       comment: comment.trim(),
+      user_id: user.id,
     } as any);
 
     if (error) {
