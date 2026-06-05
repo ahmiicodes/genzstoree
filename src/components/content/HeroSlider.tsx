@@ -25,7 +25,7 @@ const slides = [
   {
     image: heroSlide3,
     title: "Tech & Gadgets",
-    subtitle: "Unbeatable prices on electronics — Cash on Delivery!",
+    subtitle: "Unbeatable prices on electronics — Secure global checkout!",
     badge: "⚡ FLASH DEALS",
     link: "/category/electronics",
     cta: "Grab Now",

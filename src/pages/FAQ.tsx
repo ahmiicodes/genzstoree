@@ -12,11 +12,11 @@ const faqs = [
   },
   {
     question: "What payment methods do you accept?",
-    answer: "We accept Cash on Delivery (COD) across all of Pakistan. Online bank transfers and JazzCash/EasyPaisa payments are also available at checkout.",
+    answer: "We accept Secure global checkout (COD) across all of. Online bank transfers and JazzCash/EasyPaisa payments are also available at checkout.",
   },
   {
     question: "How long does delivery take?",
-    answer: "Orders are typically delivered within 3-5 business days across Pakistan. Major cities like Karachi, Lahore, and Islamabad may receive orders within 2-3 days.",
+    answer: "Orders are typically delivered within 3-5 business days across. Major cities like Karachi, Lahore, and Islamabad may receive orders within 2-3 days.",
   },
   {
     question: "What is your return policy?",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: "Do you deliver internationally?",
-    answer: "Currently, we only deliver within Pakistan. We are working on expanding our delivery services to international destinations soon.",
+    answer: "Currently, we only deliver within. We are working on expanding our delivery services to international destinations soon.",
   },
   {
     question: "How do I contact customer support?",
@@ -54,9 +54,9 @@ const FAQ = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="FAQ — Frequently Asked Questions | Gen Z Store Pakistan"
-        description="Find answers to common questions about Gen Z Store Pakistan. Learn about Cash on Delivery, shipping, returns, order tracking, payment methods and more. Shop with confidence!"
-        keywords="Gen Z Store FAQ, online shopping questions Pakistan, cash on delivery FAQ, shipping Pakistan, return policy Pakistan, order tracking Pakistan, Gen Z Store help"
+        title="FAQ — Frequently Asked Questions | Gen Z Store"
+        description="Find answers to common questions about Gen Z Store. Learn about Secure global checkout, shipping, returns, order tracking, payment methods and more. Shop with confidence!"
+        keywords="Gen Z Store FAQ, online shopping questions, cash on delivery FAQ, shipping, return policy, order tracking, Gen Z Store help"
         canonical="/faq"
         jsonLd={{
           "@context": "https://schema.org",

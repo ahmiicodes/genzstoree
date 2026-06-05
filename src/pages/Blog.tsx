@@ -38,7 +38,7 @@ const Blog = () => {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "Gen Z Store Blog",
-    "description": "Fashion trends, shopping guides, and product reviews for online shopping in Pakistan.",
+    "description": "Fashion trends, shopping guides, and product reviews for online shopping in.",
     "url": "https://www.genzstoree.site/blog",
     "publisher": {
       "@type": "Organization",
@@ -50,9 +50,9 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Blog — Fashion Trends, Shopping Guides & Tips | Gen Z Store Pakistan"
-        description="Read the latest fashion trends, trending collection guides, perfume reviews, and online shopping tips in Pakistan. Expert advice from Gen Z Store blog."
-        keywords="Gen Z Store blog, fashion trends Pakistan, trending collection guide, online shopping tips Pakistan, perfume reviews Pakistan, shopping guide Pakistan"
+        title="Blog — Fashion Trends, Shopping Guides & Tips | Gen Z Store"
+        description="Read the latest fashion trends, trending collection guides, perfume reviews, and online shopping tips in. Expert advice from Gen Z Store blog."
+        keywords="Gen Z Store blog, fashion trends, trending collection guide, online shopping tips, perfume reviews, shopping guide"
         canonical="/blog"
         jsonLd={blogJsonLd}
       />
@@ -66,7 +66,7 @@ const Blog = () => {
               Gen Z Store Blog
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Fashion trends, shopping guides, and expert tips for online shopping in Pakistan
+              Fashion trends, shopping guides, and expert tips for online shopping in
             </p>
           </div>
 

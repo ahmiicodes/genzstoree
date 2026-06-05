@@ -3,10 +3,10 @@ import { Truck, ShieldCheck, CreditCard, Headphones, RotateCcw, MapPin } from "l
 
 const trustFeatures = [
   { icon: Truck, title: "Free Shipping", desc: "On orders over Rs. 3,000" },
-  { icon: CreditCard, title: "Cash on Delivery", desc: "Pay when you receive" },
+  { icon: CreditCard, title: "Secure global checkout", desc: "Pay when you receive" },
   { icon: RotateCcw, title: "7-Day Returns", desc: "Easy return policy" },
   { icon: ShieldCheck, title: "100% Authentic", desc: "Genuine products only" },
-  { icon: MapPin, title: "All Pakistan", desc: "Delivering nationwide" },
+  { icon: MapPin, title: "All", desc: "Delivering nationwide" },
   { icon: Headphones, title: "24/7 Support", desc: "WhatsApp & email" },
 ];
 

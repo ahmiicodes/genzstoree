@@ -331,7 +331,7 @@ const DigitalGiftDetail = () => {
                 <h3 className="text-sm font-bold text-foreground mb-1">Custom Order</h3>
                 <p className="text-xs text-muted-foreground mb-3">Want something unique? Get a completely customized website tailored to your specific needs.</p>
                 <a
-                  href="https://wa.me/923124027080?text=Hi!%20I%20want%20a%20custom%20website%20template"
+                  href="mailto:Supportgenz@gmail.com?subject=Custom%20website%20template"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-colors"
@@ -344,7 +344,7 @@ const DigitalGiftDetail = () => {
               <div className="text-center p-4 rounded-xl bg-muted/30 border border-border/40">
                 <p className="text-xs font-semibold text-foreground">Need Help?</p>
                 <p className="text-xs text-muted-foreground mt-0.5">Chat with us anytime for customization requests or questions.</p>
-                <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-primary mt-2 hover:underline">
+                <a href="mailto:Supportgenz@gmail.com" className="inline-flex items-center gap-1 text-xs font-bold text-primary mt-2 hover:underline">
                   💬 Chat on WhatsApp
                 </a>
               </div>

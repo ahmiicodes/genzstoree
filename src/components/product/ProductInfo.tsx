@@ -36,7 +36,7 @@ const ProductInfo = () => {
   const productDescription = product?.description || "High quality product available at Gen Z Store.";
   const originalPrice = product?.original_price ? formatPrice(product.original_price) : null;
   const discountPercent = product?.discount_percent;
-  const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details. I'll pay Cash on Delivery.`);
+  const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details. I'll pay Secure global checkout.`);
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -158,8 +158,8 @@ const ProductInfo = () => {
       {product?.category !== "Digital Gifts" && (
         <div className="grid grid-cols-2 gap-2.5">
           {[
-            { icon: Truck, title: "3-5 Days Delivery", sub: "All over Pakistan" },
-            { icon: ShieldCheck, title: "Cash on Delivery", sub: "No advance payment" },
+            { icon: Truck, title: "3-5 Days Delivery", sub: "All over" },
+            { icon: ShieldCheck, title: "Secure global checkout", sub: "No advance payment" },
             { icon: RotateCcw, title: "7-Day Returns", sub: "Easy exchange" },
             { icon: ShieldCheck, title: "100% Original", sub: "Quality guaranteed" },
           ].map(({ icon: Icon, title, sub }) => (

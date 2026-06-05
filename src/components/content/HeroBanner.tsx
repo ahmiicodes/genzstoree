@@ -42,13 +42,13 @@ const HeroBanner = () => {
           </div>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.08] mb-5 animate-fade-in opacity-0 stagger-2">
-            Pakistan's Best
+           's Best
             <br />
             <span className="gradient-text">Deals & Styles</span>
           </h1>
 
           <p className="text-foreground/60 text-sm md:text-base font-light max-w-lg mb-8 leading-relaxed animate-fade-in opacity-0 stagger-3">
-            Fashion, beauty, electronics & more — curated deals delivered to your doorstep with Cash on Delivery.
+            Fashion, beauty, electronics & more — curated deals delivered to your doorstep with Secure global checkout.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 animate-fade-in opacity-0 stagger-4">

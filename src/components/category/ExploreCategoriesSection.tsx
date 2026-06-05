@@ -28,7 +28,7 @@ const ExploreCategoriesSection = ({ currentCategory }: ExploreCategoriesSectionP
     <section className="px-4 md:px-8 lg:px-12 py-10 border-t border-border/50">
       <h2 className="text-lg font-bold text-foreground mb-1">Explore More Categories</h2>
       <p className="text-sm text-muted-foreground mb-6">
-        Discover trending products across all categories at Gen Z Store Pakistan
+        Discover trending products across all categories at Gen Z Store
       </p>
       <div className="flex flex-wrap gap-2">
         {filteredCategories.map((cat) => (

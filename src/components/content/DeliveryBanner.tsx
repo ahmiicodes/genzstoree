@@ -8,7 +8,7 @@ const cities = [
 
 const DeliveryBanner = () => {
   return (
-    <section className="py-10 px-6" aria-label="Delivery across Pakistan">
+    <section className="py-10 px-6" aria-label="Delivery across">
       <div className="container mx-auto">
         <div className="rounded-2xl border border-border/50 bg-card p-6 md:p-8">
           <div className="flex items-center gap-3 mb-4">
@@ -16,8 +16,8 @@ const DeliveryBanner = () => {
               <Truck className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-foreground">We Deliver Across Pakistan 🇵🇰</h2>
-              <p className="text-xs text-muted-foreground">Cash on Delivery available in all major cities</p>
+              <h2 className="text-lg font-bold text-foreground">We Deliver Across 🇵🇰</h2>
+              <p className="text-xs text-muted-foreground">Secure global checkout available in all major cities</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">

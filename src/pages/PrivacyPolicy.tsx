@@ -54,7 +54,7 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">How We Use Your Information</h2>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                <li>Processing and fulfilling your Cash on Delivery orders</li>
+                <li>Processing and fulfilling your Secure global checkout orders</li>
                 <li>Sending order confirmations and shipping updates via WhatsApp</li>
                 <li>Providing customer support and responding to inquiries</li>
                 <li>Improving our website and product offerings</li>
@@ -69,7 +69,7 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Courier partners (TCS, Leopards, M&P) for order delivery</li>
-                <li>When required by Pakistani law or authorities</li>
+                <li>When required byi law or authorities</li>
               </ul>
             </section>
 

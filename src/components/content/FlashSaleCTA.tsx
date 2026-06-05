@@ -76,7 +76,7 @@ const FlashSaleCTA = () => {
               <br />Your Perfect Deal! 🔥
             </h2>
             <p className="text-primary-foreground/80 text-sm md:text-base max-w-lg mx-auto mb-8">
-              Thousands of happy customers across Pakistan. Cash on Delivery. Free shipping on orders over Rs. 3,000.
+              Thousands of happy customers across. Secure global checkout. Free shipping on orders over Rs. 3,000.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -101,7 +101,7 @@ const FlashSaleCTA = () => {
             <div className="flex items-center justify-center gap-4 mt-6 text-primary-foreground/60 text-xs">
               <span>🚚 Free Shipping</span>
               <span>•</span>
-              <span>💵 Cash on Delivery</span>
+              <span>💵 Secure global checkout</span>
               <span>•</span>
               <span>🔄 7-Day Returns</span>
             </div>
