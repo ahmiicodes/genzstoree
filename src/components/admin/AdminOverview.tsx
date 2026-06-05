@@ -15,6 +15,10 @@ interface Order {
   customer_name: string | null;
   status: string;
   created_at: string;
+  total?: number | null;
+  customer_email?: string | null;
+  order_number?: string | null;
+  country?: string | null;
 }
 
 const CHART_COLORS = [
@@ -38,14 +42,18 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
     return m;
   }, [products]);
 
-  const totalRevenue = useMemo(() => {
-    return orders
-      .filter(o => o.status === "delivered")
-      .reduce((sum, o) => {
-        const n = parseInt(o.product_price.replace(/[^0-9]/g, "")) || 0;
-        return sum + n;
-      }, 0);
-  }, [orders]);
+  const orderAmount = (o: Order) =>
+    typeof o.total === "number" && o.total > 0
+      ? o.total
+      : parseFloat((o.product_price || "").replace(/[^0-9.]/g, "")) || 0;
+
+  const fmtUSD = (n: number) =>
+    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
+
+  const totalRevenue = useMemo(
+    () => orders.filter(o => o.status === "delivered").reduce((s, o) => s + orderAmount(o), 0),
+    [orders]
+  );
 
   const pendingOrders = orders.filter(o => o.status === "pending").length;
   const confirmedOrders = orders.filter(o => o.status === "confirmed").length;
@@ -59,7 +67,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
       d.setDate(d.getDate() - i);
       const key = d.toISOString().slice(0, 10);
       const dayOrders = orders.filter(o => o.created_at.slice(0, 10) === key);
-      const rev = dayOrders.reduce((s, o) => s + (parseInt(o.product_price.replace(/[^0-9]/g, "")) || 0), 0);
+      const rev = dayOrders.reduce((s, o) => s + orderAmount(o), 0);
       days.push({ date: d.toLocaleDateString("en", { weekday: "short" }), revenue: rev, orders: dayOrders.length });
     }
     return days;
@@ -83,7 +91,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
     orders.forEach(o => {
       const existing = m.get(o.product_name) || { name: o.product_name, count: 0, revenue: 0 };
       existing.count++;
-      existing.revenue += parseInt(o.product_price.replace(/[^0-9]/g, "")) || 0;
+      existing.revenue += orderAmount(o);
       m.set(o.product_name, existing);
     });
     return [...m.values()].sort((a, b) => b.count - a.count).slice(0, 5);
@@ -92,7 +100,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
   const stats = [
     { label: "Total Products", value: products.length, icon: Package, color: "text-gold", bg: "bg-gold/10" },
     { label: "Total Orders", value: orders.length, icon: ShoppingCart, color: "text-blue-400", bg: "bg-blue-400/10" },
-    { label: "Revenue", value: `Rs. ${totalRevenue.toLocaleString()}`, icon: DollarSign, color: "text-green-400", bg: "bg-green-400/10" },
+    { label: "Revenue", value: fmtUSD(totalRevenue), icon: DollarSign, color: "text-green-400", bg: "bg-green-400/10" },
     { label: "Pending", value: pendingOrders, icon: Users, color: "text-orange-400", bg: "bg-orange-400/10" },
     { label: "Categories", value: cats.size, icon: Tag, color: "text-purple-400", bg: "bg-purple-400/10" },
   ];
@@ -251,7 +259,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
                   <span className="text-xs font-bold text-gold w-5">{i + 1}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-foreground truncate">{p.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{p.count} orders · Rs. {p.revenue.toLocaleString()}</p>
+                    <p className="text-[10px] text-muted-foreground">{p.count} orders · {fmtUSD(p.revenue)}</p>
                   </div>
                 </div>
               ))}
@@ -274,7 +282,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
                   <p className="text-[10px] text-muted-foreground">{o.customer_name || "Unknown"} · {new Date(o.created_at).toLocaleDateString()}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-foreground">{o.product_price}</span>
+                  <span className="text-sm font-medium text-foreground">{fmtUSD(orderAmount(o))}</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
                     o.status === "delivered" ? "bg-green-400/10 text-green-400" :
                     o.status === "confirmed" ? "bg-blue-400/10 text-blue-400" :
@@ -288,7 +296,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground text-center py-8">No orders yet. Orders placed via WhatsApp will appear here.</p>
+          <p className="text-sm text-muted-foreground text-center py-8">No orders yet. New orders placed at checkout will appear here.</p>
         )}
       </div>
     </div>
