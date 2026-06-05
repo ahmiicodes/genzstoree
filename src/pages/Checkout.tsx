@@ -108,7 +108,7 @@ const Checkout = () => {
       quantity: it.quantity,
       line_total: (Number(String(it.price).replace(/[^0-9.]/g,"")) || 0) * it.quantity,
     }));
-    await (supabase.from("order_items") as any).insert(lineItems);
+    await ((supabase as any).from("order_items")).insert(lineItems);
 
     clearCart();
     setDone({ orderNumber: order.order_number || order.id.slice(0,8) });
