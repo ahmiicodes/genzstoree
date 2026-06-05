@@ -1,40 +1,12 @@
-# Gen Z Store — Pakistan's #1 Online Shopping Store
-# https://www.genzstoree.site
-
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 2
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
+# Gen Z Store — Global Online Marketplace
 User-agent: *
 Allow: /
+
 Disallow: /admin
-Disallow: /admin/dashboard
+Disallow: /account
 Disallow: /checkout
+Disallow: /order
+Disallow: /reset-password
+Disallow: /forgot-password
 
-# Sitemaps
 Sitemap: https://www.genzstoree.site/sitemap.xml
-
-# Host
-Host: https://www.genzstoree.site
