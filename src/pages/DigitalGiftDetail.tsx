@@ -4,7 +4,6 @@ import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -414,7 +413,6 @@ const DigitalGiftDetail = () => {
       </main>
 
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 };
