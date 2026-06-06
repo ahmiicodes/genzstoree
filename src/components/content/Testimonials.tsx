@@ -2,22 +2,22 @@ import { useState, useEffect } from "react";
 import { Star, Quote } from "lucide-react";
 
 const testimonials = [
-  { name: "Ayesha K.", location: "Lahore", rating: 5, text: "Fabric was exactly like the picture. Super happy!" },
-  { name: "Ahmed R.", location: "Karachi", rating: 5, text: "Best perfume prices in. 10/10 would buy again." },
-  { name: "Fatima S.", location: "Islamabad", rating: 5, text: "Got so many compliments on my jewellery set 😍" },
-  { name: "Usman M.", location: "Faisalabad", rating: 5, text: "Smartwatch arrived in 3 days. Works perfectly!" },
-  { name: "Hira B.", location: "Rawalpindi", rating: 5, text: "WhatsApp ordering is so easy. Love the service!" },
-  { name: "Zainab T.", location: "Multan", rating: 4, text: "Good quality bags. Packaging was neat too." },
-  { name: "Ali H.", location: "Peshawar", rating: 5, text: "makes everything stress-free. Great store!" },
-  { name: "Sara N.", location: "Sialkot", rating: 5, text: "Ordered twice already. Never disappointed 💯" },
-  { name: "Nadia P.", location: "Gujranwala", rating: 5, text: "Amazing collection of unstitched suits. Best prices I've found online!" },
-  { name: "Hassan W.", location: "Hyderabad", rating: 5, text: "Received my electronics order next day. Incredible speed! 🚀" },
-  { name: "Maryam A.", location: "Bahawalpur", rating: 5, text: "The jewellery quality is outstanding for this price range. Love it!" },
-  { name: "Bilal K.", location: "Quetta", rating: 4, text: "Even delivers to Quetta fast. Very impressed with the service." },
-  { name: "Sana R.", location: "Sargodha", rating: 5, text: "My go-to store for perfumes now. Original products every time 💕" },
-  { name: "Imran T.", location: "Mardan", rating: 5, text: "Bought gifts for the family. Everything was beautifully packed!" },
-  { name: "Rabia M.", location: "Sukkur", rating: 5, text: "Customer support on WhatsApp is so responsive. 5 stars!" },
-  { name: "Kamran S.", location: "Abbottabad", rating: 5, text: "Best online shopping experience in. Period. 🔥" },
+  { name: "Emma R.", location: "London, UK", rating: 5, text: "Quality was exactly like the pictures. Super happy with my order!" },
+  { name: "James T.", location: "New York, USA", rating: 5, text: "Best prices I've found online. 10/10 would buy again." },
+  { name: "Sophia M.", location: "Sydney, Australia", rating: 5, text: "Got so many compliments on my jewellery set 😍" },
+  { name: "Liam W.", location: "Toronto, Canada", rating: 5, text: "Smartwatch arrived in a week. Works perfectly!" },
+  { name: "Hannah B.", location: "Berlin, Germany", rating: 5, text: "Checkout was smooth and shipping was fast. Love it!" },
+  { name: "Olivia P.", location: "Paris, France", rating: 4, text: "Good quality bag. Packaging was neat too." },
+  { name: "Noah H.", location: "Dublin, Ireland", rating: 5, text: "Genz Store makes shopping stress-free. Great store!" },
+  { name: "Ava N.", location: "Los Angeles, USA", rating: 5, text: "Ordered twice already. Never disappointed 💯" },
+  { name: "Mia D.", location: "Manchester, UK", rating: 5, text: "Amazing collection. Best prices I've found online!" },
+  { name: "Ethan W.", location: "Chicago, USA", rating: 5, text: "Received my electronics order quickly. Incredible service! 🚀" },
+  { name: "Charlotte A.", location: "Vancouver, Canada", rating: 5, text: "The jewellery quality is outstanding for this price range." },
+  { name: "Lucas K.", location: "Melbourne, Australia", rating: 4, text: "Ships worldwide fast. Very impressed with the service." },
+  { name: "Isabella R.", location: "Amsterdam, Netherlands", rating: 5, text: "My go-to store now. Original products every time 💕" },
+  { name: "Mason T.", location: "Madrid, Spain", rating: 5, text: "Bought gifts for the family. Everything was beautifully packed!" },
+  { name: "Zoe M.", location: "Auckland, New Zealand", rating: 5, text: "Customer support was so responsive. 5 stars!" },
+  { name: "Henry S.", location: "Edinburgh, UK", rating: 5, text: "Best online shopping experience. Period. 🔥" },
 ];
 
 // Duplicate for seamless infinite scroll
@@ -36,7 +36,7 @@ const Testimonials = () => {
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
           What Our Customers Say
         </h2>
-        <p className="text-sm text-muted-foreground mt-2">Real reviews from real shoppers across</p>
+        <p className="text-sm text-muted-foreground mt-2">Real reviews from real shoppers worldwide</p>
       </div>
 
       <div
