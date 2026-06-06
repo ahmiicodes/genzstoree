@@ -49,19 +49,19 @@ export interface ProductReviewStats {
 }
 
 export const categories = [
-  "Trending Collection",
-  "Women's Unstitched",
-  "Women's Stitched",
-  "Men's Clothing",
-  "Kids & Baby",
-  "Perfumes",
-  "Jewellery",
-  "Home & Gifts",
-  "Digital Gifts",
+  "Trending Now",
+  "Fashion & Apparel",
+  "Pet Food & Supplies",
+  "Beauty & Skincare",
+  "Home & Kitchen",
   "Electronics",
-  "Beauty & Health",
-  "Mobile Accessories",
-  "Bags & Clutches",
+  "Tech Gadgets",
+  "Fitness & Outdoors",
+  "Health & Wellness",
+  "Toys & Games",
+  "Bags & Accessories",
+  "Jewellery & Watches",
+  "Digital Gifts",
 ];
 
 const mapRow = (d: any): Product => ({

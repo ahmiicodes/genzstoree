@@ -1,8 +1,6 @@
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import HeroSlider from "../components/content/HeroSlider";
-
-import TrustBadges from "../components/content/TrustBadges";
 import FeaturedProducts from "../components/content/FeaturedProducts";
 
 import BestSellers from "../components/content/BestSellers";
@@ -59,11 +57,6 @@ const Index = () => {
 
       <main>
         <HeroSlider />
-
-
-        <RevealOnScroll>
-          <TrustBadges />
-        </RevealOnScroll>
 
         <RevealOnScroll>
           <FeaturedProducts />
