@@ -150,7 +150,7 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
               {/* Image Count */}
               <div>
                 <Label className="text-sm text-foreground/80 flex items-center gap-2">
-                  🖼️ Images <span className="text-xs text-muted-foreground">(send on WhatsApp)</span>
+                  🖼️ Images <span className="text-xs text-muted-foreground">(send via email)</span>
                 </Label>
                 <p className="text-xs text-muted-foreground mt-1 mb-2">Select how many images you'll send (max 8)</p>
                 <div className="flex gap-2">

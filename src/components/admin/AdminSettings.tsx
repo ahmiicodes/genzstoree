@@ -13,12 +13,12 @@ const AdminSettings = () => {
       ],
     },
     {
-      title: "WhatsApp & Orders",
+      title: "email & Orders",
       icon: MessageCircle,
       items: [
-        { label: "WhatsApp Number", value: "+92 312 4027080" },
+        { label: "email Number", value: "Supportgenz@gmail.com" },
         { label: "Payment Method", value: "Cash on Delivery (COD)" },
-        { label: "Order Confirmation", value: "Via WhatsApp" },
+        { label: "Order Confirmation", value: "Via email" },
       ],
     },
     {

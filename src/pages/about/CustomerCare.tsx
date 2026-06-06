@@ -27,8 +27,8 @@ const CustomerCare = () => {
         <ContentSection title="Contact Us">
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">WhatsApp</h3>
-              <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">+92 312 4027080</a>
+              <h3 className="text-lg font-light text-foreground">email</h3>
+              <a href="mailto:Supportgenz@gmail.com" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Supportgenz@gmail.com</a>
               <p className="text-sm text-muted-foreground">Mon–Sat: 10AM – 8PM (PKT)<br />Response within minutes</p>
             </div>
             <div className="space-y-4">
@@ -37,8 +37,8 @@ const CustomerCare = () => {
               <p className="text-sm text-muted-foreground">Response within 24 hours</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">Order via WhatsApp</h3>
-              <a href="https://wa.me/923124027080" target="_blank" rel="noopener noreferrer">
+              <h3 className="text-lg font-light text-foreground">Order via email</h3>
+              <a href="mailto:Supportgenz@gmail.com" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" className="rounded-none">
                   Chat Now
                 </Button>
@@ -55,7 +55,7 @@ const CustomerCare = () => {
                 How does Secure global checkout (COD) work?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Simply place your order via WhatsApp. We'll confirm your order and ship it to your address. You pay the delivery person in cash when you receive your package. No upfront payment or credit card required.
+                Simply place your order via email. We'll confirm your order and ship it to your address. You pay the delivery person in cash when you receive your package. No upfront payment or credit card required.
               </AccordionContent>
             </AccordionItem>
 
@@ -73,7 +73,7 @@ const CustomerCare = () => {
                 What is your return policy?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We offer a 7-day return/exchange policy. If you receive a damaged or wrong product, contact us on WhatsApp immediately with photos. We'll arrange a replacement or refund. Items must be unused and in original packaging.
+                We offer a 7-day return/exchange policy. If you receive a damaged or wrong product, contact us on email immediately with photos. We'll arrange a replacement or refund. Items must be unused and in original packaging.
               </AccordionContent>
             </AccordionItem>
 
@@ -82,7 +82,7 @@ const CustomerCare = () => {
                 How do I place an order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Browse our products, click the "Order on WhatsApp" button on any product page, and send us a message. Share your name, address, and phone number, and we'll confirm your order instantly.
+                Browse our products, click the "Order on email" button on any product page, and send us a message. Share your name, address, and phone number, and we'll confirm your order instantly.
               </AccordionContent>
             </AccordionItem>
 
@@ -91,7 +91,7 @@ const CustomerCare = () => {
                 Can I track my order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Yes! Once your order is shipped, we'll share a tracking number and courier details on WhatsApp. You can track your parcel in real-time through the courier's website.
+                Yes! Once your order is shipped, we'll share a tracking number and courier details on email. You can track your parcel in real-time through the courier's website.
               </AccordionContent>
             </AccordionItem>
 

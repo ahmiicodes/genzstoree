@@ -32,9 +32,7 @@ const LargeHero = () => {
             </p>
             <div className="flex gap-4 animate-fade-in opacity-0 stagger-4">
               <a
-                href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20place%20an%20order."
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/category/shop"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold tracking-wider uppercase hover:bg-primary/90 transition-all duration-500 rounded-xl shadow-[0_4px_20px_hsl(var(--primary)/0.4)]"
               >
                 Shop Now

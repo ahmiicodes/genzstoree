@@ -29,14 +29,12 @@ const ProductInfo = () => {
     }
   }, [productId]);
 
-  const whatsappNumber = "923124027080";
   const productName = product?.name || "Product";
   const productPrice = formatPrice(product?.price) || "";
   const productCategory = product?.category || "Shop";
   const productDescription = product?.description || "High quality product available at Gen Z Store.";
   const originalPrice = product?.original_price ? formatPrice(product.original_price) : null;
   const discountPercent = product?.discount_percent;
-  const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${productName}\nPrice: ${productPrice}\n\nPlease share delivery details. I'll pay Secure global checkout.`);
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -207,12 +205,8 @@ const ProductInfo = () => {
         </Button>
 
         <p className="text-xs text-center text-muted-foreground">
-          💬 Order on WhatsApp or add to cart • Pay when your order arrives 🇵🇰
+          🛒 Add to bag and check out securely • Worldwide shipping 🌍
         </p>
-
-        <div className="text-center px-3 py-2 rounded-lg bg-primary/5 border border-primary/10">
-          <p className="text-xs font-medium text-primary">🚚 Free delivery on orders above Rs. 3,000</p>
-        </div>
       </div>
 
       {/* Accordion description/details/delivery */}

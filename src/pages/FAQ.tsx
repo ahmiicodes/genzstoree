@@ -8,7 +8,7 @@ import RevealOnScroll from "../components/RevealOnScroll";
 const faqs = [
   {
     question: "How can I place an order?",
-    answer: "You can place an order directly through our website by adding items to your cart and proceeding to checkout. You can also order via WhatsApp by clicking the WhatsApp button on any product page.",
+    answer: "You can place an order directly through our website by adding items to your cart and proceeding to checkout. You can also order via email by clicking the email button on any product page.",
   },
   {
     question: "What payment methods do you accept?",
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: "Can I track my order?",
-    answer: "Yes, once your order is dispatched, you'll receive a tracking number via SMS and WhatsApp. You can use it to track your delivery in real-time.",
+    answer: "Yes, once your order is dispatched, you'll receive a tracking number via email. You can use it to track your delivery in real-time.",
   },
   {
     question: "Do you deliver internationally?",
@@ -40,11 +40,11 @@ const faqs = [
   },
   {
     question: "How do I contact customer support?",
-    answer: "You can reach us via WhatsApp at +92 300 0000000, email at support@genzstore.pk, or through the Customer Care page on our website. We're available 24/7.",
+    answer: "You can reach us via email at Supportgenz@gmail.com, email at Supportgenz@gmail.com, or through the Customer Care page on our website. We're available 24/7.",
   },
   {
     question: "Can I cancel my order?",
-    answer: "Yes, you can cancel your order before it's dispatched by contacting us on WhatsApp or through our Customer Care page. Once dispatched, cancellation is not possible but you can use our return policy.",
+    answer: "Yes, you can cancel your order before it's dispatched by contacting us on email or through our Customer Care page. Once dispatched, cancellation is not possible but you can use our return policy.",
   },
 ];
 
@@ -126,12 +126,12 @@ const FAQ = () => {
               <h3 className="text-lg font-bold text-foreground mb-2">Still have questions?</h3>
               <p className="text-muted-foreground text-sm mb-4">Our team is here to help you 24/7</p>
               <a
-                href="https://wa.me/923124027080?text=Hi!%20I%20have%20a%20question."
+                href="mailto:Supportgenz@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm"
               >
-                💬 Chat on WhatsApp
+                💬 Chat on email
               </a>
             </div>
           </RevealOnScroll>

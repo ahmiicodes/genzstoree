@@ -3,9 +3,9 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 
 const EditorialSection = () => {
   const features = [
-    "Secure global checkout available all over",
-    "Order easily via WhatsApp",
-    "Delivery across all major cities",
+    "Secure card checkout worldwide",
+    "Fast email order confirmations",
+    "Worldwide shipping with tracking",
     "Best prices guaranteed",
   ];
 
@@ -23,7 +23,7 @@ const EditorialSection = () => {
             <span className="gradient-text">Premium Shop</span>
           </h2>
           <p className="text-foreground/60 text-sm font-light leading-relaxed">
-            Gen Z Store brings you the most trending products from across's top marketplaces. Browse, pick your favorites, and order via WhatsApp. We handle the rest!
+            Gen Z Store curates the most trending products from across the globe. Browse, add to bag, check out securely — we ship worldwide.
           </p>
           <div className="space-y-3 text-sm text-foreground/70">
             {features.map((item, i) => (
@@ -34,12 +34,10 @@ const EditorialSection = () => {
             ))}
           </div>
           <a
-            href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20know%20more%20about%20Gen%20Z%20Store."
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:Supportgenz@gmail.com"
             className="btn-gradient inline-flex items-center gap-2 text-sm tracking-wider uppercase hover:gap-3"
           >
-            <span>Chat with us</span>
+            <span>Contact us</span>
             <ArrowRight size={14} />
           </a>
         </div>

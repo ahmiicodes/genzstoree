@@ -94,15 +94,15 @@ const ProductDescription = () => {
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">💳</span>
-            Cash on Delivery (COD) available
+            Secure card checkout (Visa, Mastercard, Apple/Google Pay)
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">🔄</span>
             Easy returns within 7 days
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
-            <span className="text-lg mt-0">💬</span>
-            Order via WhatsApp for instant confirmation
+            <span className="text-lg mt-0">📧</span>
+            Email confirmation with tracking after checkout
           </p>
         </div>
       </AccordionItem>

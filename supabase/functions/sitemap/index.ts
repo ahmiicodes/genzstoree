@@ -11,18 +11,18 @@ const LOGO_URL = `${BASE_URL}/logo.png`;
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
   { path: "/category/shop", priority: "0.9", changefreq: "daily" },
-  { path: "/category/trending-collection", priority: "0.9", changefreq: "daily" },
-  { path: "/category/womens-unstitched", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/womens-stitched", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/mens-clothing", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/kids-baby", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/perfumes", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/jewellery", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/home-gifts", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/trending-now", priority: "0.9", changefreq: "daily" },
+  { path: "/category/fashion-apparel", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/pet-food-supplies", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/beauty-skincare", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/home-kitchen", priority: "0.8", changefreq: "weekly" },
   { path: "/category/electronics", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/beauty-health", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/mobile-accessories", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/bags-clutches", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/tech-gadgets", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/fitness-outdoors", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/health-wellness", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/toys-games", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/bags-accessories", priority: "0.8", changefreq: "weekly" },
+  { path: "/category/jewellery-watches", priority: "0.8", changefreq: "weekly" },
   { path: "/category/digital-gifts", priority: "0.8", changefreq: "weekly" },
   { path: "/blog", priority: "0.8", changefreq: "daily" },
   { path: "/about/our-story", priority: "0.5", changefreq: "monthly" },
@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
     <image:image>
       <image:loc>${LOGO_URL}</image:loc>
       <image:title>Gen Z Store Logo</image:title>
-      <image:caption>Gen Z Store - Online Shopping in Pakistan | Fashion, Electronics, Beauty &amp; More</image:caption>
+      <image:caption>Gen Z Store - Global Online Marketplace | Fashion, Electronics, Beauty &amp; More</image:caption>
     </image:image>
   </url>`;
 
@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
     <image:image>
       <image:loc>${escapeXml(product.image)}</image:loc>
       <image:title>${name}</image:title>
-      <image:caption>${name} - ${category} | Gen Z Store Pakistan</image:caption>
+      <image:caption>${name} - ${category} | Gen Z Store</image:caption>
     </image:image>`;
         }
 

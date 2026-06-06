@@ -76,7 +76,7 @@ const FlashSaleCTA = () => {
               <br />Your Perfect Deal! 🔥
             </h2>
             <p className="text-primary-foreground/80 text-sm md:text-base max-w-lg mx-auto mb-8">
-              Thousands of happy customers across. Secure global checkout. Free shipping on orders over Rs. 3,000.
+              Thousands of happy customers worldwide. Secure card checkout. Fast global shipping.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -88,20 +88,12 @@ const FlashSaleCTA = () => {
                 Shop the Sale Now
                 <ArrowRight size={14} />
               </Link>
-              <a
-                href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20place%20an%20order."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/40 text-primary-foreground font-bold rounded-xl hover:bg-white/10 transition-all duration-300 text-sm tracking-wider"
-              >
-                💬 WhatsApp Order
-              </a>
             </div>
 
             <div className="flex items-center justify-center gap-4 mt-6 text-primary-foreground/60 text-xs">
-              <span>🚚 Free Shipping</span>
+              <span>🌍 Worldwide Shipping</span>
               <span>•</span>
-              <span>💵 Secure global checkout</span>
+              <span>🔒 Secure Checkout</span>
               <span>•</span>
               <span>🔄 7-Day Returns</span>
             </div>

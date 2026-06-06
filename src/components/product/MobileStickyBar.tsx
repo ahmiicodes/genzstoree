@@ -19,9 +19,6 @@ const MobileStickyBar = () => {
 
   if (!product) return null;
 
-  const whatsappNumber = "923124027080";
-  const message = encodeURIComponent(`Hi! I'd like to order:\n\nProduct: ${product.name}\nPrice: ${formatPrice(product.price)}\n\nPlease share delivery details. I'll pay Cash on Delivery.`);
-
   const handleAddToCart = () => {
     addItem({
       id: product.id,

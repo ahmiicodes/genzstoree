@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
 
 const categories = [
-  { name: "Women's Unstitched", slug: "womens-unstitched", emoji: "👗" },
-  { name: "Women's Stitched", slug: "womens-stitched", emoji: "👘" },
-  { name: "Men's Clothing", slug: "mens-clothing", emoji: "👔" },
-  { name: "Perfumes", slug: "perfumes", emoji: "🧴" },
-  { name: "Jewellery", slug: "jewellery", emoji: "💎" },
+  { name: "Fashion & Apparel", slug: "fashion-apparel", emoji: "👕" },
+  { name: "Pet Food & Supplies", slug: "pet-food-supplies", emoji: "🐾" },
+  { name: "Beauty & Skincare", slug: "beauty-skincare", emoji: "✨" },
+  { name: "Home & Kitchen", slug: "home-kitchen", emoji: "🏠" },
   { name: "Electronics", slug: "electronics", emoji: "🎧" },
-  { name: "Beauty & Health", slug: "beauty-health", emoji: "✨" },
-  { name: "Mobile Accessories", slug: "mobile-accessories", emoji: "📱" },
-  { name: "Home & Gifts", slug: "home-gifts", emoji: "🏠" },
-  { name: "Bags & Clutches", slug: "bags-clutches", emoji: "👜" },
-  { name: "Kids & Baby", slug: "kids-baby", emoji: "🧸" },
+  { name: "Tech Gadgets", slug: "tech-gadgets", emoji: "📱" },
+  { name: "Fitness & Outdoors", slug: "fitness-outdoors", emoji: "🏋️" },
+  { name: "Health & Wellness", slug: "health-wellness", emoji: "💊" },
+  { name: "Toys & Games", slug: "toys-games", emoji: "🧸" },
+  { name: "Bags & Accessories", slug: "bags-accessories", emoji: "👜" },
+  { name: "Jewellery & Watches", slug: "jewellery-watches", emoji: "💎" },
   { name: "Digital Gifts", slug: "digital-gifts", emoji: "🎁" },
 ];
 

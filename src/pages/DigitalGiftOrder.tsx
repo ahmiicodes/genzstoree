@@ -177,7 +177,7 @@ const DigitalGiftOrder = () => {
                     </div>
                     <div className="flex gap-2">
                       <span className="text-purple-500 mt-0.5">✨</span>
-                      <p><span className="font-semibold text-foreground">Want changes? Fully customizable!</span> — Change colors, theme, photos, music or write a completely new letter. Extra cost depends on scope. Message us on WhatsApp!</p>
+                      <p><span className="font-semibold text-foreground">Want changes? Fully customizable!</span> — Change colors, theme, photos, music or write a completely new letter. Extra cost depends on scope. Message us on email!</p>
                     </div>
                     <div className="flex gap-2">
                       <span className="text-red-500 mt-0.5">🚫</span>

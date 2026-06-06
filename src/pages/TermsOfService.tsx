@@ -29,11 +29,11 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">How Ordering Works</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Gen Z Store operates as a curated marketplace. Orders are placed via WhatsApp. Here's how it works:
+                Gen Z Store operates as a curated marketplace. Orders are placed via email. Here's how it works:
               </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Browse products on our website</li>
-                <li>Click "Order on WhatsApp" to start a chat</li>
+                <li>Click "Order on email" to start a chat</li>
                 <li>Confirm your order details (product, quantity, delivery address)</li>
                 <li>We process and ship your order via trusted courier partners</li>
                 <li>Pay in cash when you receive your order (Secure global checkout)</li>
@@ -73,7 +73,7 @@ const TermsOfService = () => {
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Items must be unused and in original packaging</li>
                 <li>Opened perfumes and beauty products are non-returnable</li>
-                <li>Contact us on WhatsApp with photos of the issue</li>
+                <li>Contact us on email with photos of the issue</li>
                 <li>Refunds are processed within 3-5 business days after inspection</li>
               </ul>
             </section>
@@ -81,7 +81,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Order Cancellation</h2>
               <p className="text-muted-foreground leading-relaxed">
-                You can cancel your order before it is dispatched by contacting us on WhatsApp. Once an order has been shipped, it cannot be cancelled. You may use our return policy instead.
+                You can cancel your order before it is dispatched by contacting us on email. Once an order has been shipped, it cannot be cancelled. You may use our return policy instead.
               </p>
             </section>
 
@@ -105,7 +105,7 @@ const TermsOfService = () => {
                 If you have any questions about these Terms, please contact us:
               </p>
               <div className="mt-4 text-muted-foreground">
-                <p>WhatsApp: +92 312 4027080</p>
+                <p>email: Supportgenz@gmail.com</p>
                 <p>Email: Supportgenz@gmail.com</p>
               </div>
             </section>

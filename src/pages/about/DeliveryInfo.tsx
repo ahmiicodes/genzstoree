@@ -65,13 +65,13 @@ const DeliveryInfo = () => {
                 <div className="space-y-4">
                   <h3 className="text-lg font-light text-foreground">Order Confirmation</h3>
                   <p className="text-muted-foreground">
-                    After placing your order on WhatsApp, you'll receive a confirmation message with your order details, expected delivery date, and tracking information once shipped.
+                    After placing your order on email, you'll receive a confirmation message with your order details, expected delivery date, and tracking information once shipped.
                   </p>
                 </div>
                 <div className="space-y-4">
                   <h3 className="text-lg font-light text-foreground">Order Tracking</h3>
                   <p className="text-muted-foreground">
-                    Once your order is dispatched, we'll share a tracking number via WhatsApp. You can track your parcel in real-time through the courier's website or app.
+                    Once your order is dispatched, we'll share a tracking number via email. You can track your parcel in real-time through the courier's website or app.
                   </p>
                 </div>
               </div>
