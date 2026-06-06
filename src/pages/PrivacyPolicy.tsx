@@ -32,7 +32,7 @@ const PrivacyPolicy = () => {
                 <div>
                   <h3 className="text-xl font-light text-foreground mb-2">Personal Information</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    We may collect personal information that you provide when placing an order via WhatsApp, including:
+                    We may collect personal information that you provide when placing an order via email, including:
                   </p>
                   <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
                     <li>Full name and phone number</li>
@@ -55,10 +55,10 @@ const PrivacyPolicy = () => {
               <h2 className="text-2xl font-light text-foreground mb-4">How We Use Your Information</h2>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Processing and fulfilling your Secure global checkout orders</li>
-                <li>Sending order confirmations and shipping updates via WhatsApp</li>
+                <li>Sending order confirmations and shipping updates via email</li>
                 <li>Providing customer support and responding to inquiries</li>
                 <li>Improving our website and product offerings</li>
-                <li>Sending promotional messages (with your consent via WhatsApp)</li>
+                <li>Sending promotional messages (with your consent via email)</li>
               </ul>
             </section>
 
@@ -86,7 +86,7 @@ const PrivacyPolicy = () => {
                 If you have any questions about this Privacy Policy, please contact us:
               </p>
               <div className="mt-4 text-muted-foreground">
-                <p>WhatsApp: +92 312 4027080</p>
+                <p>email: Supportgenz@gmail.com</p>
                 <p>Email: Supportgenz@gmail.com</p>
               </div>
             </section>

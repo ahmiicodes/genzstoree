@@ -254,7 +254,7 @@ const DigitalGiftDetail = () => {
                     <span className="text-purple-500 mt-0.5 flex-shrink-0">✨</span>
                     <div>
                       <p className="text-sm font-semibold text-foreground">Want changes? Fully customizable!</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">Want to change colors, theme, photos, music, or write a completely new letter? <span className="font-semibold text-foreground">Everything is customizable.</span> The extra cost depends on the scope of work & effort needed. Just message us on WhatsApp!</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Want to change colors, theme, photos, music, or write a completely new letter? <span className="font-semibold text-foreground">Everything is customizable.</span> The extra cost depends on the scope of work & effort needed. Just message us on email!</p>
                     </div>
                   </div>
                   <div className="flex gap-3">
@@ -345,7 +345,7 @@ const DigitalGiftDetail = () => {
                 <p className="text-xs font-semibold text-foreground">Need Help?</p>
                 <p className="text-xs text-muted-foreground mt-0.5">Chat with us anytime for customization requests or questions.</p>
                 <a href="mailto:Supportgenz@gmail.com" className="inline-flex items-center gap-1 text-xs font-bold text-primary mt-2 hover:underline">
-                  💬 Chat on WhatsApp
+                  💬 Chat on email
                 </a>
               </div>
             </div>
