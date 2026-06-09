@@ -57,6 +57,7 @@ Deno.serve(async (req) => {
     const { data: products } = await supabase
       .from("products")
       .select("id, name, image, category, updated_at")
+      .eq("is_hidden", false)
       .order("updated_at", { ascending: false });
 
     // Fetch all blog posts
