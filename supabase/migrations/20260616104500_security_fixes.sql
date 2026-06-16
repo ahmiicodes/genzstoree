@@ -25,7 +25,7 @@ CREATE POLICY "Authenticated users can insert reviews"
   WITH CHECK (auth.uid() IS NOT NULL);
 
 -- 4) orders: explicit user INSERT + SELECT policies (admin ALL remains)
-DO \$\$
+DO $$
 BEGIN
   IF EXISTS (
     SELECT 1 FROM information_schema.columns
@@ -51,7 +51,7 @@ BEGIN
         OR public.has_role(auth.uid(), 'admin'::public.app_role)
       );
   END IF;
-END \$\$;
+END $$;
 
 -- 5) storage: remove broad list policy on product-media bucket.
 --    Public bucket files remain reachable via /object/public/<bucket>/<path>
