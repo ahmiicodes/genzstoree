@@ -23,6 +23,7 @@ import {
   categories, type Product,
 } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
+import { parseProductsCsv, downloadCsvTemplate, type ParseResult } from "@/lib/csvImport";
 
 const emptyForm = {
   name: "", category: "", price: "", original_price: "", discount_percent: "40",
@@ -53,6 +54,8 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCsv, setBulkCsv] = useState("");
   const [bulkLoading, setBulkLoading] = useState(false);
+  const [csvPreview, setCsvPreview] = useState<ParseResult | null>(null);
+  const csvFileInputRef = useRef<HTMLInputElement | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
   const [deleteAllConfirmText, setDeleteAllConfirmText] = useState("");
@@ -240,53 +243,41 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     if (!bulkCsv.trim()) return;
     setBulkLoading(true);
     try {
-      const lines = bulkCsv.trim().split('\n');
-      const header = lines[0].toLowerCase().split(',').map(h => h.trim());
-      const nameIdx = header.findIndex(h => h.includes('name') || h.includes('title'));
-      const catIdx = header.findIndex(h => h.includes('category'));
-      const priceIdx = header.findIndex(h => h.includes('price'));
-      const imgIdx = header.findIndex(h => h.includes('image'));
-      const descIdx = header.findIndex(h => h.includes('desc'));
-
-      if (nameIdx === -1) {
-        toast({ title: "CSV Error", description: "Could not find 'name' column.", variant: "destructive" });
+      const result = csvPreview ?? parseProductsCsv(bulkCsv);
+      if (result.valid.length === 0) {
+        toast({ title: "Nothing to import", description: "No valid rows found in CSV.", variant: "destructive" });
         setBulkLoading(false);
         return;
       }
-
-      const parsed: Omit<Product, 'id' | 'created_at' | 'updated_at'>[] = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        if (!cols[nameIdx]?.trim()) continue;
-        parsed.push({
-          name: cols[nameIdx]?.trim() || '',
-          category: cols[catIdx]?.trim() || 'Uncategorized',
-          price: cols[priceIdx]?.trim() || 'Rs. 0',
-          original_price: null, discount_percent: null,
-          image: cols[imgIdx]?.trim() || '',
-          images: cols[imgIdx]?.trim() ? [cols[imgIdx].trim()] : [],
-          videos: [],
-          description: cols[descIdx]?.trim() || '',
-          is_new: true, markaz_url: '',
-          sizes: [], stock: null,
-        });
-      }
-
-      if (parsed.length === 0) {
-        toast({ title: "No products found", variant: "destructive" });
-        setBulkLoading(false);
-        return;
-      }
-
-      const count = await addProductsBatch(parsed);
+      const count = await addProductsBatch(result.valid);
       toast({ title: `${count} products imported!` });
       setBulkImportOpen(false);
       setBulkCsv("");
+      setCsvPreview(null);
       await onRefresh();
     } catch (e) {
       toast({ title: "Import failed", description: String(e), variant: "destructive" });
     } finally {
       setBulkLoading(false);
+    }
+  };
+
+  const handleCsvFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = String(e.target?.result || "");
+      setBulkCsv(text);
+      setCsvPreview(parseProductsCsv(text));
+    };
+    reader.readAsText(file);
+  };
+
+  const handleCsvTextChange = (text: string) => {
+    setBulkCsv(text);
+    if (text.trim()) {
+      try { setCsvPreview(parseProductsCsv(text)); } catch { setCsvPreview(null); }
+    } else {
+      setCsvPreview(null);
     }
   };
 
