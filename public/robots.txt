@@ -2,11 +2,19 @@
 User-agent: *
 Allow: /
 
+# Private / non-indexable routes
 Disallow: /admin
+Disallow: /admin/
 Disallow: /account
 Disallow: /checkout
 Disallow: /order
+Disallow: /order/
+Disallow: /login
+Disallow: /signup
 Disallow: /reset-password
 Disallow: /forgot-password
+
+# Block crawl of search/filter query strings (avoid duplicate content)
+Disallow: /*?*
 
 Sitemap: https://www.genzstoree.site/sitemap.xml
