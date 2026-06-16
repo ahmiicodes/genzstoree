@@ -343,6 +343,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           <Button variant="outline" size="sm" onClick={handleExport} className="gap-1.5">
             <Download className="w-3.5 h-3.5" /> Export
           </Button>
+          <Button variant="outline" size="sm" onClick={() => { setBulkCsv(""); setCsvPreview(null); setBulkImportOpen(true); }} className="gap-1.5">
+            <FileUp className="w-3.5 h-3.5" /> Import CSV
+          </Button>
           <Button size="sm" onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }} className="gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Add Product
           </Button>
