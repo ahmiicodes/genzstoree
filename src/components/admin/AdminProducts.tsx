@@ -23,6 +23,7 @@ import {
   categories, type Product,
 } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
+import { parseProductsCsv, downloadCsvTemplate, type ParseResult } from "@/lib/csvImport";
 
 const emptyForm = {
   name: "", category: "", price: "", original_price: "", discount_percent: "40",
@@ -53,6 +54,8 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCsv, setBulkCsv] = useState("");
   const [bulkLoading, setBulkLoading] = useState(false);
+  const [csvPreview, setCsvPreview] = useState<ParseResult | null>(null);
+  const csvFileInputRef = useRef<HTMLInputElement | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
   const [deleteAllConfirmText, setDeleteAllConfirmText] = useState("");
@@ -240,53 +243,41 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     if (!bulkCsv.trim()) return;
     setBulkLoading(true);
     try {
-      const lines = bulkCsv.trim().split('\n');
-      const header = lines[0].toLowerCase().split(',').map(h => h.trim());
-      const nameIdx = header.findIndex(h => h.includes('name') || h.includes('title'));
-      const catIdx = header.findIndex(h => h.includes('category'));
-      const priceIdx = header.findIndex(h => h.includes('price'));
-      const imgIdx = header.findIndex(h => h.includes('image'));
-      const descIdx = header.findIndex(h => h.includes('desc'));
-
-      if (nameIdx === -1) {
-        toast({ title: "CSV Error", description: "Could not find 'name' column.", variant: "destructive" });
+      const result = csvPreview ?? parseProductsCsv(bulkCsv);
+      if (result.valid.length === 0) {
+        toast({ title: "Nothing to import", description: "No valid rows found in CSV.", variant: "destructive" });
         setBulkLoading(false);
         return;
       }
-
-      const parsed: Omit<Product, 'id' | 'created_at' | 'updated_at'>[] = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        if (!cols[nameIdx]?.trim()) continue;
-        parsed.push({
-          name: cols[nameIdx]?.trim() || '',
-          category: cols[catIdx]?.trim() || 'Uncategorized',
-          price: cols[priceIdx]?.trim() || 'Rs. 0',
-          original_price: null, discount_percent: null,
-          image: cols[imgIdx]?.trim() || '',
-          images: cols[imgIdx]?.trim() ? [cols[imgIdx].trim()] : [],
-          videos: [],
-          description: cols[descIdx]?.trim() || '',
-          is_new: true, markaz_url: '',
-          sizes: [], stock: null,
-        });
-      }
-
-      if (parsed.length === 0) {
-        toast({ title: "No products found", variant: "destructive" });
-        setBulkLoading(false);
-        return;
-      }
-
-      const count = await addProductsBatch(parsed);
+      const count = await addProductsBatch(result.valid);
       toast({ title: `${count} products imported!` });
       setBulkImportOpen(false);
       setBulkCsv("");
+      setCsvPreview(null);
       await onRefresh();
     } catch (e) {
       toast({ title: "Import failed", description: String(e), variant: "destructive" });
     } finally {
       setBulkLoading(false);
+    }
+  };
+
+  const handleCsvFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = String(e.target?.result || "");
+      setBulkCsv(text);
+      setCsvPreview(parseProductsCsv(text));
+    };
+    reader.readAsText(file);
+  };
+
+  const handleCsvTextChange = (text: string) => {
+    setBulkCsv(text);
+    if (text.trim()) {
+      try { setCsvPreview(parseProductsCsv(text)); } catch { setCsvPreview(null); }
+    } else {
+      setCsvPreview(null);
     }
   };
 
@@ -351,6 +342,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           </Button>
           <Button variant="outline" size="sm" onClick={handleExport} className="gap-1.5">
             <Download className="w-3.5 h-3.5" /> Export
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => { setBulkCsv(""); setCsvPreview(null); setBulkImportOpen(true); }} className="gap-1.5">
+            <FileUp className="w-3.5 h-3.5" /> Import CSV
           </Button>
           <Button size="sm" onClick={() => { setEditingId(null); setForm(emptyForm); setDialogOpen(true); }} className="gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Add Product
@@ -591,37 +585,115 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       </Dialog>
 
       {/* Bulk Import Dialog */}
-      <Dialog open={bulkImportOpen} onOpenChange={setBulkImportOpen}>
-        <DialogContent className="sm:max-w-lg">
+      <Dialog open={bulkImportOpen} onOpenChange={(o) => { setBulkImportOpen(o); if (!o) { setBulkCsv(""); setCsvPreview(null); } }}>
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Bulk Import Products</DialogTitle>
-            <DialogDescription>Paste CSV data with headers: name, category, price, image, description</DialogDescription>
+            <DialogTitle>Import Products from CSV</DialogTitle>
+            <DialogDescription>
+              Upload a CSV file or paste rows. Required columns: <span className="font-mono">name, category, price</span>, plus an <span className="font-mono">image</span> or <span className="font-mono">images</span>.
+            </DialogDescription>
           </DialogHeader>
-          <Tabs defaultValue="paste">
+
+          <div className="flex flex-wrap gap-2">
+            <input
+              ref={csvFileInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) handleCsvFile(f);
+                e.target.value = "";
+              }}
+            />
+            <Button variant="outline" size="sm" onClick={() => csvFileInputRef.current?.click()} className="gap-1.5">
+              <FileUp className="w-3.5 h-3.5" /> Upload CSV file
+            </Button>
+            <Button variant="outline" size="sm" onClick={downloadCsvTemplate} className="gap-1.5">
+              <Download className="w-3.5 h-3.5" /> Download template
+            </Button>
+          </div>
+
+          <Tabs defaultValue="paste" className="mt-2">
             <TabsList className="w-full">
-              <TabsTrigger value="paste" className="flex-1">Paste CSV</TabsTrigger>
-              <TabsTrigger value="template" className="flex-1">Template</TabsTrigger>
+              <TabsTrigger value="paste" className="flex-1">CSV Content</TabsTrigger>
+              <TabsTrigger value="preview" className="flex-1">
+                Preview {csvPreview ? `(${csvPreview.valid.length}/${csvPreview.rows.length})` : ""}
+              </TabsTrigger>
+              <TabsTrigger value="help" className="flex-1">Format</TabsTrigger>
             </TabsList>
+
             <TabsContent value="paste" className="space-y-3">
               <Textarea
-                placeholder={'name,category,price,image,description\n"Product 1","Perfumes","Rs. 999","https://...","A great product"'}
+                placeholder="Paste CSV here, or use Upload CSV file above"
                 value={bulkCsv}
-                onChange={(e) => setBulkCsv(e.target.value)}
+                onChange={(e) => handleCsvTextChange(e.target.value)}
                 className="min-h-[200px] font-mono text-xs"
               />
-              <Button onClick={handleBulkImport} className="w-full gap-2" disabled={!bulkCsv.trim() || bulkLoading}>
-                {bulkLoading ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</> : <><Upload className="w-4 h-4" /> Import Products</>}
-              </Button>
             </TabsContent>
-            <TabsContent value="template" className="space-y-3">
-              <pre className="bg-muted p-3 text-xs overflow-auto rounded-lg border border-border">
-{`name,category,price,image,description
-"Product Name","Women's Unstitched","Rs. 2,499","https://image.jpg","Description"
-"Another Product","Perfumes","Rs. 999","","No image"`}
+
+            <TabsContent value="preview" className="space-y-3">
+              {!csvPreview ? (
+                <p className="text-sm text-muted-foreground">Add CSV content to see a preview.</p>
+              ) : (
+                <>
+                  <div className="flex gap-2 text-xs">
+                    <Badge variant="secondary">{csvPreview.rows.length} rows</Badge>
+                    <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white">{csvPreview.valid.length} valid</Badge>
+                    {csvPreview.invalidCount > 0 && (
+                      <Badge variant="destructive">{csvPreview.invalidCount} invalid</Badge>
+                    )}
+                  </div>
+                  <div className="max-h-72 overflow-y-auto border border-border rounded-lg divide-y divide-border text-xs">
+                    {csvPreview.rows.map((r) => (
+                      <div key={r.rowNumber} className="p-2 flex items-start gap-2">
+                        <span className="text-muted-foreground font-mono shrink-0 w-12">row {r.rowNumber}</span>
+                        {r.errors.length === 0 ? (
+                          <span className="text-foreground truncate">
+                            <span className="font-medium">{r.product?.name}</span>
+                            <span className="text-muted-foreground"> · {r.product?.category} · {r.product?.price}</span>
+                          </span>
+                        ) : (
+                          <span className="text-destructive">{r.errors.join(", ")}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </TabsContent>
+
+            <TabsContent value="help" className="space-y-3 text-xs">
+              <p className="text-muted-foreground">
+                Columns (header row required, order doesn't matter):
+              </p>
+              <pre className="bg-muted p-3 overflow-auto rounded-lg border border-border">
+{`name (required)
+category (required) — one of your store categories
+price (required) — e.g. 19.99
+original_price — optional, for showing strikethrough
+discount_percent — optional integer, e.g. 33
+image — primary image URL
+images — extra image URLs, pipe-separated: url1|url2|url3
+videos — pipe-separated video URLs
+description
+is_new — true / false
+sizes — shorthand "S:10|M:5|L:0" or JSON array
+stock — integer`}
               </pre>
-              <p className="text-xs text-muted-foreground">Categories: {categories.join(', ')}</p>
+              <p className="text-muted-foreground">Available categories: {categories.join(", ")}</p>
             </TabsContent>
           </Tabs>
+
+          <Button
+            onClick={handleBulkImport}
+            className="w-full gap-2 mt-2"
+            disabled={bulkLoading || !csvPreview || csvPreview.valid.length === 0}
+          >
+            {bulkLoading
+              ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</>
+              : <><Upload className="w-4 h-4" /> Import {csvPreview ? `${csvPreview.valid.length} ` : ""}products</>}
+          </Button>
         </DialogContent>
       </Dialog>
 

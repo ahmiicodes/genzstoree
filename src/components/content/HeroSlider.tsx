@@ -65,10 +65,10 @@ const HeroSlider = () => {
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover"
-            style={{
-              animation: i === current ? "hero-zoom 20s ease-in-out alternate infinite" : "none",
-            }}
+            width={1920}
+            height={1080}
+            className="w-full h-full object-cover object-center"
+            loading={i === 0 ? "eager" : "lazy"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
         </div>
