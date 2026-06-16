@@ -14,6 +14,14 @@ Deno.serve(async (req) => {
   try {
     const { pin } = await req.json();
     const adminPin = Deno.env.get("ADMIN_PIN");
+    const adminEmail = Deno.env.get("ADMIN_EMAIL");
+
+    if (!adminPin || !adminEmail) {
+      return new Response(
+        JSON.stringify({ error: "Server misconfigured" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     if (!pin || pin !== adminPin) {
       return new Response(
@@ -26,8 +34,6 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
-
-    const adminEmail = "supportgenz@gmail.com";
 
     // Ensure admin user exists
     const { data: users } = await supabaseAdmin.auth.admin.listUsers();
