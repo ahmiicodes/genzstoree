@@ -1,14 +1,15 @@
-import { useEffect } from "react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import SEOHead from "../components/SEOHead";
 
 const TermsOfService = () => {
-  useEffect(() => {
-    document.title = "Terms of Service - Gen Z Store";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Terms of Service — Gen Z Store"
+        description="The terms governing your use of Gen Z Store, including ordering, payment, shipping, and account responsibilities."
+        canonical="/terms-of-service"
+      />
       <Header />
       
       <main className="pt-6">

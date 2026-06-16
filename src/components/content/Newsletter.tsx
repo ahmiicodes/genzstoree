@@ -50,7 +50,7 @@ const Newsletter = () => {
                 required
                 className="flex-1 rounded-xl bg-background/10 border-secondary-foreground/20 text-secondary-foreground placeholder:text-secondary-foreground/40"
               />
-              <Button type="submit" disabled={loading} className="rounded-xl px-5">
+              <Button type="submit" disabled={loading} aria-label="Subscribe to newsletter" className="rounded-xl px-5">
                 <Send size={16} />
               </Button>
             </form>

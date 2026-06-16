@@ -1,14 +1,15 @@
-import { useEffect } from "react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import SEOHead from "../components/SEOHead";
 
 const PrivacyPolicy = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy - Gen Z Store";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Privacy Policy — Gen Z Store"
+        description="How Gen Z Store collects, uses, and protects your personal data when you shop, browse, or contact us."
+        canonical="/privacy-policy"
+      />
       <Header />
       
       <main className="pt-6">
