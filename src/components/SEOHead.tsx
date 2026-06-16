@@ -15,8 +15,8 @@ const BASE_URL = "https://www.genzstoree.site";
 const DEFAULT_OG_IMAGE = "https://www.genzstoree.site/og-image.png";
 
 const SEOHead = ({
-  title = "Gen Z Store — Global Marketplace for Trending Fashion, Electronics & Digital Gifts",
-  description = "Gen Z Store is a global online marketplace for trending fashion, electronics, beauty, perfumes, jewellery and custom digital gift websites. Secure card checkout, worldwide shipping.",
+  title = "Gen Z Store — Trending Fashion, Tech & Digital Gifts",
+  description = "Shop trending fashion, electronics, beauty, jewellery and custom digital gift websites at Gen Z Store. Secure checkout, worldwide shipping.",
   keywords = "Gen Z Store, GenZ Store, global online store, trending products, fashion online, electronics, perfumes, jewellery, digital gift websites, custom love website, surprise website",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
