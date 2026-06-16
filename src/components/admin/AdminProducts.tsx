@@ -585,37 +585,115 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       </Dialog>
 
       {/* Bulk Import Dialog */}
-      <Dialog open={bulkImportOpen} onOpenChange={setBulkImportOpen}>
-        <DialogContent className="sm:max-w-lg">
+      <Dialog open={bulkImportOpen} onOpenChange={(o) => { setBulkImportOpen(o); if (!o) { setBulkCsv(""); setCsvPreview(null); } }}>
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Bulk Import Products</DialogTitle>
-            <DialogDescription>Paste CSV data with headers: name, category, price, image, description</DialogDescription>
+            <DialogTitle>Import Products from CSV</DialogTitle>
+            <DialogDescription>
+              Upload a CSV file or paste rows. Required columns: <span className="font-mono">name, category, price</span>, plus an <span className="font-mono">image</span> or <span className="font-mono">images</span>.
+            </DialogDescription>
           </DialogHeader>
-          <Tabs defaultValue="paste">
+
+          <div className="flex flex-wrap gap-2">
+            <input
+              ref={csvFileInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) handleCsvFile(f);
+                e.target.value = "";
+              }}
+            />
+            <Button variant="outline" size="sm" onClick={() => csvFileInputRef.current?.click()} className="gap-1.5">
+              <FileUp className="w-3.5 h-3.5" /> Upload CSV file
+            </Button>
+            <Button variant="outline" size="sm" onClick={downloadCsvTemplate} className="gap-1.5">
+              <Download className="w-3.5 h-3.5" /> Download template
+            </Button>
+          </div>
+
+          <Tabs defaultValue="paste" className="mt-2">
             <TabsList className="w-full">
-              <TabsTrigger value="paste" className="flex-1">Paste CSV</TabsTrigger>
-              <TabsTrigger value="template" className="flex-1">Template</TabsTrigger>
+              <TabsTrigger value="paste" className="flex-1">CSV Content</TabsTrigger>
+              <TabsTrigger value="preview" className="flex-1">
+                Preview {csvPreview ? `(${csvPreview.valid.length}/${csvPreview.rows.length})` : ""}
+              </TabsTrigger>
+              <TabsTrigger value="help" className="flex-1">Format</TabsTrigger>
             </TabsList>
+
             <TabsContent value="paste" className="space-y-3">
               <Textarea
-                placeholder={'name,category,price,image,description\n"Product 1","Perfumes","Rs. 999","https://...","A great product"'}
+                placeholder="Paste CSV here, or use Upload CSV file above"
                 value={bulkCsv}
-                onChange={(e) => setBulkCsv(e.target.value)}
+                onChange={(e) => handleCsvTextChange(e.target.value)}
                 className="min-h-[200px] font-mono text-xs"
               />
-              <Button onClick={handleBulkImport} className="w-full gap-2" disabled={!bulkCsv.trim() || bulkLoading}>
-                {bulkLoading ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</> : <><Upload className="w-4 h-4" /> Import Products</>}
-              </Button>
             </TabsContent>
-            <TabsContent value="template" className="space-y-3">
-              <pre className="bg-muted p-3 text-xs overflow-auto rounded-lg border border-border">
-{`name,category,price,image,description
-"Product Name","Women's Unstitched","Rs. 2,499","https://image.jpg","Description"
-"Another Product","Perfumes","Rs. 999","","No image"`}
+
+            <TabsContent value="preview" className="space-y-3">
+              {!csvPreview ? (
+                <p className="text-sm text-muted-foreground">Add CSV content to see a preview.</p>
+              ) : (
+                <>
+                  <div className="flex gap-2 text-xs">
+                    <Badge variant="secondary">{csvPreview.rows.length} rows</Badge>
+                    <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white">{csvPreview.valid.length} valid</Badge>
+                    {csvPreview.invalidCount > 0 && (
+                      <Badge variant="destructive">{csvPreview.invalidCount} invalid</Badge>
+                    )}
+                  </div>
+                  <div className="max-h-72 overflow-y-auto border border-border rounded-lg divide-y divide-border text-xs">
+                    {csvPreview.rows.map((r) => (
+                      <div key={r.rowNumber} className="p-2 flex items-start gap-2">
+                        <span className="text-muted-foreground font-mono shrink-0 w-12">row {r.rowNumber}</span>
+                        {r.errors.length === 0 ? (
+                          <span className="text-foreground truncate">
+                            <span className="font-medium">{r.product?.name}</span>
+                            <span className="text-muted-foreground"> · {r.product?.category} · {r.product?.price}</span>
+                          </span>
+                        ) : (
+                          <span className="text-destructive">{r.errors.join(", ")}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </TabsContent>
+
+            <TabsContent value="help" className="space-y-3 text-xs">
+              <p className="text-muted-foreground">
+                Columns (header row required, order doesn't matter):
+              </p>
+              <pre className="bg-muted p-3 overflow-auto rounded-lg border border-border">
+{`name (required)
+category (required) — one of your store categories
+price (required) — e.g. 19.99
+original_price — optional, for showing strikethrough
+discount_percent — optional integer, e.g. 33
+image — primary image URL
+images — extra image URLs, pipe-separated: url1|url2|url3
+videos — pipe-separated video URLs
+description
+is_new — true / false
+sizes — shorthand "S:10|M:5|L:0" or JSON array
+stock — integer`}
               </pre>
-              <p className="text-xs text-muted-foreground">Categories: {categories.join(', ')}</p>
+              <p className="text-muted-foreground">Available categories: {categories.join(", ")}</p>
             </TabsContent>
           </Tabs>
+
+          <Button
+            onClick={handleBulkImport}
+            className="w-full gap-2 mt-2"
+            disabled={bulkLoading || !csvPreview || csvPreview.valid.length === 0}
+          >
+            {bulkLoading
+              ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</>
+              : <><Upload className="w-4 h-4" /> Import {csvPreview ? `${csvPreview.valid.length} ` : ""}products</>}
+          </Button>
         </DialogContent>
       </Dialog>
 
