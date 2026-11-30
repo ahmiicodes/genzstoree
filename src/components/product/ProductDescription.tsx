@@ -90,6 +90,10 @@ const ProductDescription = () => {
         <div className="space-y-3.5">
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">🚚</span>
+            Free delivery — delivery and COD charges included in the listed price. No separate delivery charge at checkout.
+          </p>
+          <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
+            <span className="text-lg mt-0">🚚</span>
             Delivery within 3–5 business days across Pakistan
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
