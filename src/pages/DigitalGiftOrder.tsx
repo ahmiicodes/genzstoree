@@ -243,7 +243,7 @@ const DigitalGiftOrder = () => {
                 {[
                   { icon: Globe, label: "Digital Delivery" },
                   { icon: ShieldCheck, label: "Secure Payment" },
-                  { icon: Gift, label: "60% OFF Sale" },
+                  { icon: Gift, label: "Personalised For You" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-muted/30 border border-border/40 text-center">
                     <Icon size={18} className="text-primary" />

@@ -6,8 +6,8 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Privacy Policy — Gen Z Store"
-        description="How Gen Z Store collects, uses, and protects your personal data when you shop, browse, or contact us."
+        title="Privacy Policy — Gen Z Storee"
+        description="How Gen Z Storee collects, uses, and protects your personal data when you shop, browse, or contact us."
         canonical="/privacy-policy"
       />
       <Header />
@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Introduction</h2>
               <p className="text-muted-foreground leading-relaxed">
-                At Gen Z Store ("we," "our," or "us"), we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, place an order, or interact with our services.
+                At Gen Z Storee ("we," "our," or "us"), we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, place an order, or interact with our services.
               </p>
             </section>
 

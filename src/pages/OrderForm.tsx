@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
-import { Phone, MapPin, Sparkles, Flame, ShieldCheck, Truck, Gift, ArrowLeft, Check, Banknote, MessageCircle } from "lucide-react";
+import { Phone, MapPin, Flame, ShieldCheck, Truck, Gift, ArrowLeft, Check, Banknote, MessageCircle } from "lucide-react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
@@ -131,14 +131,10 @@ const OrderForm = () => {
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary/90 to-accent mb-6 p-6 text-primary-foreground">
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-50" />
             <div className="relative z-10 text-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-3">
-                <Sparkles size={12} />
-                LIMITED TIME OFFER
-              </div>
               <h2 className="text-2xl md:text-3xl font-black tracking-tight">
-                🔥 Mega Sale is LIVE!
+                Order with Cash on Delivery
               </h2>
-              <p className="text-sm opacity-90 mt-2">Extra discounts on all products • Cash on Delivery across Pakistan • Hurry, stock is limited!</p>
+              <p className="text-sm opacity-90 mt-2">Cash on Delivery across Pakistan • Free delivery • No advance payment</p>
             </div>
             <Flame className="absolute -right-3 -top-3 w-20 h-20 opacity-10 rotate-12" />
             <Gift className="absolute -left-3 -bottom-3 w-16 h-16 opacity-10 -rotate-12" />

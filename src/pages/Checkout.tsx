@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
+import SEOHead from "../components/SEOHead";
 
 // Physical products are Pakistan-only. Digital Gifts are ordered separately
 // (global, via WhatsApp) and never go through this checkout.
@@ -148,6 +149,7 @@ const Checkout = () => {
   if (done) {
     return (
       <div className="min-h-screen bg-background">
+        <SEOHead title="Checkout — Gen Z Storee" description="Complete your order at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days." noindex />
         <CheckoutHeader />
         <main className="max-w-2xl mx-auto px-6 py-20 text-center">
           <div className="mx-auto w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mb-5">
@@ -169,6 +171,7 @@ const Checkout = () => {
   if (!items.length) {
     return (
       <div className="min-h-screen bg-background">
+        <SEOHead title="Checkout — Gen Z Storee" description="Complete your order at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days." noindex />
         <CheckoutHeader />
         <main className="max-w-2xl mx-auto px-6 py-20 text-center">
           <p className="text-muted-foreground mb-4">Your cart is empty</p>
@@ -181,6 +184,7 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead title="Checkout — Gen Z Storee" description="Complete your order at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days." noindex />
       <CheckoutHeader />
       <main className="pt-6 pb-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6">

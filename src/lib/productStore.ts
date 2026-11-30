@@ -428,18 +428,6 @@ export async function deleteAllProducts(): Promise<boolean> {
   return true;
 }
 
-export async function scrapeMarkazProduct(url: string) {
-  const { data, error } = await supabase.functions.invoke('scrape-markaz', {
-    body: { url },
-  });
-
-  if (error) {
-    console.error('Scrape error:', error);
-    return null;
-  }
-  return data?.product || null;
-}
-
 export async function checkIsAdmin(): Promise<boolean> {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return false;

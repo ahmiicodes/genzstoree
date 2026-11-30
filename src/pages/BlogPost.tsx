@@ -55,16 +55,17 @@ const BlogPost = () => {
     ? [
         {
           "@context": "https://schema.org",
-          "@type": "Article",
+          "@type": "BlogPosting",
           "headline": post.title,
           "description": post.meta_description || post.excerpt,
-          "image": post.cover_image,
+          ...(post.cover_image ? { "image": post.cover_image } : {}),
           "datePublished": post.created_at,
           "dateModified": post.updated_at,
-          "author": { "@type": "Organization", "name": "Gen Z Store" },
+          "inLanguage": "en",
+          "author": { "@type": "Organization", "name": "Gen Z Storee" },
           "publisher": {
             "@type": "Organization",
-            "name": "Gen Z Store",
+            "name": "Gen Z Storee",
             "logo": { "@type": "ImageObject", "url": "https://www.genzstoree.site/logo.png" },
           },
           "mainEntityOfPage": `https://www.genzstoree.site/blog/${post.slug}`,
@@ -121,7 +122,7 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={post.meta_title || `${post.title} | Gen Z Store Blog`}
+        title={post.meta_title || `${post.title} | Gen Z Storee Blog`}
         description={post.meta_description || post.excerpt || post.title}
         keywords={post.meta_keywords || post.tags?.join(", ") || ""}
         canonical={`/blog/${post.slug}`}

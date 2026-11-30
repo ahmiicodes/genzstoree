@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface RevealOnScrollProps {
   children: ReactNode;
@@ -7,11 +7,24 @@ interface RevealOnScrollProps {
   direction?: "up" | "left" | "right" | "scale";
 }
 
+/**
+ * One quiet reveal, not a performance on every section: a short 12px
+ * rise over 0.6s. People who ask for reduced motion get the content
+ * immediately, with no transition at all — and content is never left
+ * invisible if the observer never fires.
+ */
 const RevealOnScroll = ({ children, className = "", delay = 0, direction = "up" }: RevealOnScrollProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(media.matches);
+    if (media.matches) {
+      setIsVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -29,10 +42,10 @@ const RevealOnScroll = ({ children, className = "", delay = 0, direction = "up" 
   }, [delay]);
 
   const transforms = {
-    up: "translateY(40px)",
-    left: "translateX(-40px)",
-    right: "translateX(40px)",
-    scale: "scale(0.95)",
+    up: "translateY(12px)",
+    left: "translateX(-12px)",
+    right: "translateX(12px)",
+    scale: "scale(0.98)",
   };
 
   return (
@@ -42,8 +55,9 @@ const RevealOnScroll = ({ children, className = "", delay = 0, direction = "up" 
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0) translateX(0) scale(1)" : transforms[direction],
-        transition: `opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-        willChange: "opacity, transform",
+        transition: reducedMotion
+          ? "none"
+          : `opacity 0.6s ease-out ${delay}ms, transform 0.6s ease-out ${delay}ms`,
       }}
     >
       {children}

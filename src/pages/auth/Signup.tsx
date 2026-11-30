@@ -9,6 +9,7 @@ import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Mail, Lock, User as UserIcon } from "lucide-react";
+import SEOHead from "../../components/SEOHead";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -71,6 +72,7 @@ const Signup = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+      <SEOHead title="Create Account | Gen Z Storee" description="Create your Gen Z Storee account to shop faster." noindex />
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center space-y-2">
           <Link to="/" className="inline-block">

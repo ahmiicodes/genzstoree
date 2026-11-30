@@ -6,8 +6,8 @@ const TermsOfService = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Terms of Service — Gen Z Store"
-        description="The terms governing your use of Gen Z Store, including ordering, payment, shipping, and account responsibilities."
+        title="Terms of Service — Gen Z Storee"
+        description="The terms governing your use of Gen Z Storee, including ordering, payment, shipping, and account responsibilities."
         canonical="/terms-of-service"
       />
       <Header />
@@ -23,7 +23,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Agreement to Terms</h2>
               <p className="text-muted-foreground leading-relaxed">
-                By accessing and using the Gen Z Store website and services, you accept and agree to be bound by these Terms of Service. These terms govern your use of our website, products, and ordering services.
+                By accessing and using the Gen Z Storee website and services, you accept and agree to be bound by these Terms of Service. These terms govern your use of our website, products, and ordering services.
               </p>
             </section>
 
@@ -89,7 +89,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Limitation of Liability</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Gen Z Store shall not be liable for any damages arising from the use of our website or products beyond the purchase price of the item. We are not responsible for courier delays, lost packages after delivery confirmation, or product misuse.
+                Gen Z Storee shall not be liable for any damages arising from the use of our website or products beyond the purchase price of the item. We are not responsible for courier delays, lost packages after delivery confirmation, or product misuse.
               </p>
             </section>
 

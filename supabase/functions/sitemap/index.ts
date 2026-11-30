@@ -9,30 +9,44 @@ const BASE_URL = "https://www.genzstoree.site";
 const LOGO_URL = `${BASE_URL}/logo.png`;
 
 const STATIC_ROUTES = [
-  { path: "/", priority: "1.0", changefreq: "daily" },
-  { path: "/category/shop", priority: "0.9", changefreq: "daily" },
-  { path: "/category/trending-now", priority: "0.9", changefreq: "daily" },
-  { path: "/category/fashion-apparel", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/pet-food-supplies", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/beauty-skincare", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/home-kitchen", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/electronics", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/tech-gadgets", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/fitness-outdoors", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/health-wellness", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/toys-games", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/bags-accessories", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/jewellery-watches", priority: "0.8", changefreq: "weekly" },
-  { path: "/category/digital-gifts", priority: "0.8", changefreq: "weekly" },
-  { path: "/blog", priority: "0.8", changefreq: "daily" },
-  { path: "/about/our-story", priority: "0.5", changefreq: "monthly" },
-  { path: "/about/customer-care", priority: "0.5", changefreq: "monthly" },
-  { path: "/about/delivery-info", priority: "0.5", changefreq: "monthly" },
-  { path: "/about/return-policy", priority: "0.5", changefreq: "monthly" },
-  { path: "/faq", priority: "0.5", changefreq: "monthly" },
-  { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
-  { path: "/terms-of-service", priority: "0.3", changefreq: "yearly" },
+  { path: "/" },
+  { path: "/category/shop" },
+  { path: "/category/trending-now" },
+  { path: "/category/trending-collection" },
+  { path: "/category/fashion-apparel" },
+  { path: "/category/womens-unstitched" },
+  { path: "/category/womens-stitched" },
+  { path: "/category/mens-clothing" },
+  { path: "/category/perfumes" },
+  { path: "/category/jewellery" },
+  { path: "/category/jewellery-watches" },
+  { path: "/category/electronics" },
+  { path: "/category/tech-gadgets" },
+  { path: "/category/beauty-skincare" },
+  { path: "/category/beauty-health" },
+  { path: "/category/mobile-accessories" },
+  { path: "/category/home-kitchen" },
+  { path: "/category/home-gifts" },
+  { path: "/category/bags-accessories" },
+  { path: "/category/bags-clutches" },
+  { path: "/category/kids-baby" },
+  { path: "/category/fitness-outdoors" },
+  { path: "/category/health-wellness" },
+  { path: "/category/toys-games" },
+  { path: "/category/pet-food-supplies" },
+  { path: "/category/digital-gifts" },
+  { path: "/blog" },
+  { path: "/about/our-story" },
+  { path: "/about/customer-care" },
+  { path: "/about/delivery-info" },
+  { path: "/about/return-policy" },
+  { path: "/faq" },
+  { path: "/privacy-policy" },
+  { path: "/terms-of-service" },
 ];
+// NOTE: no crawl-frequency or priority hints (Google ignores both) and no
+// lastmod on static routes (no real per-page change date; stamping the
+// build date makes lastmod meaningless).
 
 function escapeXml(str: string): string {
   return str
@@ -80,13 +94,8 @@ Deno.serve(async (req) => {
     xml += `
   <url>
     <loc>${BASE_URL}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
     <image:image>
       <image:loc>${LOGO_URL}</image:loc>
-      <image:title>Gen Z Store Logo</image:title>
-      <image:caption>Gen Z Store - Pakistan Online Store | Fashion, Electronics, Beauty &amp; More — Cash on Delivery across Pakistan</image:caption>
     </image:image>
   </url>`;
 
@@ -96,9 +105,6 @@ Deno.serve(async (req) => {
       xml += `
   <url>
     <loc>${BASE_URL}${route.path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
-    <priority>${route.priority}</priority>
   </url>`;
     }
 
@@ -108,23 +114,16 @@ Deno.serve(async (req) => {
         const lastmod = product.updated_at
           ? new Date(product.updated_at).toISOString().split("T")[0]
           : today;
-        const name = escapeXml(product.name || "Product");
-        const category = escapeXml(product.category || "");
-
         const productPath = (product as { slug?: string | null }).slug || product.id;
         xml += `
   <url>
     <loc>${BASE_URL}/product/${productPath}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>`;
+    <lastmod>${lastmod}</lastmod>`;
 
         if (product.image) {
           xml += `
     <image:image>
       <image:loc>${escapeXml(product.image)}</image:loc>
-      <image:title>${name}</image:title>
-      <image:caption>${name} - ${category} | Gen Z Store</image:caption>
     </image:image>`;
         }
 
@@ -139,21 +138,15 @@ Deno.serve(async (req) => {
         const lastmod = post.updated_at
           ? new Date(post.updated_at).toISOString().split("T")[0]
           : today;
-        const title = escapeXml(post.title || "Blog Post");
-
         xml += `
   <url>
     <loc>${BASE_URL}/blog/${post.slug}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>`;
+    <lastmod>${lastmod}</lastmod>`;
 
         if (post.cover_image) {
           xml += `
     <image:image>
       <image:loc>${escapeXml(post.cover_image)}</image:loc>
-      <image:title>${title}</image:title>
-      <image:caption>${title} - Gen Z Store Blog</image:caption>
     </image:image>`;
         }
 

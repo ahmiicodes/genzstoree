@@ -3,10 +3,12 @@ import Footer from "../../components/footer/Footer";
 import PageHeader from "../../components/about/PageHeader";
 import ContentSection from "../../components/about/ContentSection";
 import AboutSidebar from "../../components/about/AboutSidebar";
+import SEOHead from "../../components/SEOHead";
 
 const ReturnPolicy = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead title="Return Policy — 7-Day Returns | Gen Z Storee" description="7-day easy returns at Gen Z Storee Pakistan. Unused items in original packaging, contact support on WhatsApp within 7 days." canonical="/about/return-policy" />
       <Header />
       
       <div className="flex">

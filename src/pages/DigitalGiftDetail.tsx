@@ -5,7 +5,7 @@ import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
 import ProductReviews from "../components/product/ProductReviews";
 import { getProductById, getProducts, getProductReviewStats, formatPrice, type Product, type ProductReviewStats } from "@/lib/productStore";
-import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Clock, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Check, Globe, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrderOptionDialog from "@/components/digital-gift/OrderOptionDialog";
 
@@ -21,8 +21,8 @@ const DigitalGiftDetail = () => {
   const [reviewStats, setReviewStats] = useState<ProductReviewStats | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [countdown, setCountdown] = useState({ hours: 23, minutes: 59, seconds: 59 });
   const [orderDialogOpen, setOrderDialogOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (productId) {
@@ -34,29 +34,38 @@ const DigitalGiftDetail = () => {
         setProduct(prod);
         setReviewStats(stats);
         setRelatedProducts(all.filter(p => p.category === "Digital Gifts" && p.id !== productId).slice(0, 4));
+        setLoaded(true);
       });
     }
   }, [productId]);
 
-  // Countdown timer
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown(prev => {
-        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-        if (prev.hours > 0) return { hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        return { hours: 23, minutes: 59, seconds: 59 };
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  if (!product) {
+  if (!loaded) {
     return (
       <div className="min-h-screen bg-background">
         <Header />
         <div className="flex items-center justify-center h-[60vh]">
           <div className="animate-pulse text-muted-foreground">Loading...</div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  // The digital catalogue was removed (2026-12-01) pending the Ahme Codes
+  // rebuild, so old gift links land here. Show a real message, not an
+  // endless spinner.
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="flex flex-col items-center justify-center h-[60vh] px-6 text-center">
+          <h1 className="text-2xl font-bold text-foreground mb-2">This digital gift is no longer available</h1>
+          <p className="text-muted-foreground text-sm max-w-md mb-6">
+            Our digital gifts are being rebuilt. Browse the digital gifts category to see what is available, or contact us on WhatsApp for a custom gift website.
+          </p>
+          <Link to="/category/digital-gifts" className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-colors">
+            Browse Digital Gifts
+          </Link>
         </div>
         <Footer />
       </div>
@@ -86,15 +95,60 @@ const DigitalGiftDetail = () => {
     { icon: Smartphone, title: "Fully Responsive", desc: "Perfect on any device — mobile to desktop" },
   ];
 
+  // Digital gifts are GLOBAL (unlike physical products, which are Pakistan
+  // only) and are ordered via WhatsApp. Product schema uses the USD price
+  // shown on the page; regional prices are quoted on WhatsApp.
+  const digitalGiftJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": product.name,
+      "description": (product.description || `${product.name} — custom digital gift website, personalised and delivered in 24-48 hours.`).slice(0, 300),
+      "image": thumbnailImage || undefined,
+      "sku": product.markaz_serial || product.id,
+      "brand": { "@type": "Brand", "name": "Gen Z Storee" },
+      "category": "Digital Gifts",
+      ...(reviewStats && reviewStats.reviewCount > 0 ? {
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": reviewStats.averageRating,
+          "reviewCount": reviewStats.reviewCount,
+          "bestRating": 5,
+          "worstRating": 1,
+        }
+      } : {}),
+      "offers": {
+        "@type": "Offer",
+        "price": salePriceNum,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "Gen Z Storee" },
+        "areaServed": "Worldwide"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
+        { "@type": "ListItem", "position": 2, "name": "Digital Gifts", "item": "https://www.genzstoree.site/category/digital-gifts" },
+        { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site/product/${product.slug || product.id}` }
+      ]
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${product.name} — Custom Website Template | 60% OFF | Gen Z Store`}
-        description={`${product.description?.slice(0, 120) || product.name}. Order custom digital gift website starting from $1.79. 60% OFF. Digital delivery in 24-48 hours. Birthday, anniversary, proposal & love websites.`}
-        keywords={`${product.name}, custom website template, digital gift website, personalized website, birthday website, anniversary website, love proposal website, surprise website, custom gift, digital gift, 60% off website template`}
-        canonical={`/product/${productId}`}
+        title={`${product.name} — Custom Website Template | Gen Z Storee`}
+        description={`${product.description?.slice(0, 110) || product.name}. Order a custom digital gift website. Digital delivery in 24-48 hours worldwide.`.slice(0, 155)}
+        keywords={`${product.name}, custom website template, digital gift website, personalized website, birthday website, anniversary website, love proposal website, surprise website, custom gift, digital gift`}
+        canonical={`/product/${product.slug || productId}`}
         ogType="product"
         ogImage={thumbnailImage}
+        productPrice={salePriceNum}
+        productCurrency="USD"
+        jsonLd={digitalGiftJsonLd}
       />
       <Header />
 
@@ -201,34 +255,6 @@ const DigitalGiftDetail = () => {
                 <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{product.description}</p>
               </div>
 
-              {/* Countdown Timer */}
-              {!isFree && (
-                <div className="rounded-2xl bg-gradient-to-r from-destructive to-destructive/80 p-5 text-white text-center">
-                  <p className="text-xs font-bold uppercase tracking-wider mb-3 flex items-center justify-center gap-2">
-                    <Clock size={14} />
-                    Offer Ends In
-                  </p>
-                  <div className="flex items-center justify-center gap-2">
-                    {[
-                      { value: countdown.hours, label: "Hours" },
-                      { value: countdown.minutes, label: "Minutes" },
-                      { value: countdown.seconds, label: "Seconds" },
-                    ].map(({ value, label }, i) => (
-                      <div key={label} className="flex items-center gap-2">
-                        {i > 0 && <span className="text-2xl font-bold text-white/60">:</span>}
-                        <div>
-                          <div className="text-3xl font-black tabular-nums bg-white/15 rounded-lg px-3 py-1">
-                            {String(value).padStart(2, "0")}
-                          </div>
-                          <p className="text-[10px] mt-1 text-white/70">{label}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-xs mt-3 opacity-80">⚡ Don't miss out! 60% OFF won't last forever</p>
-                </div>
-              )}
-
               {/* Social proof */}
               <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border/50 bg-card">
                 <div className="flex -space-x-2">
@@ -319,7 +345,7 @@ const DigitalGiftDetail = () => {
                   className="w-full h-14 rounded-2xl font-black text-base bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white shadow-[0_6px_30px_hsl(142_70%_45%/0.5)] hover:shadow-[0_10px_40px_hsl(142_70%_45%/0.6)] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <Zap size={18} className="mr-2" />
-                  {isFree ? "Get Free Website!" : "Order Now - 60% OFF!"}
+                  {isFree ? "Get Free Website!" : "Order Now"}
                 </Button>
 
                 <OrderOptionDialog open={orderDialogOpen} onOpenChange={setOrderDialogOpen} product={product} />
@@ -362,7 +388,7 @@ const DigitalGiftDetail = () => {
           {relatedProducts.length > 0 && (
             <section className="mt-12 lg:mt-20">
               <h2 className="text-lg font-bold text-foreground mb-1">You Might Also Love 💕</h2>
-              <p className="text-sm text-muted-foreground mb-6">Don't miss out on these beautiful templates</p>
+              <p className="text-sm text-muted-foreground mb-6">More templates you may like</p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                 {relatedProducts.map(p => {
                   const pIsFree = Number(p.price.replace(/[^0-9.]/g, "")) === 0;

@@ -12,13 +12,13 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Plus, Pencil, Trash2, Search, Link, Loader2, X,
+  Plus, Pencil, Trash2, Search, Loader2, X,
   Upload, Download, Package, Image as ImageIcon, LayoutGrid,
   List, Eye, EyeOff, Video, FileUp, GripVertical, Star
 } from "lucide-react";
 import {
   addProduct, addProductsBatch, updateProduct, deleteProduct,
-  deleteProductsBatch, deleteAllProducts, scrapeMarkazProduct,
+  deleteProductsBatch, deleteAllProducts,
   uploadProductMedia, setProductHidden, setProductsHiddenBatch,
   categories, type Product,
   formatPKR, parsePriceToNumber, productSlug,
@@ -46,14 +46,11 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [visibilityFilter, setVisibilityFilter] = useState<"all" | "visible" | "hidden">("all");
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [cloneDialogOpen, setCloneDialogOpen] = useState(false);
   const [bulkImportOpen, setBulkImportOpen] = useState(false);
   const [deleteAllOpen, setDeleteAllOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
-  const [cloneUrl, setCloneUrl] = useState("");
-  const [cloneLoading, setCloneLoading] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCsv, setBulkCsv] = useState("");
   const [bulkLoading, setBulkLoading] = useState(false);
@@ -252,41 +249,6 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     setDeleteAllOpen(false);
     setDeleteAllConfirmText("");
     await onRefresh();
-  };
-
-  const handleClone = async () => {
-    if (!cloneUrl) return;
-    setCloneLoading(true);
-    try {
-      const product = await scrapeMarkazProduct(cloneUrl);
-      if (product) {
-        setForm({
-          ...emptyForm,
-          name: product.name || "", category: product.category || "",
-          price: product.price || "", original_price: product.original_price || "",
-          discount_percent: product.discount_percent ? String(product.discount_percent) : "40",
-          image: product.image || "",
-          images: product.images || [], videos: [],
-          description: product.description || "",
-          is_new: true, markaz_url: product.markaz_url || cloneUrl,
-          markaz_serial: (product as any).markaz_serial || "",
-          markaz_cost_pkr: (product as any).markaz_cost_pkr ? String((product as any).markaz_cost_pkr) : "",
-          bundle_2_discount_pct: "", bundle_3_discount_pct: "",
-          sizes: product.sizes || [], stock: "",
-        });
-        setCloneDialogOpen(false);
-        setCloneUrl("");
-        setEditingId(null);
-        setDialogOpen(true);
-        toast({ title: "Product imported!" });
-      } else {
-        toast({ title: "Import failed", variant: "destructive" });
-      }
-    } catch {
-      toast({ title: "Import failed", variant: "destructive" });
-    } finally {
-      setCloneLoading(false);
-    }
   };
 
   const handleBulkImport = async () => {
@@ -617,25 +579,6 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
         </div>
         <Button variant="destructive" size="sm" onClick={() => setDeleteAllOpen(true)}>Delete All</Button>
       </div>
-
-      {/* Clone Dialog */}
-      <Dialog open={cloneDialogOpen} onOpenChange={setCloneDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Clone from Markaz</DialogTitle>
-            <DialogDescription>Paste a Markaz.app product link to auto-import.</DialogDescription>
-            <p className="text-xs text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg px-3 py-2">
-              Not working yet: this calls a <span className="font-mono">scrape-markaz</span> edge function that does not exist in this project (no such function under supabase/functions/). Import will fail until that function is built — use CSV import or add the product manually meanwhile.
-            </p>
-          </DialogHeader>
-          <div className="space-y-4">
-            <Input placeholder="https://www.markaz.app/shop/product/..." value={cloneUrl} onChange={(e) => setCloneUrl(e.target.value)} />
-            <Button onClick={handleClone} className="w-full gap-2" disabled={!cloneUrl.includes('markaz.app/shop/product/') || cloneLoading}>
-              {cloneLoading ? <><Loader2 className="w-4 h-4 animate-spin" /> Importing...</> : <><Link className="w-4 h-4" /> Import Product</>}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* Bulk Import Dialog */}
       <Dialog open={bulkImportOpen} onOpenChange={(o) => { setBulkImportOpen(o); if (!o) { setBulkCsv(""); setCsvPreview(null); } }}>

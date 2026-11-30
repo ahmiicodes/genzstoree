@@ -101,6 +101,10 @@ const ProductDetail = () => {
 
   const productName = product?.name || "Product";
   const productPrice = product ? formatPKR(product.price) : "";
+  // Meta description: one line, under 155 characters so Google does not truncate it.
+  const productDescription = product
+    ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, free delivery in 3–5 days, 7-day returns.`.slice(0, 155)
+    : "Loading product details...";
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";
   const productCategorySlug = getCategorySlug(productCategory);
@@ -176,11 +180,13 @@ const ProductDetail = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title={product ? `${productName} — Buy Online in Pakistan | Gen Z Storee` : "Loading Product... | Gen Z Storee"}
-        description={product ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days across Pakistan, 7-day returns. ${product.description?.slice(0, 100) || `Shop ${productCategory} at Gen Z Storee.`}` : "Loading product details..."}
+        description={productDescription}
         keywords={product ? `buy ${productName} in Pakistan, ${productName} price in Pakistan, ${productCategory} Pakistan, ${productName} Gen Z Storee, Cash on Delivery` : ""}
         canonical={canonicalPath}
         ogType="product"
         ogImage={productImage || undefined}
+        productPrice={product ? salePrice : undefined}
+        productCurrency="PKR"
         jsonLd={productJsonLd}
       />
       <Header />

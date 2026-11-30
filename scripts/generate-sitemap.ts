@@ -14,44 +14,52 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 
 interface SitemapEntry {
   path: string;
+  // lastmod is only set when it reflects a real content change (product /
+  // blog updated_at). Static pages omit it: stamping every URL with the
+  // build date makes lastmod meaningless and Google ignores it then.
+  // changefreq and priority are NOT emitted: Google ignores both.
   lastmod?: string;
-  changefreq?:
-    | "always"
-    | "hourly"
-    | "daily"
-    | "weekly"
-    | "monthly"
-    | "yearly"
-    | "never";
-  priority?: string;
 }
 
 const today = new Date().toISOString().slice(0, 10);
 
+// Static routes: every category page that exists in src/pages/Category.tsx
+// (both the store's own slugs and the catalogue slugs in productStore).
 const staticEntries: SitemapEntry[] = [
-  { path: "/", changefreq: "daily", priority: "1.0", lastmod: today },
-  { path: "/category/shop", changefreq: "daily", priority: "0.9", lastmod: today },
-  { path: "/category/trending-now", changefreq: "daily", priority: "0.9", lastmod: today },
-  { path: "/category/fashion-apparel", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/pet-food-supplies", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/beauty-skincare", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/home-kitchen", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/electronics", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/tech-gadgets", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/fitness-outdoors", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/health-wellness", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/toys-games", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/bags-accessories", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/jewellery-watches", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/category/digital-gifts", changefreq: "weekly", priority: "0.8", lastmod: today },
-  { path: "/blog", changefreq: "daily", priority: "0.8", lastmod: today },
-  { path: "/faq", changefreq: "monthly", priority: "0.5", lastmod: today },
-  { path: "/about/our-story", changefreq: "monthly", priority: "0.5", lastmod: today },
-  { path: "/about/customer-care", changefreq: "monthly", priority: "0.5", lastmod: today },
-  { path: "/about/delivery-info", changefreq: "monthly", priority: "0.5", lastmod: today },
-  { path: "/about/return-policy", changefreq: "monthly", priority: "0.5", lastmod: today },
-  { path: "/privacy-policy", changefreq: "yearly", priority: "0.3", lastmod: today },
-  { path: "/terms-of-service", changefreq: "yearly", priority: "0.3", lastmod: today },
+  { path: "/" },
+  { path: "/category/shop" },
+  { path: "/category/trending-now" },
+  { path: "/category/trending-collection" },
+  { path: "/category/fashion-apparel" },
+  { path: "/category/womens-unstitched" },
+  { path: "/category/womens-stitched" },
+  { path: "/category/mens-clothing" },
+  { path: "/category/perfumes" },
+  { path: "/category/jewellery" },
+  { path: "/category/jewellery-watches" },
+  { path: "/category/electronics" },
+  { path: "/category/tech-gadgets" },
+  { path: "/category/beauty-skincare" },
+  { path: "/category/beauty-health" },
+  { path: "/category/mobile-accessories" },
+  { path: "/category/home-kitchen" },
+  { path: "/category/home-gifts" },
+  { path: "/category/bags-accessories" },
+  { path: "/category/bags-clutches" },
+  { path: "/category/kids-baby" },
+  { path: "/category/fitness-outdoors" },
+  { path: "/category/health-wellness" },
+  { path: "/category/toys-games" },
+  { path: "/category/pet-food-supplies" },
+  { path: "/category/digital-gifts" },
+  { path: "/blog" },
+  { path: "/faq" },
+  { path: "/about/our-story" },
+  { path: "/about/customer-care" },
+  { path: "/about/delivery-info" },
+  { path: "/about/return-policy" },
+  { path: "/privacy-policy" },
+  { path: "/terms-of-service" },
 ];
 
 async function fetchRows<T>(path: string): Promise<T[]> {
@@ -92,8 +100,6 @@ function generateSitemap(entries: SitemapEntry[]) {
       `  <url>`,
       `    <loc>${xmlEscape(BASE_URL + e.path)}</loc>`,
       e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
-      e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-      e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,
     ]
       .filter(Boolean)
@@ -123,8 +129,6 @@ async function main() {
   const productEntries: SitemapEntry[] = products.map((p) => ({
     path: `/product/${p.slug || p.id}`,
     lastmod: (p.updated_at || today).slice(0, 10),
-    changefreq: "weekly",
-    priority: "0.7",
   }));
   if (slugFallbacks > 0) {
     console.warn(`[sitemap] ${slugFallbacks} product(s) have no slug and fell back to UUID URLs — backfill slugs in the admin panel.`);
@@ -133,8 +137,6 @@ async function main() {
   const blogEntries: SitemapEntry[] = posts.map((p) => ({
     path: `/blog/${p.slug}`,
     lastmod: (p.updated_at || today).slice(0, 10),
-    changefreq: "monthly",
-    priority: "0.6",
   }));
 
   const entries = [...staticEntries, ...productEntries, ...blogEntries];

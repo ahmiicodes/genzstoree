@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
-import { TrendingUp, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
 const BestSellers = () => {
@@ -39,10 +39,6 @@ const BestSellers = () => {
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-3">
-              <TrendingUp size={12} className="text-primary" />
-              <span className="text-primary text-xs font-bold tracking-wider uppercase">Most Popular</span>
-            </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
               Best Sellers
             </h2>
@@ -54,7 +50,7 @@ const BestSellers = () => {
             to="/category/shop"
             className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
-            See All
+            View all products
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -70,7 +66,7 @@ const BestSellers = () => {
                 <ProductImage
                   src={product.image}
                   alt={`${product.name} - Buy`}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
                 {product.discount_percent && (
@@ -87,7 +83,7 @@ const BestSellers = () => {
                   {product.name}
                 </h3>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-primary font-bold">{formatPrice(product.price)}</span>
+                  <span className="text-primary font-bold text-base">{formatPrice(product.price)}</span>
                   {product.original_price && (
                     <span className="text-muted-foreground text-xs line-through">{formatPrice(product.original_price)}</span>
                   )}
@@ -99,7 +95,7 @@ const BestSellers = () => {
 
         <div className="text-center mt-8 md:hidden">
           <Link to="/category/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-            View All Best Sellers <ArrowRight size={14} />
+            View all products <ArrowRight size={14} />
           </Link>
         </div>
       </div>

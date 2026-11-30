@@ -37,12 +37,12 @@ const Blog = () => {
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "Gen Z Store Blog",
-    "description": "Fashion trends, shopping guides, and product reviews for online shopping in.",
+    "name": "Gen Z Storee Blog",
+    "description": "Fashion trends, shopping guides, and product reviews for online shopping in Pakistan.",
     "url": "https://www.genzstoree.site/blog",
     "publisher": {
       "@type": "Organization",
-      "name": "Gen Z Store",
+      "name": "Gen Z Storee",
       "url": "https://www.genzstoree.site"
     }
   };
@@ -50,9 +50,9 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Blog — Fashion Trends, Shopping Guides & Tips | Gen Z Store"
-        description="Read the latest fashion trends, trending collection guides, perfume reviews, and online shopping tips in. Expert advice from Gen Z Store blog."
-        keywords="Gen Z Store blog, fashion trends, trending collection guide, online shopping tips, perfume reviews, shopping guide"
+        title="Blog — Fashion Trends, Shopping Guides & Tips | Gen Z Storee"
+        description="Read the latest fashion trends, trending collection guides, perfume reviews, and online shopping tips in Pakistan. Expert advice from the Gen Z Storee blog."
+        keywords="Gen Z Storee blog, fashion trends, trending collection guide, online shopping tips, perfume reviews, shopping guide"
         canonical="/blog"
         jsonLd={blogJsonLd}
       />
@@ -63,10 +63,10 @@ const Blog = () => {
           {/* Hero */}
           <div className="text-center mb-12">
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Gen Z Store Blog
+              Gen Z Storee Blog
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Fashion trends, shopping guides, and expert tips for online shopping in
+              Fashion trends, shopping guides, and expert tips for online shopping in Pakistan
             </p>
           </div>
 

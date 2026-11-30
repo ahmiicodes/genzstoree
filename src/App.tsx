@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,31 +9,41 @@ import { CartProvider } from "./lib/cartStore";
 import { AuthProvider } from "./hooks/useAuth";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatBot from "./components/ChatBot";
-import Index from "./pages/Index";
-import Login from "./pages/auth/Login";
-import Signup from "./pages/auth/Signup";
-import ForgotPassword from "./pages/auth/ForgotPassword";
-import ResetPassword from "./pages/auth/ResetPassword";
-import Account from "./pages/Account";
-import Category from "./pages/Category";
-import ProductDetail from "./pages/ProductDetail";
-import Checkout from "./pages/Checkout";
-import OrderForm from "./pages/OrderForm";
-import NotFound from "./pages/NotFound";
-import OurStory from "./pages/about/OurStory";
-import CustomerCare from "./pages/about/CustomerCare";
-import DeliveryInfo from "./pages/about/DeliveryInfo";
-import ReturnPolicy from "./pages/about/ReturnPolicy";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import FAQ from "./pages/FAQ";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import DigitalGiftOrder from "./pages/DigitalGiftOrder";
+
+// Route code-splitting: every page was eagerly imported, so the first load
+// shipped one 1,587 kB JS bundle. Pages now load on demand; the homepage
+// chunk stays small and admin/auth/checkout code is only fetched when used.
+const Index = lazy(() => import("./pages/Index"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const Signup = lazy(() => import("./pages/auth/Signup"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
+const Account = lazy(() => import("./pages/Account"));
+const Category = lazy(() => import("./pages/Category"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderForm = lazy(() => import("./pages/OrderForm"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const OurStory = lazy(() => import("./pages/about/OurStory"));
+const CustomerCare = lazy(() => import("./pages/about/CustomerCare"));
+const DeliveryInfo = lazy(() => import("./pages/about/DeliveryInfo"));
+const ReturnPolicy = lazy(() => import("./pages/about/ReturnPolicy"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const DigitalGiftOrder = lazy(() => import("./pages/DigitalGiftOrder"));
 
 const queryClient = new QueryClient();
+
+const PageFallback = () => (
+  <div className="min-h-screen bg-background flex items-center justify-center">
+    <p className="text-muted-foreground animate-pulse">Loading…</p>
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -44,6 +55,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/category/:category" element={<Category />} />
@@ -76,6 +88,7 @@ const App = () => (
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <ChatBot />
         </BrowserRouter>
       </TooltipProvider>

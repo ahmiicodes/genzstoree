@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
-import { Link } from "react-router-dom";
-import { ShoppingBag as BagIcon } from "lucide-react";
+import { useState, useRef, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ShoppingBag as BagIcon, ArrowRight } from "lucide-react";
 import { useCart } from "@/lib/cartStore";
 import { categories } from "@/lib/productStore";
 import ShoppingBag from "./ShoppingBag";
@@ -10,10 +10,23 @@ const Navigation = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const { itemCount, setIsOpen } = useCart();
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navigate = useNavigate();
 
   const popularSearches = ["Trending Suits", "Perfumes", "Jewellery", "Skincare", "Men's Track Suits", "Gift Websites"];
+
+  const runSearch = (q: string) => {
+    const query = q.trim();
+    setIsSearchOpen(false);
+    navigate(query ? `/category/shop?q=${encodeURIComponent(query)}` : "/category/shop");
+  };
+
+  const onSearchSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    runSearch(searchQuery);
+  };
 
   const handleMouseEnter = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
@@ -94,7 +107,8 @@ const Navigation = () => {
                       className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary/10 transition-all duration-300"
                       onClick={() => setIsProductsOpen(false)}
                     >
-                      View All →
+                      View all
+                      <ArrowRight size={14} />
                     </Link>
                   </div>
                 </div>
@@ -121,7 +135,7 @@ const Navigation = () => {
             <button onClick={() => setIsOpen(true)} className="p-2 text-foreground/60 hover:text-primary transition-colors duration-300 relative" aria-label="Shopping bag">
               <BagIcon className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-destructive text-destructive-foreground text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 bg-destructive text-destructive-foreground text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {itemCount}
                 </span>
               )}
@@ -136,26 +150,40 @@ const Navigation = () => {
         {isSearchOpen && (
           <div className="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
             <div className="px-6 py-8">
-              <div className="max-w-2xl mx-auto">
+              <form className="max-w-2xl mx-auto" role="search" onSubmit={onSearchSubmit}>
                 <div className="relative mb-8">
                   <div className="flex items-center border-b border-primary/30 pb-2">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5 text-primary mr-3">
                       <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
-                    <input type="text" placeholder="Search products..." className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-lg font-light" autoFocus />
+                    <label htmlFor="nav-search" className="sr-only">Search products</label>
+                    <input
+                      id="nav-search"
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search products..."
+                      className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-lg font-light"
+                      autoFocus
+                    />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-muted-foreground text-xs font-light mb-4 tracking-widest uppercase">Popular Searches</h3>
+                  <h3 className="text-muted-foreground text-xs font-light mb-4">Popular searches</h3>
                   <div className="flex flex-wrap gap-3">
                     {popularSearches.map((search, index) => (
-                      <button key={index} className="text-foreground/60 hover:text-primary hover:border-primary/50 text-sm font-light py-2 px-4 border border-border rounded-full transition-all duration-300">
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => runSearch(search)}
+                        className="text-foreground/60 hover:text-primary hover:border-primary/50 text-sm font-light py-2 px-4 border border-border rounded-full transition-all duration-300"
+                      >
                         {search}
                       </button>
                     ))}
                   </div>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         )}
@@ -165,7 +193,7 @@ const Navigation = () => {
           <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
             <div className="px-6 py-6">
               <Link to="/" className="block text-sm font-medium text-foreground py-2.5" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
-              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2 mt-4 font-medium">Categories</p>
+              <p className="text-xs text-muted-foreground mb-2 mt-4 font-medium">Categories</p>
               <div className="space-y-1">
                 {categories.map((cat) => (
                   <Link

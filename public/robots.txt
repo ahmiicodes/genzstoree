@@ -2,7 +2,11 @@
 User-agent: *
 Allow: /
 
-# AI search and answer engines are welcome on public pages
+# AI search and answer engines are welcome on public pages.
+# Search citability is governed by OAI-SearchBot (ChatGPT Search),
+# Claude-SearchBot (Claude search) and PerplexityBot (Perplexity).
+# Training crawlers (GPTBot, ClaudeBot, Google-Extended) are separate:
+# allowing them here is a training-use choice, not a search choice.
 User-agent: Googlebot
 Allow: /
 
@@ -12,10 +16,28 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 # Private / non-indexable routes

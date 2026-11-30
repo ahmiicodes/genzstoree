@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, LogOut, User as UserIcon } from "lucide-react";
+import SEOHead from "@/components/SEOHead";
 
 const schema = z.object({
   full_name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -75,6 +76,7 @@ const Account = () => {
   if (loading || loadingProfile || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
+        <SEOHead title="My Account | Gen Z Storee" description="Manage your Gen Z Storee account and orders." noindex />
         <Loader2 className="w-6 h-6 animate-spin text-primary" />
       </div>
     );
@@ -82,6 +84,7 @@ const Account = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <SEOHead title="My Account | Gen Z Storee" description="Manage your Gen Z Storee account and orders." noindex />
       <Header />
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-8">

@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Lock } from "lucide-react";
+import SEOHead from "../../components/SEOHead";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -50,6 +51,7 @@ const ResetPassword = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+      <SEOHead title="Set a New Password | Gen Z Storee" description="Set a new password for your Gen Z Storee account." noindex />
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-light tracking-tight">Set new password</h1>

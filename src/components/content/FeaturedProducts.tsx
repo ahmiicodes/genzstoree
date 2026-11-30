@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
-import { ArrowRight, ShoppingBag, Flame } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
 const FeaturedProducts = () => {
@@ -37,22 +37,18 @@ const FeaturedProducts = () => {
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 border border-destructive/20 mb-3">
-              <Flame size={12} className="text-destructive" />
-              <span className="text-destructive text-xs font-bold tracking-wider uppercase">Trending Now</span>
-            </div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
               Featured Products
             </h2>
             <p className="text-muted-foreground text-sm mt-1">
-              Grab before they're gone — limited stock!
+              Trending across categories, with delivery included in the price.
             </p>
           </div>
           <Link
             to="/category/shop"
             className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm shadow-[0_4px_16px_hsl(var(--primary)/0.3)]"
           >
-            View All
+            View all products
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -68,28 +64,20 @@ const FeaturedProducts = () => {
                 <ProductImage
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                {/* Discount badge */}
+                {/* Discount badge — the red badge already says sale; no icon needed. */}
                 {product.discount_percent && (
-                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-lg flex items-center gap-1">
-                    <Flame size={10} />
+                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-lg">
                     {product.discount_percent}% OFF
                   </div>
                 )}
                 {product.is_new && !product.discount_percent && (
-                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[10px] font-bold tracking-widest uppercase bg-primary text-primary-foreground rounded-lg">
-                    NEW
+                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[10px] font-bold bg-primary text-primary-foreground rounded-lg">
+                    New
                   </div>
                 )}
-                {/* Quick order overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                    <ShoppingBag size={12} />
-                    Quick View
-                  </span>
-                </div>
               </div>
               <div className="p-4">
                 <h3 className="text-sm font-semibold text-foreground truncate mb-2 group-hover:text-primary transition-colors">
@@ -103,14 +91,6 @@ const FeaturedProducts = () => {
                     </span>
                   )}
                 </div>
-                {product.discount_percent && (
-                  <div className="flex items-center gap-2 mt-1.5">
-                    <span className="text-[10px] font-bold text-destructive bg-destructive/10 px-2 py-0.5 rounded-md">
-                      SAVE {product.discount_percent}%
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">Limited offer</span>
-                  </div>
-                )}
               </div>
             </Link>
           ))}
@@ -122,7 +102,7 @@ const FeaturedProducts = () => {
             to="/category/shop"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl text-sm shadow-[0_4px_16px_hsl(var(--primary)/0.3)]"
           >
-            View All Products
+            View all products
             <ArrowRight size={14} />
           </Link>
         </div>

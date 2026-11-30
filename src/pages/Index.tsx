@@ -5,50 +5,38 @@ import FeaturedProducts from "../components/content/FeaturedProducts";
 
 import BestSellers from "../components/content/BestSellers";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
-import Newsletter from "../components/content/Newsletter";
 import RevealOnScroll from "../components/RevealOnScroll";
 import SEOHead from "../components/SEOHead";
 
 const Index = () => {
-  const homepageJsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Gen Z Storee",
-      "alternateName": ["GenZ Store", "Gen Z Storee"],
-      "url": "https://www.genzstoree.site",
-      "description": "Pakistan online store for trending fashion, electronics, beauty, jewellery, perfumes, and custom digital gifts. Prices in PKR, Cash on Delivery only, delivery across Pakistan.",
-      "inLanguage": "en",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.genzstoree.site/category/shop?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@context": "https://schema.org",
+  // NOTE: WebSite, Organization and OnlineStore JSON-LD live in index.html
+  // (static HTML, readable by crawlers that do not run JavaScript). They are
+  // NOT repeated here — duplicate entities confuse attribution. This page
+  // adds only its own WebPage block.
+  const homepageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.genzstoree.site/#webpage",
+    "url": "https://www.genzstoree.site/",
+    "name": "Gen Z Storee — Online Shopping in Pakistan | COD",
+    "description": "Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, free delivery in 3–5 days.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://www.genzstoree.site/#website" },
+    "about": {
       "@type": "OnlineStore",
       "name": "Gen Z Storee",
-      "url": "https://www.genzstoree.site",
-      "description": "Pakistan online store for trending products. Prices in PKR, Cash on Delivery only, delivery in 3–5 days across Pakistan.",
       "currenciesAccepted": "PKR",
       "paymentAccepted": "Cash on Delivery",
-      "areaServed": "PK",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "Supportgenz@gmail.com",
-        "contactType": "customer service",
-        "availableLanguage": ["English"]
-      }
+      "areaServed": "PK"
     }
-  ];
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Gen Z Storee — Pakistan Online Shopping: Trending Fashion, Electronics & Digital Gifts | Cash on Delivery"
-        description="Shop trending products from Gen Z Storee, Pakistan's online store. Fashion, electronics, beauty, perfumes, jewellery and custom digital gift websites. Prices in PKR, Cash on Delivery only, delivery in 3–5 days across Pakistan."
-        keywords="Gen Z Storee, GenZ Storee, Gen Z Store, Pakistan online shopping, online shopping Pakistan, COD Pakistan, cash on delivery Pakistan, trending products Pakistan, fashion online Pakistan, electronics Pakistan, perfumes Pakistan, jewellery Pakistan, digital gift websites, custom love website, surprise website"
+        title="Gen Z Storee — Online Shopping in Pakistan | COD"
+        description="Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, free delivery in 3–5 days."
+        keywords="Gen Z Storee, Pakistan online shopping, online shopping Pakistan, COD Pakistan, cash on delivery Pakistan, trending products Pakistan, fashion online Pakistan, electronics Pakistan, digital gift websites"
         canonical="/"
         jsonLd={homepageJsonLd}
       />
@@ -67,10 +55,6 @@ const Index = () => {
 
         <RevealOnScroll direction="scale">
           <FlashSaleCTA />
-        </RevealOnScroll>
-
-        <RevealOnScroll>
-          <Newsletter />
         </RevealOnScroll>
       </main>
 

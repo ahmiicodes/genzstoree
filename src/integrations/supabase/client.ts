@@ -9,10 +9,39 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
-    storage: brokeredPreviewStorage(),
-    persistSession: true,
-    autoRefreshToken: true,
-  }
-});
+// createClient throws at import time ("supabaseUrl is required.") when an
+// env var is missing, and that throw happens before React renders anything,
+// so the whole site was a blank white page after a Lovable publish lost the
+// vars. Never throw here: fall back to obviously-fake placeholder values
+// (the .invalid host can never resolve) so the app still mounts — product
+// queries just return errors and the storefront shows its empty states.
+// These placeholders are NOT real credentials. The real fix is to restore
+// VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Lovable project
+// settings and republish.
+const missingVars = [
+  !SUPABASE_URL ? 'VITE_SUPABASE_URL' : null,
+  !SUPABASE_PUBLISHABLE_KEY ? 'VITE_SUPABASE_PUBLISHABLE_KEY' : null,
+].filter((v): v is string => v !== null);
+
+/** True when the Supabase env vars are missing — the store runs degraded. */
+export const supabaseMisconfigured = missingVars.length > 0;
+
+if (supabaseMisconfigured) {
+  console.error(
+    '[Gen Z Storee] Supabase is not configured: missing ' +
+      missingVars.join(' and ') +
+      '. Set them in Lovable project settings (environment variables) and republish. ' +
+      'The store is running in degraded mode — products and sign-in are unavailable.',
+  );
+}
+
+export const supabase = createClient<Database>(
+  SUPABASE_URL || 'https://missing-supabase-url.invalid',
+  SUPABASE_PUBLISHABLE_KEY || 'missing-supabase-key',
+  {
+    auth: {
+      storage: brokeredPreviewStorage(),
+      persistSession: true,
+      autoRefreshToken: true,
+    }
+  });

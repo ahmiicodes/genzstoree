@@ -3,10 +3,12 @@ import Footer from "../../components/footer/Footer";
 import PageHeader from "../../components/about/PageHeader";
 import ContentSection from "../../components/about/ContentSection";
 import AboutSidebar from "../../components/about/AboutSidebar";
+import SEOHead from "../../components/SEOHead";
 
 const DeliveryInfo = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead title="Delivery Info — Gen Z Storee Pakistan" description="Delivery across Pakistan in 3–5 days, free delivery included in the listed price. Cash on Delivery only, pay in cash on arrival." canonical="/about/delivery-info" />
       <Header />
       
       <div className="flex">

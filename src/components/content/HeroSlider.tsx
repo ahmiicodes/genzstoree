@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ArrowRight, Flame, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, Truck, Banknote, RotateCcw } from "lucide-react";
 import heroSlide1 from "@/assets/hero-slide-1.jpg";
 import heroSlide2 from "@/assets/hero-slide-2.jpg";
 import heroSlide3 from "@/assets/hero-slide-3.jpg";
@@ -9,32 +9,33 @@ const slides = [
   {
     image: heroSlide1,
     title: "Premium Western Fashion",
-    subtitle: "Trending styles across Pakistan — Up to 50% OFF.",
-    badge: "🔥 SALE LIVE",
+    subtitle: "Trending styles across Pakistan, priced in PKR with delivery included.",
+    badge: "Sale live",
     link: "/category/fashion-apparel",
-    cta: "Shop Collection",
+    cta: "Shop fashion",
   },
   {
     image: heroSlide2,
     title: "Pet, Beauty & Lifestyle",
-    subtitle: "Premium pet food, skincare and everyday essentials — delivered across Pakistan.",
-    badge: "⭐ NEW IN",
+    subtitle: "Pet food, skincare and everyday essentials, delivered across Pakistan.",
+    badge: "New in",
     link: "/category/shop",
-    cta: "Shop New Arrivals",
+    cta: "Shop all products",
   },
   {
     image: heroSlide3,
     title: "Tech & Smart Gadgets",
     subtitle: "Latest electronics — pay in cash when your order arrives.",
-    badge: "⚡ FLASH DEALS",
+    badge: "Flash deals",
     link: "/category/electronics",
-    cta: "Grab Now",
+    cta: "Shop electronics",
   },
 ];
 
 const HeroSlider = () => {
   const [current, setCurrent] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const goTo = useCallback(
     (index: number) => {
@@ -50,12 +51,19 @@ const HeroSlider = () => {
   const prev = useCallback(() => goTo((current - 1 + slides.length) % slides.length), [current, goTo]);
 
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(next, 5000);
     return () => clearInterval(timer);
-  }, [next]);
+  }, [next, isPaused]);
 
   return (
-    <section className="relative w-full h-[85vh] min-h-[500px] max-h-[800px] overflow-hidden">
+    <section
+      className="relative w-full h-[85vh] min-h-[500px] max-h-[800px] overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       {slides.map((slide, i) => (
         <div
           key={i}
@@ -78,13 +86,12 @@ const HeroSlider = () => {
       <div className="absolute inset-0 z-10 flex items-end pb-16 md:pb-20">
         <div className="container mx-auto px-6 w-full">
           <div className="max-w-2xl">
-            {/* Urgency badge */}
+            {/* Badge */}
             <div
               key={`badge-${current}`}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-destructive/90 backdrop-blur-sm mb-4 animate-fade-in"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-destructive/90 backdrop-blur-sm mb-4"
             >
-              <Flame size={14} className="text-destructive-foreground animate-pulse" />
-              <span className="text-destructive-foreground text-xs font-bold tracking-wider">
+              <span className="text-destructive-foreground text-xs font-bold">
                 {slides[current].badge}
               </span>
             </div>
@@ -95,30 +102,34 @@ const HeroSlider = () => {
             >
               {slides[current].title}
             </h1>
-            <p className="text-white/80 text-sm md:text-lg mb-6 max-w-lg animate-fade-in stagger-1 opacity-0">
+            <p className="text-white/80 text-sm md:text-lg mb-6 max-w-lg">
               {slides[current].subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 animate-fade-in stagger-2 opacity-0">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 to={slides[current].link}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm tracking-wider shadow-[0_4px_24px_hsl(var(--primary)/0.5)] hover:shadow-[0_8px_32px_hsl(var(--primary)/0.6)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm shadow-[0_4px_24px_hsl(var(--primary)/0.5)] hover:shadow-[0_8px_32px_hsl(var(--primary)/0.6)] hover:-translate-y-0.5"
               >
                 {slides[current].cta}
                 <ArrowRight size={16} />
               </Link>
             </div>
 
-            {/* Trust badge */}
-            <div className="flex flex-wrap items-center gap-2 md:gap-4 mt-6 animate-fade-in stagger-3 opacity-0">
-              <div className="flex items-center gap-1.5 text-white/60 text-xs">
-                <Clock size={12} />
-                <span>Limited Stock</span>
-              </div>
-              <span className="text-white/30 hidden md:inline">•</span>
-              <span className="text-white/60 text-xs">🇵🇰 Delivery across Pakistan</span>
-              <span className="text-white/30 hidden md:inline">•</span>
-              <span className="text-white/60 text-xs">💵 Cash on Delivery</span>
+            {/* Trust row — the three facts that decide an order, as icons and plain words. */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6">
+              <span className="flex items-center gap-1.5 text-white/70 text-xs">
+                <Truck size={14} />
+                Free delivery across Pakistan
+              </span>
+              <span className="flex items-center gap-1.5 text-white/70 text-xs">
+                <Banknote size={14} />
+                Cash on Delivery
+              </span>
+              <span className="flex items-center gap-1.5 text-white/70 text-xs">
+                <RotateCcw size={14} />
+                7-day returns
+              </span>
             </div>
           </div>
         </div>
@@ -134,6 +145,7 @@ const HeroSlider = () => {
               i === current ? "w-8 bg-primary" : "w-4 bg-white/40 hover:bg-white/60"
             }`}
             aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === current}
           />
         ))}
       </div>

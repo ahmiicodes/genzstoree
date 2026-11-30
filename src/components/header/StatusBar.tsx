@@ -1,29 +1,15 @@
-import { useEffect, useState } from "react";
-
+/**
+ * One static line with the three facts a first-time visitor needs:
+ * cash on delivery, free delivery included, 3–5 days across Pakistan.
+ * No rotation, no fade — a status bar should not demand attention
+ * every few seconds.
+ */
 const StatusBar = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const usps = [
-    "Delivery in 3–5 days across Pakistan",
-    "Cash on Delivery (COD) · Pay in cash on arrival",
-    "7-day easy returns · Prices in PKR (Rs.)"
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % usps.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [usps.length]);
-
   return (
     <div className="bg-secondary text-secondary-foreground py-2.5">
       <div className="container mx-auto px-4 text-center">
-        <p 
-          key={currentIndex}
-          className="text-sm font-medium transition-all duration-700 ease-in-out opacity-100 animate-fade-in"
-        >
-          {usps[currentIndex]}
+        <p className="text-sm font-medium">
+          Cash on Delivery across Pakistan — delivery in 3–5 days, free delivery included in the price.
         </p>
       </div>
     </div>

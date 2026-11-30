@@ -15,7 +15,7 @@ import {
   type Product,
 } from "@/lib/productStore";
 import { useCart } from "@/lib/cartStore";
-import { Flame, Truck, ShieldCheck, RotateCcw, Clock, ShoppingBag, Check, Star, Banknote, MessageCircle } from "lucide-react";
+import { Flame, Truck, ShieldCheck, RotateCcw, ShoppingBag, Check, Star, Banknote, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import ProductDescription from "./ProductDescription";
 
@@ -139,13 +139,6 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
               <span className="text-green-600 dark:text-green-400 ml-2">You save {formatPKR(bundleSaving)}</span>
             )}
           </p>
-        )}
-
-        {discountPercent && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/20">
-            <Clock size={14} className="text-destructive animate-pulse" />
-            <span className="text-xs font-semibold text-destructive">🔥 Sale ends soon — Don't miss out!</span>
-          </div>
         )}
       </div>
 
@@ -305,7 +298,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
           className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
         >
           <Flame size={18} />
-          🔥 Order Now — 50% OFF Sale!
+          Order Now
         </Button>
 
         <p className="text-xs text-center text-muted-foreground">

@@ -7,10 +7,12 @@ import { Input } from "../../components/ui/input";
 import { Textarea } from "../../components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../components/ui/accordion";
 import AboutSidebar from "../../components/about/AboutSidebar";
+import SEOHead from "../../components/SEOHead";
 
 const CustomerCare = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead title="Customer Care — Gen Z Storee Pakistan" description="Contact Gen Z Storee support on WhatsApp 0326 3820112 or email Supportgenz@gmail.com. Mon–Sat, 10AM–8PM PKT." canonical="/about/customer-care" />
       <Header />
       
       <div className="flex">

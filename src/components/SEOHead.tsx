@@ -9,6 +9,9 @@ interface SEOHeadProps {
   ogType?: string;
   jsonLd?: object | object[];
   noindex?: boolean;
+  /** Product price for Open Graph product tags (ProductDetail only). */
+  productPrice?: string | number;
+  productCurrency?: string;
 }
 
 const BASE_URL = "https://www.genzstoree.site";
@@ -23,6 +26,8 @@ const SEOHead = ({
   ogType = "website",
   jsonLd,
   noindex = false,
+  productPrice,
+  productCurrency = "PKR",
 }: SEOHeadProps) => {
   const fullCanonical = canonical ? `${BASE_URL}${canonical}` : undefined;
 
@@ -50,6 +55,14 @@ const SEOHead = ({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content="Gen Z Storee — Pakistan Online Store, Cash on Delivery" />
+
+      {/* Open Graph product price (product pages only) */}
+      {productPrice !== undefined && (
+        <>
+          <meta property="product:price:amount" content={String(productPrice)} />
+          <meta property="product:price:currency" content={productCurrency} />
+        </>
+      )}
 
       {/* JSON-LD */}
       {jsonLd && (

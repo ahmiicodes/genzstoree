@@ -3,10 +3,12 @@ import Footer from "../../components/footer/Footer";
 import PageHeader from "../../components/about/PageHeader";
 import ContentSection from "../../components/about/ContentSection";
 import AboutSidebar from "../../components/about/AboutSidebar";
+import SEOHead from "../../components/SEOHead";
 
 const OurStory = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead title="Our Story — Gen Z Storee Pakistan" description="Gen Z Storee is Pakistan's online store for trending fashion, electronics, beauty and digital gifts. Prices in PKR, Cash on Delivery only." canonical="/about/our-story" />
       <Header />
       
       <div className="flex">
