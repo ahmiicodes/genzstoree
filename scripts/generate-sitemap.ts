@@ -5,9 +5,12 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 
 const BASE_URL = "https://www.genzstoree.site";
-const SUPABASE_URL = "https://wxpxwmkkyvjiluchsioh.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4cHh3bWtreXZqaWx1Y2hzaW9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4MDcxOTgsImV4cCI6MjA4ODM4MzE5OH0.rJOdgr_k6NPtCbA5qBGU27cSJmBgMrnZBLxGFiPMgGk";
+// SECURITY: the Supabase anon key used to be hardcoded in this file and is
+// committed in git history — it MUST be rotated in the Supabase dashboard.
+// The key now comes from the environment only; never paste a key here.
+const SUPABASE_URL =
+  process.env.SUPABASE_URL || "https://wxpxwmkkyvjiluchsioh.supabase.co";
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
 
 interface SitemapEntry {
   path: string;
@@ -52,6 +55,10 @@ const staticEntries: SitemapEntry[] = [
 ];
 
 async function fetchRows<T>(path: string): Promise<T[]> {
+  if (!SUPABASE_ANON_KEY) {
+    console.warn("[sitemap] SUPABASE_ANON_KEY is not set — skipping dynamic rows (static routes only). Set it in .env (never commit it).");
+    return [];
+  }
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       headers: {
@@ -102,19 +109,26 @@ function generateSitemap(entries: SitemapEntry[]) {
 }
 
 async function main() {
-  const products = await fetchRows<{ id: string; updated_at: string }>(
-    "products?select=id,updated_at&is_hidden=eq.false&order=updated_at.desc",
+  // Product URLs use the SEO slug (/product/<slug>). UUID is only a fallback
+  // for products whose slug is missing (pre-migration rows) — those are
+  // counted and logged so the owner can backfill slugs.
+  const products = await fetchRows<{ id: string; slug: string | null; name: string | null; updated_at: string }>(
+    "products?select=id,slug,name,updated_at&is_hidden=eq.false&order=updated_at.desc",
   );
   const posts = await fetchRows<{ slug: string; updated_at: string }>(
     "blog_posts?select=slug,updated_at&published=eq.true&order=updated_at.desc",
   );
 
+  const slugFallbacks = products.filter((p) => !p.slug).length;
   const productEntries: SitemapEntry[] = products.map((p) => ({
-    path: `/product/${p.id}`,
+    path: `/product/${p.slug || p.id}`,
     lastmod: (p.updated_at || today).slice(0, 10),
     changefreq: "weekly",
     priority: "0.7",
   }));
+  if (slugFallbacks > 0) {
+    console.warn(`[sitemap] ${slugFallbacks} product(s) have no slug and fell back to UUID URLs — backfill slugs in the admin panel.`);
+  }
 
   const blogEntries: SitemapEntry[] = posts.map((p) => ({
     path: `/blog/${p.slug}`,

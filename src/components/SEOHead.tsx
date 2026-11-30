@@ -15,9 +15,9 @@ const BASE_URL = "https://www.genzstoree.site";
 const DEFAULT_OG_IMAGE = "https://www.genzstoree.site/og-image.png";
 
 const SEOHead = ({
-  title = "Gen Z Store — Trending Fashion, Tech & Digital Gifts",
-  description = "Shop trending fashion, electronics, beauty, jewellery and custom digital gift websites at Gen Z Store. Secure checkout, worldwide shipping.",
-  keywords = "Gen Z Store, GenZ Store, global online store, trending products, fashion online, electronics, perfumes, jewellery, digital gift websites, custom love website, surprise website",
+  title = "Gen Z Storee — Trending Fashion, Tech & Digital Gifts in Pakistan",
+  description = "Shop trending fashion, electronics, beauty, jewellery and custom digital gift websites at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days.",
+  keywords = "Gen Z Storee, GenZ Storee, Pakistan online shopping, Cash on Delivery Pakistan, trending products, fashion online, electronics, perfumes, jewellery, digital gift websites, custom love website, surprise website",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
@@ -39,17 +39,17 @@ const SEOHead = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:alt" content="Gen Z Store — Global Online Marketplace" />
+      <meta property="og:image:alt" content="Gen Z Storee — Pakistan Online Store, Cash on Delivery" />
       {fullCanonical && <meta property="og:url" content={fullCanonical} />}
-      <meta property="og:site_name" content="Gen Z Store" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:site_name" content="Gen Z Storee" />
+      <meta property="og:locale" content="en_PK" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content="Gen Z Store — Global Online Marketplace" />
+      <meta name="twitter:image:alt" content="Gen Z Storee — Pakistan Online Store, Cash on Delivery" />
 
       {/* JSON-LD */}
       {jsonLd && (

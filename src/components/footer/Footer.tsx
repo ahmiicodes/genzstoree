@@ -11,7 +11,7 @@ const Footer = () => {
             <span className="font-display text-2xl font-bold text-foreground">Storee</span>
           </div>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
-            Global online marketplace — curated trending fashion, beauty, electronics, jewellery & custom digital gifts. Worldwide shipping, secure checkout.
+            Pakistan online store — curated trending fashion, beauty, electronics, jewellery & custom digital gifts. Delivery across Pakistan, Cash on Delivery only.
           </p>
           <div className="luxury-divider mt-6" />
         </div>
@@ -25,7 +25,8 @@ const Footer = () => {
                 Supportgenz@gmail.com
               </a>
               <p>24/7 customer support</p>
-              <p className="text-gold font-medium">Secure global checkout</p>
+              <p className="text-gold font-medium">Cash on Delivery (COD) only — no online payment</p>
+              <a href="https://wa.me/923263820112" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">WhatsApp (support only): 0326 3820112</a>
             </div>
           </div>
 
@@ -98,8 +99,8 @@ const Footer = () => {
               ))}
             </div>
             <div className="p-3 border border-gold/20 rounded">
-              <p className="text-xs text-gold font-medium">Secure Payment</p>
-              <p className="text-xs text-muted-foreground mt-1">Credit/Debit cards · Apple Pay · Google Pay — all encrypted</p>
+              <p className="text-xs text-gold font-medium">Cash on Delivery</p>
+              <p className="text-xs text-muted-foreground mt-1">Pay in cash when your order arrives. No cards, no online payment.</p>
             </div>
           </div>
         </div>
@@ -108,7 +109,7 @@ const Footer = () => {
       <div className="border-t border-border/50 -mx-6 px-6 pt-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs font-light text-muted-foreground mb-1 md:mb-0">
-            © 2026 Gen Z Storee. All rights reserved. Shipping worldwide.
+            © 2026 Gen Z Storee. All rights reserved. Delivery across Pakistan.
           </p>
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Privacy Policy</Link>

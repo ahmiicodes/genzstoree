@@ -1,5 +1,21 @@
-# Gen Z Store — Global Online Marketplace
+# Gen Z Storee — Pakistan Online Store
 User-agent: *
+Allow: /
+
+# AI search and answer engines are welcome on public pages
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 # Private / non-indexable routes

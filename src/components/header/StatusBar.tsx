@@ -4,9 +4,9 @@ const StatusBar = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const usps = [
-    "Free worldwide shipping on orders over $50",
-    "Secure checkout · Apple Pay · Google Pay · Cards",
-    "30-day hassle-free returns · 100% authentic"
+    "Delivery in 3–5 days across Pakistan",
+    "Cash on Delivery (COD) · Pay in cash on arrival",
+    "7-day easy returns · Prices in PKR (Rs.)"
   ];
 
   useEffect(() => {

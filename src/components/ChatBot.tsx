@@ -161,10 +161,10 @@ const ChatBot = () => {
                   <Bot className="w-6 h-6 text-primary" />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Hi! 👋 I'm your shopping assistant. Ask me about products, delivery, or anything else!
+                  Hi! 👋 I'm your shopping assistant. Ask me about products, delivery across Pakistan, or Cash on Delivery!
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center">
-                  {["What's new?", "Delivery info", "Return policy"].map((q) => (
+                  {["Cash on Delivery (COD)", "Delivery info", "Return policy"].map((q) => (
                     <button
                       key={q}
                       onClick={() => { setInput(q); }}

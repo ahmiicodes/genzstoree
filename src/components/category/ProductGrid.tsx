@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Pagination from "./Pagination";
 import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+
+// Product cards link to the SEO slug URL; the UUID still resolves as a fallback.
 import { Flame, ShoppingBag } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
@@ -65,7 +67,7 @@ const ProductGrid = () => {
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
             {products.map((product, i) => (
-              <Link key={product.id} to={`/product/${product.id}`} className="group block" style={{ animationDelay: `${i * 0.03}s` }}>
+              <Link key={product.id} to={`/product/${product.slug || product.id}`} className="group block" style={{ animationDelay: `${i * 0.03}s` }}>
                 <div className="bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300 animate-fade-in opacity-0">
                   <div className="aspect-square overflow-hidden relative">
                     <ProductImage

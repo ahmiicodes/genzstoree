@@ -9,7 +9,7 @@ const slides = [
   {
     image: heroSlide1,
     title: "Premium Western Fashion",
-    subtitle: "Trending styles shipped worldwide — Up to 50% OFF.",
+    subtitle: "Trending styles across Pakistan — Up to 50% OFF.",
     badge: "🔥 SALE LIVE",
     link: "/category/fashion-apparel",
     cta: "Shop Collection",
@@ -17,7 +17,7 @@ const slides = [
   {
     image: heroSlide2,
     title: "Pet, Beauty & Lifestyle",
-    subtitle: "Premium pet food, skincare and everyday essentials — delivered globally.",
+    subtitle: "Premium pet food, skincare and everyday essentials — delivered across Pakistan.",
     badge: "⭐ NEW IN",
     link: "/category/shop",
     cta: "Shop New Arrivals",
@@ -25,7 +25,7 @@ const slides = [
   {
     image: heroSlide3,
     title: "Tech & Smart Gadgets",
-    subtitle: "Latest electronics with secure checkout & worldwide shipping.",
+    subtitle: "Latest electronics — pay in cash when your order arrives.",
     badge: "⚡ FLASH DEALS",
     link: "/category/electronics",
     cta: "Grab Now",
@@ -116,9 +116,9 @@ const HeroSlider = () => {
                 <span>Limited Stock</span>
               </div>
               <span className="text-white/30 hidden md:inline">•</span>
-              <span className="text-white/60 text-xs">🌍 Worldwide Shipping</span>
+              <span className="text-white/60 text-xs">🇵🇰 Delivery across Pakistan</span>
               <span className="text-white/30 hidden md:inline">•</span>
-              <span className="text-white/60 text-xs">🔒 Secure Checkout</span>
+              <span className="text-white/60 text-xs">💵 Cash on Delivery</span>
             </div>
           </div>
         </div>

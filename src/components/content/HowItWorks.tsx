@@ -13,13 +13,13 @@ const steps = [
   },
   {
     icon: ShieldCheck,
-    title: "Secure Checkout",
-    description: "Complete your purchase with Cash on Delivery — easy & safe.",
+    title: "Cash on Delivery",
+    description: "Pay in cash when your order arrives — no advance payment, no online payment.",
   },
   {
     icon: Truck,
     title: "Fast Delivery",
-    description: "Receive your order at your doorstep within 3-5 business days.",
+    description: "Receive your order at your doorstep across Pakistan within 3-5 days.",
   },
 ];
 

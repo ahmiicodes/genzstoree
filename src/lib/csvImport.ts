@@ -99,6 +99,12 @@ export function parseProductsCsv(csv: string): ParseResult {
       price: get("price"),
       original_price: get("original_price") || null,
       discount_percent: parseInteger(get("discount_percent")),
+      markaz_serial: get("markaz_serial") || null,
+      markaz_cost_pkr: parseInteger(get("markaz_cost_pkr")),
+      delivery_fee_pkr: parseInteger(get("delivery_fee_pkr")),
+      cod_fee_pkr: parseInteger(get("cod_fee_pkr")),
+      bundle_2_discount_pct: parseInteger(get("bundle_2_discount_pct")),
+      bundle_3_discount_pct: parseInteger(get("bundle_3_discount_pct")),
       image: primaryImage,
       images: finalImages,
       videos: splitList(get("videos")),
@@ -116,9 +122,9 @@ export function parseProductsCsv(csv: string): ParseResult {
   return { rows, valid, invalidCount: rows.filter((r) => r.errors.length).length };
 }
 
-export const CSV_TEMPLATE = `name,category,price,original_price,discount_percent,image,images,videos,description,is_new,sizes,stock
-"Example Tee","Fashion & Apparel","19.99","29.99","33","https://example.com/tee.jpg","https://example.com/tee.jpg|https://example.com/tee-back.jpg","","Soft cotton t-shirt","true","S:10|M:5|L:2","17"
-"Pet Food Bag","Pet Food & Supplies","24.50","","","https://example.com/petfood.jpg","","","Premium dry food","false","","100"
+export const CSV_TEMPLATE = `name,category,price,original_price,discount_percent,image,images,videos,description,is_new,sizes,stock,markaz_serial,markaz_cost_pkr,delivery_fee_pkr,cod_fee_pkr,bundle_2_discount_pct,bundle_3_discount_pct
+"Example Tee","Fashion & Apparel","2999","3999","25","https://example.com/tee.jpg","https://example.com/tee.jpg|https://example.com/tee-back.jpg","","Soft cotton t-shirt","true","S:10|M:5|L:2","17","MKZ-12345","2000","5","10"
+"Pet Food Bag","Pet Food & Supplies","2450","","","https://example.com/petfood.jpg","","","Premium dry food","false","","100","","1800","",""
 `;
 
 export function downloadCsvTemplate() {

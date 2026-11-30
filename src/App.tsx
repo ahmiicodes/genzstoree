@@ -47,6 +47,13 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/category/:category" element={<Category />} />
+            {/*
+              /product/:productId accepts a slug OR a legacy UUID
+              (ProductDetail resolves via getProductBySlugOrId).
+              TODO after the products.slug migration lands: add a
+              301 redirect from /product/<UUID> to /product/<slug>
+              so old links pass their ranking to the canonical slug URL.
+            */}
             <Route path="/product/:productId" element={<ProductDetail />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order" element={<OrderForm />} />

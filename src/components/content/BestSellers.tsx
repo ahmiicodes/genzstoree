@@ -47,7 +47,7 @@ const BestSellers = () => {
               Best Sellers
             </h2>
             <p className="text-muted-foreground text-sm mt-1">
-              Our customers' top picks across
+              Our customers' top picks across Pakistan
             </p>
           </div>
           <Link
@@ -63,7 +63,7 @@ const BestSellers = () => {
           {products.map((product, i) => (
             <Link
               key={product.id}
-              to={`/product/${product.id}`}
+              to={`/product/${product.slug || product.id}`}
               className="group bold-card overflow-hidden"
             >
               <div className="aspect-[4/5] overflow-hidden relative">

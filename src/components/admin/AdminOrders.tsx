@@ -3,8 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ShoppingCart, Search, CheckCircle, Truck, Package, Clock, Trash2, Eye, MapPin, Mail } from "lucide-react";
+import { ShoppingCart, Search, CheckCircle, Truck, Package, Clock, Archive, Eye, MapPin, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { formatPKR, parsePriceToNumber } from "@/lib/productStore";
+
+// Pakistan-only store: COD only, delivery via TCS, Leopards, M&P, PostEx.
+// All money in PKR. GMV (customer paid) is NOT profit — Markaz keeps its
+// base cost + built-in delivery/COD out of the COD cash;
+// profit = selling price − Markaz cost − delivery fee − COD fee.
+const PK_COURIERS = ["TCS", "Leopards", "M&P", "PostEx"];
 import { useToast } from "@/hooks/use-toast";
 
 interface Order {
@@ -30,6 +37,16 @@ interface Order {
   notes: string | null;
   created_at: string;
   updated_at: string;
+  // PROVISIONAL — pending DB migration; read as any until it lands.
+  markaz_order_id?: string | null;
+  markaz_status?: string | null;
+  cod_status?: string | null;
+  cod_collected_at?: string | null;
+  payout_status?: string | null;
+  payout_method?: string | null;
+  payout_received_at?: string | null;
+  payout_reference?: string | null;
+  return_status?: string | null;
 }
 
 interface OrderItem {
@@ -40,10 +57,13 @@ interface OrderItem {
   quantity: number;
   size: string | null;
   line_total: number;
+  // PROVISIONAL — cost snapshot at order time, pending DB migration.
+  markaz_serial?: string | null;
+  unit_cost_pkr?: number | null;
+  unit_price_pkr?: number | null;
+  unit_profit_pkr?: number | null;
+  bundle_tier?: number | null;
 }
-
-const fmtUSD = (n: number | null | undefined) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(Number(n) || 0);
 
 const AdminOrders = () => {
   const { toast } = useToast();
@@ -55,9 +75,58 @@ const AdminOrders = () => {
   const [items, setItems] = useState<OrderItem[]>([]);
   const [trackingDraft, setTrackingDraft] = useState({ number: "", carrier: "" });
 
+  const [itemsByOrder, setItemsByOrder] = useState<Record<string, OrderItem[]>>({});
+  const [costByProduct, setCostByProduct] = useState<Map<string, number | null>>(new Map());
+  const [feesByProduct, setFeesByProduct] = useState<Map<string, number>>(new Map());
+
   const fetchOrders = async () => {
     const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
     if (data) setOrders(data as Order[]);
+    // order_items + product costs (for profit). Both are provisional until
+    // the migration lands — a missing table/column must not break the page.
+    try {
+      const { data: itemsData } = await (supabase as any).from("order_items").select("*");
+      if (Array.isArray(itemsData)) {
+        const map: Record<string, OrderItem[]> = {};
+        (itemsData as OrderItem[] & { order_id: string }[]).forEach((it: any) => {
+          if (it.order_id) (map[it.order_id] = map[it.order_id] || []).push(it);
+        });
+        setItemsByOrder(map);
+      }
+    } catch { /* order_items table not yet migrated — profit falls back to product cost */ }
+    try {
+      const { data: prods } = await supabase.from("products").select("id,name,markaz_cost_pkr,delivery_fee_pkr,cod_fee_pkr");
+      if (Array.isArray(prods)) {
+        const m = new Map<string, number | null>();
+        const f = new Map<string, number>();
+        prods.forEach((pr: any) => {
+          m.set(pr.id, pr.markaz_cost_pkr ?? null);
+          m.set(pr.name, pr.markaz_cost_pkr ?? null);
+          const fees = (pr.delivery_fee_pkr ?? 165) + (pr.cod_fee_pkr ?? 50);
+          f.set(pr.id, fees);
+          f.set(pr.name, fees);
+        });
+        setCostByProduct(m);
+        setFeesByProduct(f);
+      }
+    } catch { /* products cost lookup unavailable */ }
+  };
+
+  const orderTotal = (o: Order) =>
+    typeof o.total === "number" && o.total > 0 ? o.total : parsePriceToNumber(o.product_price);
+
+  /** Profit for one order, or null when the Markaz cost is unknown.
+   *  Never report unknown cost as 100% profit. */
+  const orderProfit = (o: Order): number | null => {
+    const items = itemsByOrder[o.id];
+    if (items && items.length > 0) {
+      if (items.some((it) => it.unit_profit_pkr === null || it.unit_profit_pkr === undefined)) return null;
+      return items.reduce((sum, it) => sum + (it.unit_profit_pkr ?? 0) * it.quantity, 0);
+    }
+    const cost = (o.product_id && costByProduct.get(o.product_id)) ?? costByProduct.get(o.product_name);
+    if (cost === null || cost === undefined) return null;
+    const fees = (o.product_id && feesByProduct.get(o.product_id)) ?? feesByProduct.get(o.product_name) ?? 215;
+    return orderTotal(o) - cost - fees; // legacy single-item orders: quantity 1, fees once per order
   };
 
   useEffect(() => { fetchOrders(); }, []);
@@ -98,9 +167,16 @@ const AdminOrders = () => {
     fetchOrders();
   };
 
-  const handleDelete = async (id: string) => {
-    await supabase.from("orders").delete().eq("id", id);
-    toast({ title: "Order deleted" });
+  const updateField = async (id: string, patch: Record<string, unknown>) => {
+    await supabase.from("orders").update({ ...patch, updated_at: new Date().toISOString() } as any).eq("id", id);
+    fetchOrders();
+  };
+
+  // Orders are NEVER hard-deleted: archiving keeps the customer, money and
+  // Markaz trail auditable. Archived orders are hidden from the default list.
+  const handleArchive = async (id: string) => {
+    await updateField(id, { status: "archived" });
+    toast({ title: "Order archived (not deleted)" });
     setDeleteConfirm(null);
     fetchOrders();
   };
@@ -112,9 +188,15 @@ const AdminOrders = () => {
         o.product_name.toLowerCase().includes(q) ||
         (o.customer_name || "").toLowerCase().includes(q) ||
         (o.customer_email || "").toLowerCase().includes(q) ||
+        (o.customer_phone || "").toLowerCase().includes(q) ||
+        (o.tracking_number || "").toLowerCase().includes(q) ||
         (o.order_number || "").toLowerCase().includes(q) ||
         (o.country || "").toLowerCase().includes(q);
-      const matchStatus = statusFilter === "all" || o.status === statusFilter;
+      // "all" hides archived orders; pick "Archived" in the filter to see them.
+      const matchStatus =
+        statusFilter === "all"
+          ? o.status !== "archived"
+          : o.status === statusFilter;
       return matchSearch && matchStatus;
     });
   }, [orders, search, statusFilter]);
@@ -148,7 +230,7 @@ const AdminOrders = () => {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-display font-semibold text-foreground">Orders</h2>
-        <p className="text-sm text-muted-foreground mt-1">{orders.length} total orders · global fulfillment</p>
+        <p className="text-sm text-muted-foreground mt-1">{orders.filter(o => o.status !== "archived").length} active orders · Pakistan only · Cash on Delivery · {PK_COURIERS.join(" / ")}</p>
       </div>
 
       {/* Status summary cards */}
@@ -189,6 +271,8 @@ const AdminOrders = () => {
             <SelectItem value="confirmed">Confirmed</SelectItem>
             <SelectItem value="shipped">Shipped</SelectItem>
             <SelectItem value="delivered">Delivered</SelectItem>
+            <SelectItem value="cancelled">Cancelled</SelectItem>
+            <SelectItem value="archived">Archived</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -199,6 +283,10 @@ const AdminOrders = () => {
           <div className="flex-1">Product</div>
           <div className="w-32 hidden md:block">Customer</div>
           <div className="w-24 hidden md:block">Price</div>
+          <div className="w-24 hidden lg:block">Profit</div>
+          <div className="w-24 hidden lg:block">COD</div>
+          <div className="w-24 hidden lg:block">Markaz</div>
+          <div className="w-24 hidden lg:block">Payout</div>
           <div className="w-24">Status</div>
           <div className="w-36">Actions</div>
         </div>
@@ -223,7 +311,19 @@ const AdminOrders = () => {
               <p className="text-[10px] text-muted-foreground truncate">{o.customer_email || o.customer_phone || "—"}</p>
             </div>
             <div className="w-24 hidden md:block text-sm font-medium text-foreground">
-              {o.total ? fmtUSD(o.total) : o.product_price}
+              {formatPKR(orderTotal(o))}
+            </div>
+            <div className="w-24 hidden lg:block text-sm text-foreground">
+              {(() => { const pr = orderProfit(o); return pr === null ? <span className="text-xs text-muted-foreground">unknown</span> : formatPKR(pr); })()}
+            </div>
+            <div className="w-24 hidden lg:block">
+              <span className="text-[10px] px-2 py-1 rounded-full font-medium bg-muted text-muted-foreground">{o.cod_status || o.payment_status || "pending"}</span>
+            </div>
+            <div className="w-24 hidden lg:block">
+              <span className="text-[10px] px-2 py-1 rounded-full font-medium bg-muted text-muted-foreground">{o.markaz_status || "not placed"}</span>
+            </div>
+            <div className="w-24 hidden lg:block">
+              <span className="text-[10px] px-2 py-1 rounded-full font-medium bg-muted text-muted-foreground">{o.payout_status || "pending"}</span>
             </div>
             <div className="w-24">
               <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-1 rounded-full font-medium ${statusColor(o.status)}`}>
@@ -253,11 +353,12 @@ const AdminOrders = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-destructive hover:text-destructive"
+                className="h-7 w-7"
                 onClick={() => setDeleteConfirm(o.id)}
-                aria-label="Delete order"
+                aria-label="Archive order"
+                title="Archive (orders are never deleted)"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Archive className="w-3.5 h-3.5" />
               </Button>
             </div>
           </div>
@@ -313,9 +414,9 @@ const AdminOrders = () => {
                         {it.product_image && <img src={it.product_image} alt="" className="w-10 h-10 rounded object-cover" />}
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-foreground truncate">{it.product_name}</p>
-                          <p className="text-[10px] text-muted-foreground">Qty {it.quantity}{it.size ? ` · ${it.size}` : ""} · {fmtUSD(it.unit_price)} ea</p>
+                          <p className="text-[10px] text-muted-foreground">Qty {it.quantity}{it.size ? ` · ${it.size}` : ""} · {formatPKR(it.unit_price_pkr ?? it.unit_price)} ea{it.unit_profit_pkr !== null && it.unit_profit_pkr !== undefined ? ` · profit ${formatPKR(it.unit_profit_pkr)}` : " · profit unknown"}{it.bundle_tier ? ` · Buy ${it.bundle_tier}` : ""}</p>
                         </div>
-                        <p className="text-sm font-medium text-foreground">{fmtUSD(it.line_total)}</p>
+                        <p className="text-sm font-medium text-foreground">{formatPKR(it.line_total)}</p>
                       </div>
                     ))}
                   </div>
@@ -323,9 +424,10 @@ const AdminOrders = () => {
                   <p className="text-xs text-muted-foreground">{viewing.product_name} — {viewing.product_price}</p>
                 )}
                 <div className="mt-3 pt-3 border-t border-border/50 space-y-1 text-xs">
-                  <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{fmtUSD(viewing.subtotal)}</span></div>
-                  <div className="flex justify-between text-muted-foreground"><span>Shipping</span><span>{fmtUSD(viewing.shipping_total)}</span></div>
-                  <div className="flex justify-between text-sm font-semibold text-foreground pt-1"><span>Total</span><span>{fmtUSD(viewing.total)}</span></div>
+                  <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{formatPKR(viewing.subtotal)}</span></div>
+                  <div className="flex justify-between text-muted-foreground"><span>Shipping</span><span>{formatPKR(viewing.shipping_total)}</span></div>
+                  <div className="flex justify-between text-sm font-semibold text-foreground pt-1"><span>Total (GMV — customer paid)</span><span>{formatPKR(viewing.total ?? orderTotal(viewing))}</span></div>
+                  <div className="flex justify-between text-muted-foreground"><span>Profit</span><span>{(() => { const pr = orderProfit(viewing); return pr === null ? "unknown — enter Markaz cost" : formatPKR(pr); })()}</span></div>
                 </div>
               </div>
 
@@ -361,7 +463,7 @@ const AdminOrders = () => {
                 <p className="text-[11px] uppercase tracking-wide text-muted-foreground flex items-center gap-1.5"><Truck className="w-3 h-3" />Tracking</p>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <Input
-                    placeholder="Carrier (e.g. DHL, UPS, FedEx)"
+                    placeholder={`Carrier (e.g. ${PK_COURIERS.join(", ")})`}
                     value={trackingDraft.carrier}
                     onChange={e => setTrackingDraft({ ...trackingDraft, carrier: e.target.value })}
                   />
@@ -372,6 +474,53 @@ const AdminOrders = () => {
                   />
                 </div>
                 <Button onClick={saveTracking} size="sm" className="w-full">Save tracking & mark shipped</Button>
+              </div>
+
+              <div className="glass-card p-4 space-y-3">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Markaz · COD · Payout (provisional — needs DB migration)</p>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-medium text-foreground mb-1.5 block">Markaz order ID</label>
+                    <Input placeholder="Markaz order no." defaultValue={viewing.markaz_order_id || ""} onBlur={(e) => { if (e.target.value !== (viewing.markaz_order_id || "")) updateField(viewing.id, { markaz_order_id: e.target.value || null }); }} />
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-foreground mb-1.5 block">Markaz status</label>
+                    <Select value={viewing.markaz_status || "not_placed"} onValueChange={(v) => updateField(viewing.id, { markaz_status: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="not_placed">Not placed</SelectItem>
+                        <SelectItem value="placed">Placed on Markaz</SelectItem>
+                        <SelectItem value="shipped">Shipped by Markaz</SelectItem>
+                        <SelectItem value="delivered">Delivered</SelectItem>
+                        <SelectItem value="issue">Issue / returned</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-foreground mb-1.5 block">COD status</label>
+                    <Select value={viewing.cod_status || "pending"} onValueChange={(v) => updateField(viewing.id, { cod_status: v, cod_collected_at: v === "collected" ? new Date().toISOString() : viewing.cod_collected_at })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="pending">Pending</SelectItem>
+                        <SelectItem value="collected">Collected</SelectItem>
+                        <SelectItem value="refused">Refused</SelectItem>
+                        <SelectItem value="refunded">Refunded</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-foreground mb-1.5 block">Payout status</label>
+                    <Select value={viewing.payout_status || "pending"} onValueChange={(v) => updateField(viewing.id, { payout_status: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="pending">Pending</SelectItem>
+                        <SelectItem value="received">Received</SelectItem>
+                        <SelectItem value="not_applicable">Not applicable</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                {viewing.return_status && <p className="text-xs text-muted-foreground">Return: {viewing.return_status}</p>}
               </div>
 
               {viewing.notes && (
@@ -389,12 +538,12 @@ const AdminOrders = () => {
       <Dialog open={!!deleteConfirm} onOpenChange={() => setDeleteConfirm(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Delete Order</DialogTitle>
-            <DialogDescription>Are you sure? This action cannot be undone.</DialogDescription>
+            <DialogTitle>Archive Order</DialogTitle>
+            <DialogDescription>Orders are never deleted — archiving hides this order from the default list but keeps the customer, money and Markaz trail for records.</DialogDescription>
           </DialogHeader>
           <div className="flex gap-3 justify-end">
             <Button variant="outline" size="sm" onClick={() => setDeleteConfirm(null)}>Cancel</Button>
-            <Button variant="destructive" size="sm" onClick={() => deleteConfirm && handleDelete(deleteConfirm)}>Delete</Button>
+            <Button variant="default" size="sm" onClick={() => deleteConfirm && handleArchive(deleteConfirm)}>Archive</Button>
           </div>
         </DialogContent>
       </Dialog>

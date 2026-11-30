@@ -20,6 +20,7 @@ const tabs = [
 
 const slugToCategoryMap: Record<string, string[]> = {
   "trending-collection": ["Trending Collection"],
+  "shop": [],
   "women": ["Women's Unstitched", "Women's Stitched"],
   "men": ["Men's Clothing"],
   "kids": ["Kids & Baby"],

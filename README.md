@@ -1,26 +1,27 @@
 # Gen Z Storee
 
-We're going to create an e-commerce website called "Linea". It's going to be very minimalist and modern. 
+Gen Z Storee is a Pakistan online store for trending fashion, electronics, beauty, perfumes, jewellery and custom digital gift websites — built for shoppers across Pakistan.
 
-To start I only want to create the header section. It's going to be the following two component:
-1. Status bar -  A black status bar on the top showing alternating USPs (Free shipping over €50, 365 days warranty,  +100 000 happy customers  
-2.  Menu - Three nav items on the left (Shop, Support, About), a logo in the middle (use text as a placeholder for now) and on the right a search icon, user icon and shopping bag icon.
+## How it works
 
-This project was built with [Lovable](https://lovable.dev).
+- **Pakistan only:** physical products are delivered within Pakistan. No international delivery.
+- **Prices in PKR:** all prices are listed in Pakistani Rupees (Rs. / PKR).
+- **Cash on Delivery only:** customers pay in cash when their order arrives. No cards, no bank transfer, no online payment.
+- **Delivery:** 3–5 days across Pakistan (2–3 days in major cities, 5–7 days in remote areas).
+- **Returns:** 7-day return / exchange policy.
+- **Support:** WhatsApp 0326 3820112 (support only) and email Supportgenz@gmail.com. Orders are placed on the website and land in the admin panel.
 
-**Live app**: https://genzstoree.lovable.app
+## Business model
 
-## Build with Lovable
+Gen Z Storee is a reseller store. We list products on our own storefront, customers order on the website and pay Cash on Delivery, and fulfilment is handled through our trusted wholesale supply partners — the customer always buys from Gen Z Storee itself. Digital gift websites are a separate category, ordered via WhatsApp.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/51da6d97-2c99-4ced-b4e0-0bb7438ad817).
+## Tech
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- Vite 5 + React 18 + TypeScript, Tailwind CSS + shadcn/Radix, React Router
+- Supabase backend (via Lovable Cloud)
+- Live site: https://www.genzstoree.site
 
 ## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
@@ -28,3 +29,10 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Notes for contributors
+
+- Keep the teal brand colours and logo exactly as they are.
+- Keep all copy Pakistan-first: PKR pricing, Cash on Delivery only, delivery across Pakistan.
+- Do not add global / worldwide shipping, USD pricing, or card / online payment claims.
+- Do not invent customer reviews, customer counts, or shipping fees — if a figure is unverified, leave it out and flag it for the owner.

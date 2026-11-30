@@ -76,7 +76,7 @@ const FlashSaleCTA = () => {
               <br />Your Perfect Deal! 🔥
             </h2>
             <p className="text-primary-foreground/80 text-sm md:text-base max-w-lg mx-auto mb-8">
-              Thousands of happy customers worldwide. Secure card checkout. Fast global shipping.
+              Pay in cash when your order arrives. Delivery in 3–5 days across Pakistan.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -91,9 +91,9 @@ const FlashSaleCTA = () => {
             </div>
 
             <div className="flex items-center justify-center gap-4 mt-6 text-primary-foreground/60 text-xs">
-              <span>🌍 Worldwide Shipping</span>
+              <span>🇵🇰 Delivery across Pakistan</span>
               <span>•</span>
-              <span>🔒 Secure Checkout</span>
+              <span>💵 Cash on Delivery (COD)</span>
               <span>•</span>
               <span>🔄 7-Day Returns</span>
             </div>

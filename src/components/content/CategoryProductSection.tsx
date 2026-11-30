@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, type Product } from "@/lib/productStore";
+import { getProducts, formatPKR, type Product } from "@/lib/productStore";
 import {
   Carousel, CarouselContent, CarouselItem,
 } from "@/components/ui/carousel";
@@ -36,7 +36,7 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
         <CarouselContent>
           {products.map((product) => (
             <CarouselItem key={product.id} className="basis-[45%] md:basis-1/3 lg:basis-1/5 pr-3">
-              <Link to={`/product/${product.id}`} className="group block">
+              <Link to={`/product/${product.slug || product.id}`} className="group block">
                 <div className="bold-card overflow-hidden">
                   <div className="aspect-square overflow-hidden relative">
                     <ProductImage
@@ -59,7 +59,7 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
                   </div>
                   <div className="p-3 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-foreground">{product.price}</p>
+                      <p className="text-sm font-bold text-foreground">{formatPKR(product.price)}</p>
                       {product.discount_percent && (
                         <span className="text-[10px] font-bold text-destructive bg-destructive/10 px-1.5 py-0.5 rounded">
                           -{product.discount_percent}%
@@ -67,7 +67,7 @@ const CategoryProductSection = ({ title, category, viewAllSlug }: CategorySectio
                       )}
                     </div>
                     {product.original_price && (
-                      <span className="text-xs text-muted-foreground line-through block">{product.original_price}</span>
+                      <span className="text-xs text-muted-foreground line-through block">{formatPKR(product.original_price)}</span>
                     )}
                     <h3 className="text-xs text-muted-foreground truncate">{product.name}</h3>
                   </div>

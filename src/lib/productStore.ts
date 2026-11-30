@@ -1,21 +1,156 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export function formatPrice(price: string | null | undefined): string {
-  if (!price) return "";
-  const num = price.replace(/[^0-9.]/g, "");
-  if (!num) return price;
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 2,
-  }).format(Number(num));
+// ---- Money: Pakistan-first. Physical products are PKR / COD only. ----
+// Digital Gifts are GLOBAL (regional $ / £ / ₹ pricing) and must pass an
+// explicit currency — never rely on the PKR default for digital pages.
+export function parsePriceToNumber(price: string | number | null | undefined): number {
+  if (price === null || price === undefined) return 0;
+  const num = String(price).replace(/[^0-9.]/g, "");
+  const parsed = Number(num);
+  return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function formatUSD(price: string | null | undefined): string {
-  if (!price) return "";
-  const num = price.replace(/[^0-9.]/g, "");
-  if (!num) return price;
-  return `$${Number(num).toFixed(2)}`;
+export function formatMoney(
+  price: string | number | null | undefined,
+  currency: "PKR" | "USD" | "GBP" | "INR" = "PKR",
+): string {
+  const value = parsePriceToNumber(price);
+  if (!price && value === 0) return "";
+  if (currency === "PKR") {
+    return `Rs. ${new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 }).format(value)}`;
+  }
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: currency === "INR" ? 0 : 2,
+  }).format(value);
+}
+
+export function formatPKR(price: string | number | null | undefined): string {
+  return formatMoney(price, "PKR");
+}
+
+// Physical storefront default is PKR. Digital pages must pass their currency.
+export function formatPrice(
+  price: string | number | null | undefined,
+  currency: "PKR" | "USD" | "GBP" | "INR" = "PKR",
+): string {
+  return formatMoney(price, currency);
+}
+
+// ---- Slugs: /product/<name>-pakistan. UUID routes keep working. ----
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+export function productSlug(name: string): string {
+  const base = slugify(name);
+  return base ? `${base}-pakistan` : "";
+}
+
+// ---- Markaz reseller model, built-in free delivery (locked in 2026-12-01).
+// Verified 2026-11-30: the Markaz base price does NOT cover delivery/COD.
+// The customer pays delivery on a completed order, either separately or
+// built into the price; Markaz shows the delivery charge before you confirm
+// the order, and it varies per product/city (no published rate card).
+// Example quoted: ~Rs 165 delivery + Rs 50 COD fee = Rs 215 per order.
+// Gen Z Storee sells with delivery built in ("free delivery"), so:
+//   profit = selling price − Markaz base cost − delivery fee − COD fee.
+// Example: cost 2,300 / sell 3,000 = 485 profit built-in, not 700.
+// NEVER count the full customer-paid total as revenue.
+export const FREE_DELIVERY_COPY = "Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.";
+export const DEFAULT_DELIVERY_FEE_PKR = 165; // provisional — Markaz example; live fee must be checked per order in the Markaz app
+export const DEFAULT_COD_FEE_PKR = 50; // provisional — Markaz example; live fee must be checked per order
+export const DEFAULT_DELIVERY_COD_FEE_PKR = DEFAULT_DELIVERY_FEE_PKR + DEFAULT_COD_FEE_PKR; // 215
+export const DEFAULT_BUNDLE_2_DISCOUNT_PCT = 5; // provisional — owner to confirm
+export const DEFAULT_BUNDLE_3_DISCOUNT_PCT = 10; // provisional — owner to confirm
+export const MIN_MARGIN_PCT = 15; // provisional floor — owner to confirm
+
+export function deliveryFeePkr(product: Pick<Product, "delivery_fee_pkr">): number {
+  return product.delivery_fee_pkr ?? DEFAULT_DELIVERY_FEE_PKR;
+}
+export function codFeePkr(product: Pick<Product, "cod_fee_pkr">): number {
+  return product.cod_fee_pkr ?? DEFAULT_COD_FEE_PKR;
+}
+export function builtInFeesPkr(product: Pick<Product, "delivery_fee_pkr" | "cod_fee_pkr">): number {
+  return deliveryFeePkr(product) + codFeePkr(product);
+}
+
+export function unitProfitPkr(product: Pick<Product, "price" | "markaz_cost_pkr" | "delivery_fee_pkr" | "cod_fee_pkr">): number | null {
+  if (product.markaz_cost_pkr === null || product.markaz_cost_pkr === undefined) return null;
+  return parsePriceToNumber(product.price) - product.markaz_cost_pkr - builtInFeesPkr(product);
+}
+
+export function marginPct(product: Pick<Product, "price" | "markaz_cost_pkr">): number | null {
+  const selling = parsePriceToNumber(product.price);
+  const profit = unitProfitPkr(product);
+  if (profit === null || selling <= 0) return null;
+  return Math.round((profit / selling) * 1000) / 10;
+}
+
+export function bundleDiscountPct(product: Product, tier: 2 | 3): number {
+  if (tier === 2) return product.bundle_2_discount_pct ?? DEFAULT_BUNDLE_2_DISCOUNT_PCT;
+  return product.bundle_3_discount_pct ?? DEFAULT_BUNDLE_3_DISCOUNT_PCT;
+}
+
+/** Per-unit price for a bundle tier, margin-protected: never below cost. */
+export function bundleUnitPrice(product: Product, tier: 1 | 2 | 3): number {
+  const selling = parsePriceToNumber(product.price);
+  if (tier === 1) return selling;
+  const discounted = selling * (1 - bundleDiscountPct(product, tier) / 100);
+  if (product.markaz_cost_pkr !== null && product.markaz_cost_pkr !== undefined) {
+    // Floor is cost + built-in delivery/COD fees, not cost alone.
+    return Math.max(discounted, product.markaz_cost_pkr + builtInFeesPkr(product));
+  }
+  return discounted;
+}
+
+export function bundleTotal(product: Product, tier: 1 | 2 | 3): number {
+  return bundleUnitPrice(product, tier) * tier;
+}
+
+export function bundleIsMarginSafe(product: Product, tier: 2 | 3): boolean {
+  if (product.markaz_cost_pkr === null || product.markaz_cost_pkr === undefined) return true; // unknown cost — flag in admin, do not block
+  const unit = bundleUnitPrice(product, tier);
+  const selling = parsePriceToNumber(product.price);
+  if (selling <= 0) return false;
+  // Safe only if the bundle unit price still covers cost + built-in fees.
+  return unit > product.markaz_cost_pkr + builtInFeesPkr(product);
+}
+
+/** Snapshot copied into order_items at order time, so profit never depends
+ *  on a product price/cost that later changes. */
+export interface OrderItemCostSnapshot {
+  product_id: string;
+  markaz_serial: string | null;
+  unit_cost_pkr: number | null;
+  unit_price_pkr: number;
+  unit_profit_pkr: number | null;
+  bundle_tier: 1 | 2 | 3;
+  /** Built-in delivery + COD fees for this unit (provisional 165 + 50 unless overridden). */
+  delivery_fee_pkr: number;
+  cod_fee_pkr: number;
+}
+
+export function costSnapshotFor(product: Product, tier: 1 | 2 | 3): OrderItemCostSnapshot {
+  const unitPrice = bundleUnitPrice(product, tier);
+  const cost = product.markaz_cost_pkr ?? null;
+  const deliveryFee = deliveryFeePkr(product);
+  const codFee = codFeePkr(product);
+  return {
+    product_id: product.id,
+    markaz_serial: product.markaz_serial ?? null,
+    unit_cost_pkr: cost,
+    unit_price_pkr: unitPrice,
+    unit_profit_pkr: cost === null ? null : unitPrice - cost - deliveryFee - codFee,
+    bundle_tier: tier,
+    delivery_fee_pkr: deliveryFee,
+    cod_fee_pkr: codFee,
+  };
 }
 
 export interface SizeVariant {
@@ -26,6 +161,7 @@ export interface SizeVariant {
 export interface Product {
   id: string;
   name: string;
+  slug?: string | null;
   category: string;
   price: string;
   original_price: string | null;
@@ -36,6 +172,17 @@ export interface Product {
   description: string;
   is_new: boolean;
   markaz_url: string;
+  /** Markaz serial / SKU — the identity used to place the matching Markaz order. */
+  markaz_serial?: string | null;
+  /** Markaz base (cost) price in PKR. Profit = selling price − this − delivery − COD (built-in). */
+  markaz_cost_pkr?: number | null;
+  /** Per-order Markaz delivery fee in PKR (provisional default 165; live fee varies per product/city). */
+  delivery_fee_pkr?: number | null;
+  /** Per-order Markaz COD fee in PKR (provisional default 50; live fee varies). */
+  cod_fee_pkr?: number | null;
+  /** Bundle tiers (percent off). Null = store defaults (5% / 10%, provisional). */
+  bundle_2_discount_pct?: number | null;
+  bundle_3_discount_pct?: number | null;
   sizes: SizeVariant[];
   stock: number | null;
   is_hidden?: boolean;
@@ -66,6 +213,13 @@ export const categories = [
 
 const mapRow = (d: any): Product => ({
   ...d,
+  slug: d.slug ?? (d.name ? productSlug(d.name) : null),
+  markaz_serial: d.markaz_serial ?? null,
+  markaz_cost_pkr: d.markaz_cost_pkr ?? null,
+  delivery_fee_pkr: d.delivery_fee_pkr ?? null,
+  cod_fee_pkr: d.cod_fee_pkr ?? null,
+  bundle_2_discount_pct: d.bundle_2_discount_pct ?? null,
+  bundle_3_discount_pct: d.bundle_3_discount_pct ?? null,
   videos: d.videos || [],
   original_price: d.original_price || null,
   discount_percent: d.discount_percent || null,
@@ -115,6 +269,26 @@ export async function getProductById(id: string): Promise<Product | null> {
     return null;
   }
   return mapRow(data);
+}
+
+/** Resolve a product by its SEO slug (e.g. "s8-ultra-smartwatch-pakistan").
+ *  Falls back to null so callers can try the UUID route next. */
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return mapRow(data);
+}
+
+/** Resolve either a slug or a legacy UUID — keeps old /product/<UUID> links working. */
+export async function getProductBySlugOrId(slugOrId: string): Promise<Product | null> {
+  const bySlug = await getProductBySlug(slugOrId);
+  if (bySlug) return bySlug;
+  return getProductById(slugOrId);
 }
 
 export async function setProductHidden(id: string, hidden: boolean): Promise<boolean> {
@@ -175,7 +349,7 @@ export async function getProductReviewStats(productId: string): Promise<ProductR
 
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
   const { videos, ...rest } = product;
-  const insertData = { ...rest, videos: videos || [] };
+  const insertData = { ...rest, videos: videos || [], slug: rest.slug || productSlug(rest.name) };
   const { data, error } = await supabase
     .from('products')
     .insert(insertData as any)

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ImageZoom from "./ImageZoom";
-import { getProductById, type Product } from "@/lib/productStore";
+import { getProductBySlugOrId, type Product } from "@/lib/productStore";
 import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 
 const getYouTubeId = (url: string): string | null => {
@@ -25,7 +25,7 @@ const ProductImageGallery = () => {
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then(setProduct);
+      getProductBySlugOrId(productId).then(setProduct);
     }
   }, [productId]);
 

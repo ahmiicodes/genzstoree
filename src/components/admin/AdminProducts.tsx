@@ -21,6 +21,8 @@ import {
   deleteProductsBatch, deleteAllProducts, scrapeMarkazProduct,
   uploadProductMedia, setProductHidden, setProductsHiddenBatch,
   categories, type Product,
+  formatPKR, parsePriceToNumber, productSlug,
+  unitProfitPkr, marginPct, bundleUnitPrice, bundleIsMarginSafe,
 } from "@/lib/productStore";
 import { useToast } from "@/hooks/use-toast";
 import { parseProductsCsv, downloadCsvTemplate, type ParseResult } from "@/lib/csvImport";
@@ -29,6 +31,7 @@ const emptyForm = {
   name: "", category: "", price: "", original_price: "", discount_percent: "40",
   image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
+  markaz_serial: "", markaz_cost_pkr: "", delivery_fee_pkr: "", cod_fee_pkr: "", bundle_2_discount_pct: "", bundle_3_discount_pct: "",
   sizes: [] as { size: string; stock: number }[], stock: "",
 };
 
@@ -130,8 +133,39 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       }
     }
 
+    // Markaz margin guard: never save a selling price at/below cost, and
+    // never save a bundle tier whose per-unit price falls to or below cost.
+    const costNum = form.markaz_cost_pkr ? parseInt(form.markaz_cost_pkr) : null;
+    const deliveryNum = form.delivery_fee_pkr ? parseInt(form.delivery_fee_pkr) : null;
+    const codNum = form.cod_fee_pkr ? parseInt(form.cod_fee_pkr) : null;
+    const b2Num = form.bundle_2_discount_pct ? parseInt(form.bundle_2_discount_pct) : null;
+    const b3Num = form.bundle_3_discount_pct ? parseInt(form.bundle_3_discount_pct) : null;
+    const probe = {
+      price: form.price, markaz_cost_pkr: costNum,
+      delivery_fee_pkr: deliveryNum, cod_fee_pkr: codNum,
+      bundle_2_discount_pct: b2Num, bundle_3_discount_pct: b3Num,
+    } as Product;
+    if (costNum !== null && !Number.isNaN(costNum)) {
+      const profit = unitProfitPkr(probe);
+      if (profit !== null && profit <= 0) {
+        toast({ title: "Selling price must be above Markaz cost + delivery + COD", description: `Cost is ${formatPKR(costNum)} plus ~Rs 215 delivery/COD built into the price — raise the selling price or fix the cost.`, variant: "destructive" });
+        return;
+      }
+      if (form.bundle_2_discount_pct && !bundleIsMarginSafe(probe, 2)) {
+        toast({ title: "Buy 2 bundle loses money", description: `At ${b2Num}% off, the per-unit price (${formatPKR(bundleUnitPrice(probe, 2))}) is at or below the Markaz cost (${formatPKR(costNum)}). Lower the discount.`, variant: "destructive" });
+        return;
+      }
+      if (form.bundle_3_discount_pct && !bundleIsMarginSafe(probe, 3)) {
+        toast({ title: "Buy 3 bundle loses money", description: `At ${b3Num}% off, the per-unit price (${formatPKR(bundleUnitPrice(probe, 3))}) is at or below the Markaz cost (${formatPKR(costNum)}). Lower the discount.`, variant: "destructive" });
+        return;
+      }
+    }
+
     const payload = {
       name: form.name,
+      // Slug is auto-generated on create only; renaming a product later must
+      // not silently change its indexed /product/<slug> URL.
+      ...(editingId ? {} : { slug: productSlug(form.name) }),
       category: form.category,
       price: form.price,
       original_price: finalOriginalPrice,
@@ -142,6 +176,12 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       description: form.description,
       is_new: form.is_new,
       markaz_url: form.markaz_url,
+      markaz_serial: form.markaz_serial.trim() || null,
+      markaz_cost_pkr: costNum,
+      delivery_fee_pkr: deliveryNum,
+      cod_fee_pkr: codNum,
+      bundle_2_discount_pct: b2Num,
+      bundle_3_discount_pct: b3Num,
       sizes: form.sizes,
       stock: form.stock ? parseInt(form.stock) : null,
     };
@@ -168,6 +208,12 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       videos: (p as any).videos || [],
       description: p.description || "", is_new: p.is_new || false,
       markaz_url: p.markaz_url || "",
+      markaz_serial: p.markaz_serial || "",
+      markaz_cost_pkr: p.markaz_cost_pkr !== null && p.markaz_cost_pkr !== undefined ? String(p.markaz_cost_pkr) : "",
+      delivery_fee_pkr: p.delivery_fee_pkr !== null && p.delivery_fee_pkr !== undefined ? String(p.delivery_fee_pkr) : "",
+      cod_fee_pkr: p.cod_fee_pkr !== null && p.cod_fee_pkr !== undefined ? String(p.cod_fee_pkr) : "",
+      bundle_2_discount_pct: p.bundle_2_discount_pct !== null && p.bundle_2_discount_pct !== undefined ? String(p.bundle_2_discount_pct) : "",
+      bundle_3_discount_pct: p.bundle_3_discount_pct !== null && p.bundle_3_discount_pct !== undefined ? String(p.bundle_3_discount_pct) : "",
       sizes: p.sizes || [], stock: p.stock ? String(p.stock) : "",
     });
     setDialogOpen(true);
@@ -222,6 +268,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           images: product.images || [], videos: [],
           description: product.description || "",
           is_new: true, markaz_url: product.markaz_url || cloneUrl,
+          markaz_serial: (product as any).markaz_serial || "",
+          markaz_cost_pkr: (product as any).markaz_cost_pkr ? String((product as any).markaz_cost_pkr) : "",
+          bundle_2_discount_pct: "", bundle_3_discount_pct: "",
           sizes: product.sizes || [], stock: "",
         });
         setCloneDialogOpen(false);
@@ -282,9 +331,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   };
 
   const handleExport = () => {
-    const header = "name,category,price,image,description,markaz_url";
+    const header = "name,category,price,image,description,markaz_url,slug,markaz_serial,markaz_cost_pkr,delivery_fee_pkr,cod_fee_pkr,bundle_2_discount_pct,bundle_3_discount_pct";
     const rows = products.map(p =>
-      `"${esc(p.name)}","${esc(p.category)}","${esc(p.price)}","${esc(p.image)}","${esc(p.description)}","${esc(p.markaz_url)}"`
+      `"${esc(p.name)}","${esc(p.category)}","${esc(p.price)}","${esc(p.image)}","${esc(p.description)}","${esc(p.markaz_url)}","${esc(p.slug || "")}","${esc(p.markaz_serial || "")}","${p.markaz_cost_pkr ?? ""}","${p.delivery_fee_pkr ?? ""}","${p.cod_fee_pkr ?? ""}","${p.bundle_2_discount_pct ?? ""}","${p.bundle_3_discount_pct ?? ""}"`
     );
     const csv = [header, ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -501,10 +550,10 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
                   {p.is_new && <Badge variant="outline" className="text-[9px] border-gold/30 text-gold">NEW</Badge>}
                   {p.is_hidden && <Badge variant="secondary" className="text-[9px]">HIDDEN</Badge>}
                 </div>
-                <p className="text-xs text-muted-foreground md:hidden">{p.category} · {p.price}</p>
+                <p className="text-xs text-muted-foreground md:hidden">{p.category} · {formatPKR(p.price)}</p>
               </div>
               <div className="w-28 hidden md:block"><Badge variant="outline" className="text-[10px] font-normal">{p.category}</Badge></div>
-              <div className="w-24 hidden md:block text-sm text-foreground">{p.price}</div>
+              <div className="w-24 hidden md:block text-sm text-foreground">{formatPKR(p.price)}</div>
               <div className="w-28 flex items-center gap-0.5">
                 <Button
                   variant="ghost"
@@ -541,7 +590,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
               <div className="p-3">
                 <p className="text-xs font-medium text-foreground truncate">{p.name}</p>
                 <p className="text-[10px] text-muted-foreground">{p.category}</p>
-                <p className="text-xs font-semibold text-foreground mt-1">{p.price}</p>
+                <p className="text-xs font-semibold text-foreground mt-1">{formatPKR(p.price)}</p>
               </div>
               <div className="absolute top-2 right-2 hidden group-hover:flex gap-1">
                 <Button variant="secondary" size="icon" onClick={() => handleToggleHidden(p)} className="h-6 w-6" title={p.is_hidden ? "Show" : "Hide"}>
@@ -574,6 +623,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
           <DialogHeader>
             <DialogTitle>Clone from Markaz</DialogTitle>
             <DialogDescription>Paste a Markaz.app product link to auto-import.</DialogDescription>
+            <p className="text-xs text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg px-3 py-2">
+              Not working yet: this calls a <span className="font-mono">scrape-markaz</span> edge function that does not exist in this project (no such function under supabase/functions/). Import will fail until that function is built — use CSV import or add the product manually meanwhile.
+            </p>
           </DialogHeader>
           <div className="space-y-4">
             <Input placeholder="https://www.markaz.app/shop/product/..." value={cloneUrl} onChange={(e) => setCloneUrl(e.target.value)} />
@@ -670,7 +722,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
               <pre className="bg-muted p-3 overflow-auto rounded-lg border border-border">
 {`name (required)
 category (required) — one of your store categories
-price (required) — e.g. 19.99
+price (required) — selling price in PKR, e.g. 2999
 original_price — optional, for showing strikethrough
 discount_percent — optional integer, e.g. 33
 image — primary image URL
@@ -679,7 +731,11 @@ videos — pipe-separated video URLs
 description
 is_new — true / false
 sizes — shorthand "S:10|M:5|L:0" or JSON array
-stock — integer`}
+stock — integer
+markaz_serial — Markaz serial / SKU used to place the matching order
+markaz_cost_pkr — Markaz base cost in PKR (profit = selling price − cost − delivery − COD)\ndelivery_fee_pkr — Markaz delivery fee in PKR (blank = 165 provisional)\ncod_fee_pkr — Markaz COD fee in PKR (blank = 50 provisional)
+bundle_2_discount_pct — Buy 2 % off (blank = store default 5%)
+bundle_3_discount_pct — Buy 3 % off (blank = store default 10%)`}
               </pre>
               <p className="text-muted-foreground">Available categories: {categories.join(", ")}</p>
             </TabsContent>
@@ -727,7 +783,11 @@ stock — integer`}
               ) : null}
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between"><span className="text-muted-foreground">Category</span><Badge variant="outline">{previewProduct.category}</Badge></div>
-                <div className="flex justify-between"><span className="text-muted-foreground">Price</span><span className="font-semibold">{previewProduct.price}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Price</span><span className="font-semibold">{formatPKR(previewProduct.price)}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Markaz cost</span><span>{previewProduct.markaz_cost_pkr !== null && previewProduct.markaz_cost_pkr !== undefined ? formatPKR(previewProduct.markaz_cost_pkr) : "Not entered — profit unknown"}</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Profit / margin</span><span>{(() => { const pr = unitProfitPkr(previewProduct); const m = marginPct(previewProduct); return pr === null ? "Unknown" : `${formatPKR(pr)} (${m}%)`; })()}</span></div>
+                {previewProduct.markaz_serial && <div className="flex justify-between"><span className="text-muted-foreground">Markaz serial</span><span className="font-mono text-xs">{previewProduct.markaz_serial}</span></div>}
+                {previewProduct.slug && <div className="flex justify-between"><span className="text-muted-foreground">URL slug</span><span className="font-mono text-xs">/product/{previewProduct.slug}</span></div>}
                 <div className="flex justify-between"><span className="text-muted-foreground">Status</span>{previewProduct.is_new ? <Badge>New</Badge> : <Badge variant="secondary">Regular</Badge>}</div>
               </div>
               {previewProduct.description && <p className="text-sm text-muted-foreground border-t border-border pt-3">{previewProduct.description}</p>}
@@ -882,6 +942,86 @@ const MediaUploadForm = ({
           <label className="text-xs text-muted-foreground mb-1 block">Discount %</label>
           <Input placeholder="40" type="number" value={form.discount_percent} onChange={(e) => setForm({ ...form, discount_percent: e.target.value })} />
         </div>
+      </div>
+
+      {/* Markaz & profit — live preview as the admin types */}
+      <div className="rounded-lg border border-teal-400/20 bg-teal-400/5 p-3 space-y-3">
+        <p className="text-xs font-semibold text-foreground">Markaz &amp; profit <span className="font-normal text-muted-foreground">(profit = selling price − Markaz cost − delivery − COD, built-in free delivery)</span></p>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Markaz serial / SKU</label>
+            <Input placeholder="e.g. MKZ-12345" value={form.markaz_serial} onChange={(e) => setForm({ ...form, markaz_serial: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Markaz cost (PKR)</label>
+            <Input placeholder="e.g. 2000" type="number" value={form.markaz_cost_pkr} onChange={(e) => setForm({ ...form, markaz_cost_pkr: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Delivery fee (PKR, blank = 165)</label>
+            <Input placeholder="165" type="number" value={form.delivery_fee_pkr} onChange={(e) => setForm({ ...form, delivery_fee_pkr: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">COD fee (PKR, blank = 50)</label>
+            <Input placeholder="50" type="number" value={form.cod_fee_pkr} onChange={(e) => setForm({ ...form, cod_fee_pkr: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Buy 2 discount % (blank = 5%)</label>
+            <Input placeholder="5" type="number" value={form.bundle_2_discount_pct} onChange={(e) => setForm({ ...form, bundle_2_discount_pct: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Buy 3 discount % (blank = 10%)</label>
+            <Input placeholder="10" type="number" value={form.bundle_3_discount_pct} onChange={(e) => setForm({ ...form, bundle_3_discount_pct: e.target.value })} />
+          </div>
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">URL slug (auto-generated)</label>
+          <Input readOnly value={form.name ? `/product/${productSlug(form.name)}` : "— type a product name —"} className="font-mono text-xs bg-muted/30" />
+        </div>
+        {(() => {
+          const cost = form.markaz_cost_pkr ? parseInt(form.markaz_cost_pkr) : null;
+          if (!form.price && cost === null) return null;
+          const probe = {
+            price: form.price, markaz_cost_pkr: cost,
+            delivery_fee_pkr: form.delivery_fee_pkr ? parseInt(form.delivery_fee_pkr) : null,
+            cod_fee_pkr: form.cod_fee_pkr ? parseInt(form.cod_fee_pkr) : null,
+            bundle_2_discount_pct: form.bundle_2_discount_pct ? parseInt(form.bundle_2_discount_pct) : null,
+            bundle_3_discount_pct: form.bundle_3_discount_pct ? parseInt(form.bundle_3_discount_pct) : null,
+          } as Product;
+          const profit = unitProfitPkr(probe);
+          const margin = marginPct(probe);
+          const b2Safe = bundleIsMarginSafe(probe, 2);
+          const b3Safe = bundleIsMarginSafe(probe, 3);
+          return (
+            <div className="text-xs space-y-1 rounded-md bg-background/60 border border-border/50 p-2.5">
+              <div className="flex justify-between"><span className="text-muted-foreground">Selling price</span><span className="font-medium">{form.price ? formatPKR(parsePriceToNumber(form.price)) : "—"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Markaz cost</span><span className="font-medium">{cost !== null ? formatPKR(cost) : "Not entered"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Delivery + COD (built in)</span><span className="font-medium">{formatPKR((form.delivery_fee_pkr ? parseInt(form.delivery_fee_pkr) : 165) + (form.cod_fee_pkr ? parseInt(form.cod_fee_pkr) : 50))}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Profit / margin</span><span className="font-semibold">{profit === null ? "Unknown — enter the Markaz cost" : `${formatPKR(profit)} (${margin}%)`}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Buy 2 unit price</span><span>{form.price ? formatPKR(bundleUnitPrice(probe, 2)) : "—"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Buy 3 unit price</span><span>{form.price ? formatPKR(bundleUnitPrice(probe, 3)) : "—"}</span></div>
+              {cost !== null && profit !== null && profit <= 0 && (
+                <p className="text-destructive font-medium">Selling price is at or below Markaz cost — saving will be blocked.</p>
+              )}
+              {cost !== null && form.bundle_2_discount_pct && !b2Safe && (
+                <p className="text-destructive font-medium">Buy 2 bundle loses money at this discount — saving will be blocked.</p>
+              )}
+              {cost !== null && form.bundle_3_discount_pct && !b3Safe && (
+                <p className="text-destructive font-medium">Buy 3 bundle loses money at this discount — saving will be blocked.</p>
+              )}
+              {cost !== null && !form.bundle_2_discount_pct && !b2Safe && (
+                <p className="text-amber-400">Warning: the default Buy 2 discount (5%) would sell at/below cost for this product.</p>
+              )}
+              {cost !== null && !form.bundle_3_discount_pct && !b3Safe && (
+                <p className="text-amber-400">Warning: the default Buy 3 discount (10%) would sell at/below cost for this product.</p>
+              )}
+            </div>
+          );
+        })()}
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Markaz product URL</label>
+          <Input placeholder="https://www.markaz.app/shop/product/..." value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} />
+        </div>
+        <p className="text-[11px] text-muted-foreground">The serial is what identifies the product when placing the matching Markaz order; the URL is the reference link.</p>
       </div>
 
       {/* Stock */}

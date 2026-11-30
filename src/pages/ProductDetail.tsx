@@ -10,9 +10,11 @@ import MobileStickyBar from "../components/product/MobileStickyBar";
 import SEOHead from "../components/SEOHead";
 import DigitalGiftDetail from "./DigitalGiftDetail";
 import {
-  getProductById,
+  getProductBySlugOrId,
   getProductReviewStats,
-  formatPrice,
+  formatPKR,
+  parsePriceToNumber,
+  productSlug,
   type Product,
   type ProductReviewStats,
 } from "@/lib/productStore";
@@ -56,10 +58,14 @@ const ProductDetail = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [reviewStats, setReviewStats] = useState<ProductReviewStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Bundle tier is owned here so ProductInfo and MobileStickyBar add the
+  // same tier to the cart.
+  const [bundleTier, setBundleTier] = useState<1 | 2 | 3>(1);
 
   useEffect(() => {
     let isActive = true;
     setIsLoading(true);
+    setBundleTier(1);
 
     const loadProductPageData = async () => {
       if (!productId) {
@@ -69,10 +75,10 @@ const ProductDetail = () => {
         return;
       }
 
-      const [productData, stats] = await Promise.all([
-        getProductById(productId),
-        getProductReviewStats(productId),
-      ]);
+      // Slug-or-UUID: old /product/<UUID> links keep working.
+      const productData = await getProductBySlugOrId(productId);
+      // Review stats are keyed by the product UUID, not the slug.
+      const stats = productData ? await getProductReviewStats(productData.id) : null;
 
       if (!isActive) return;
 
@@ -94,24 +100,55 @@ const ProductDetail = () => {
   }
 
   const productName = product?.name || "Product";
-  const productPrice = formatPrice(product?.price) || "";
+  const productPrice = product ? formatPKR(product.price) : "";
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";
   const productCategorySlug = getCategorySlug(productCategory);
+  // Canonical slug URL; falls back to the UUID for legacy products.
+  const productSlugValue = product ? (product.slug || productSlug(product.name) || product.id) : "";
+  const canonicalPath = product ? `/product/${productSlugValue}` : `/product/${productId}`;
 
-  const salePrice = product?.price?.replace(/[^0-9]/g, "") || "";
-  const originalPrice = product?.original_price?.replace(/[^0-9]/g, "") || "";
+  const salePrice = product ? parsePriceToNumber(product.price) : 0;
   const allImages = product ? [product.image, ...(product.images || [])].filter(Boolean) : [];
+
+  const offerJsonLd = {
+    "@type": "Offer",
+    "price": salePrice,
+    "priceCurrency": "PKR",
+    "availability": "https://schema.org/InStock",
+    "priceValidUntil": new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0],
+    "seller": { "@type": "Organization", "name": "Gen Z Storee" },
+    "areaServed": { "@type": "Country", "name": "Pakistan" },
+    "paymentMethod": "Cash on Delivery",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "PK",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      // shippingRate 0 = built-in free delivery: delivery + COD charges are
+      // included in the listed price, no separate charge at checkout.
+      "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "PKR" },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+        "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 3, "unitCode": "DAY" }
+      }
+    }
+  };
 
   const productJsonLd = product ? [
     {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": product.name,
-      "description": product.description || `Buy ${product.name} at Gen Z Store. Worldwide shipping available.`,
+      "description": product.description || `Buy ${product.name} in Pakistan at Gen Z Storee. Cash on Delivery, delivery in 3–5 days across Pakistan.`,
       "image": allImages.length > 0 ? allImages : product.image,
-      "sku": product.id,
-      "brand": { "@type": "Brand", "name": "Gen Z Store" },
+      "sku": product.markaz_serial || product.id,
+      "brand": { "@type": "Brand", "name": "Gen Z Storee" },
       "category": product.category,
       ...(reviewStats && reviewStats.reviewCount > 0 ? {
         "aggregateRating": {
@@ -122,56 +159,7 @@ const ProductDetail = () => {
           "worstRating": 1,
         }
       } : {}),
-      ...(product.discount_percent && originalPrice ? {
-        "offers": {
-          "@type": "Offer",
-          "price": salePrice,
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "priceValidUntil": new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0],
-          "seller": { "@type": "Organization", "name": "Gen Z Store" },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "PK",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 7
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
-            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
-            }
-          }
-        }
-      } : {
-        "offers": {
-          "@type": "Offer",
-          "price": salePrice,
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "Gen Z Store" },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "PK",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 7
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
-            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PK" },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
-            }
-          }
-        }
-      })
+      "offers": offerJsonLd,
     },
     {
       "@context": "https://schema.org",
@@ -179,7 +167,7 @@ const ProductDetail = () => {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
         { "@type": "ListItem", "position": 2, "name": productCategory, "item": `https://www.genzstoree.site/category/${productCategorySlug}` },
-        { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site/product/${product.id}` }
+        { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site${canonicalPath}` }
       ]
     }
   ] : undefined;
@@ -187,10 +175,10 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={product ? `${productName} — Buy Online in | Gen Z Store` : "Loading Product... | Gen Z Store"}
-        description={product ? `Buy ${productName} at ${productPrice}. ${product.description?.slice(0, 100) || `Shop ${productCategory} at Gen Z Store.`} Secure global checkout across.` : "Loading product details..."}
-        keywords={product ? `buy ${productName}, ${productName} price, ${productCategory} , ${productName} Gen Z Store, COD` : ""}
-        canonical={`/product/${productId}`}
+        title={product ? `${productName} — Buy Online in Pakistan | Gen Z Storee` : "Loading Product... | Gen Z Storee"}
+        description={product ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days across Pakistan, 7-day returns. ${product.description?.slice(0, 100) || `Shop ${productCategory} at Gen Z Storee.`}` : "Loading product details..."}
+        keywords={product ? `buy ${productName} in Pakistan, ${productName} price in Pakistan, ${productCategory} Pakistan, ${productName} Gen Z Storee, Cash on Delivery` : ""}
+        canonical={canonicalPath}
         ogType="product"
         ogImage={productImage || undefined}
         jsonLd={productJsonLd}
@@ -231,15 +219,15 @@ const ProductDetail = () => {
 
             {/* Product info - sticky on desktop */}
             <div className="lg:sticky lg:top-6 lg:h-fit lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-2 scrollbar-hide">
-              <ProductInfo />
+              <ProductInfo bundleTier={bundleTier} onBundleTierChange={setBundleTier} />
             </div>
           </div>
         </section>
 
         {/* Reviews */}
-        {productId && (
+        {product?.id && (
           <section className="w-full mt-12 lg:mt-20 px-4 md:px-8 lg:px-12">
-            <ProductReviews productId={productId} />
+            <ProductReviews productId={product.id} />
           </section>
         )}
 
@@ -252,7 +240,7 @@ const ProductDetail = () => {
           <ProductCarousel
             title={`More in ${productCategory}`}
             filterCategory={productCategory}
-            excludeProductId={productId}
+            excludeProductId={product?.id}
             viewAllLink={`/category/${productCategorySlug}`}
           />
         </section>
@@ -260,14 +248,14 @@ const ProductDetail = () => {
         <section className="w-full mt-8">
           <div className="mb-4 px-4 md:px-8 lg:px-12">
             <h2 className="text-lg font-bold text-foreground">Trending Now</h2>
-            <p className="text-sm text-muted-foreground mt-1">Best selling products across</p>
+            <p className="text-sm text-muted-foreground mt-1">Best selling products across Pakistan</p>
           </div>
-          <ProductCarousel excludeProductId={productId} />
+          <ProductCarousel excludeProductId={product?.id} />
         </section>
       </main>
 
       <Footer />
-      <MobileStickyBar />
+      <MobileStickyBar bundleTier={bundleTier} />
     </div>
   );
 };

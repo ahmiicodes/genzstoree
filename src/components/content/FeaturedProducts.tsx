@@ -61,7 +61,7 @@ const FeaturedProducts = () => {
           {products.map((product) => (
             <Link
               key={product.id}
-              to={`/product/${product.id}`}
+              to={`/product/${product.slug || product.id}`}
               className="group bold-card"
             >
               <div className="aspect-square overflow-hidden relative">

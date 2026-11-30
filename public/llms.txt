@@ -1,6 +1,15 @@
-# Gen Z Store
+# Gen Z Storee
 
-> Gen Z Store is a global online marketplace for trending fashion, electronics, beauty, perfumes, jewellery, and custom digital gift websites — with secure card checkout and worldwide shipping.
+> Gen Z Storee is a Pakistan online store for trending fashion, electronics, beauty, perfumes, jewellery, and custom digital gift websites. Prices in Pakistani Rupees (PKR / Rs.). Payment is Cash on Delivery (COD) only — no cards, no bank transfer, no online payment. Delivery in 3–5 days across Pakistan, with 7-day returns.
+
+## Key facts
+
+- Physical products: delivered within Pakistan only. No international delivery.
+- Prices: Pakistani Rupees (PKR / Rs.).
+- Payment: Cash on Delivery (COD) only. Pay in cash when your order arrives.
+- Delivery: 3–5 days across Pakistan (2–3 days in major cities, 5–7 days in remote areas). Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.
+- Returns: 7-day return / exchange policy.
+- Support: WhatsApp 0326 3820112 (support only — orders are placed on the website) and email Supportgenz@gmail.com.
 
 ## Pages
 
@@ -20,12 +29,12 @@
 - [Pet Food & Supplies](/category/pet-food-supplies): Food, toys, and care.
 - [Digital Gifts](/category/digital-gifts): Custom birthday, love, and surprise websites.
 - [Blog](/blog): Style guides, gift ideas, and product spotlights.
-- [FAQ](/faq): Shipping, returns, payment, and account questions.
+- [FAQ](/faq): Cash on Delivery, delivery, returns, and order tracking in Pakistan.
 
 ## About
 
 - [Our Story](/about/our-story): Who we are and what we sell.
-- [Delivery Info](/about/delivery-info): Shipping times and rates.
+- [Delivery Info](/about/delivery-info): Delivery times across Pakistan.
 - [Return Policy](/about/return-policy): 7-day easy returns.
 - [Customer Care](/about/customer-care): Support and contact options.
 

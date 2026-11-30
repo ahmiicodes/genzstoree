@@ -17,21 +17,21 @@ const DeliveryInfo = () => {
         <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
           <PageHeader 
             title="Delivery Information" 
-            subtitle="Fast and reliable delivery across all of"
+            subtitle="Fast and reliable delivery across Pakistan"
           />
           
-          <ContentSection title="Delivery Across">
+          <ContentSection title="Delivery Across Pakistan">
             <div className="grid md:grid-cols-2 gap-12 mb-16">
               <div className="space-y-6">
                 <h3 className="text-xl font-light text-foreground">Standard Delivery</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  All orders are delivered via trusted courier partners across. Standard delivery takes 3-5 business days for major cities and 5-7 business days for remote areas.
+                  All orders are delivered via trusted courier partners across Pakistan. Delivery takes 3-5 days — 2-3 days for major cities and 5-7 days for remote areas.
                 </p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">Secure global checkout (COD)</h3>
+                <h3 className="text-xl font-light text-foreground">Cash on Delivery (COD)</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Pay in cash when your order arrives at your doorstep. No credit card or online payment needed. is available for all orders across.
+                  Pay in cash, in Pakistani Rupees, when your order arrives at your doorstep. No card or online payment needed. Cash on Delivery is available for all orders across Pakistan.
                 </p>
               </div>
             </div>
@@ -58,20 +58,20 @@ const DeliveryInfo = () => {
           <ContentSection title="Shipping Charges">
             <div className="space-y-8">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Shipping charges are included in the product price. What you see is what you pay — no hidden fees or surprise charges at delivery.
+                Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.
               </p>
               
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-4">
                   <h3 className="text-lg font-light text-foreground">Order Confirmation</h3>
                   <p className="text-muted-foreground">
-                    After placing your order on email, you'll receive a confirmation message with your order details, expected delivery date, and tracking information once shipped.
+                    After placing your order on our website, you'll receive a confirmation message with your order details, expected delivery date, and tracking information once shipped.
                   </p>
                 </div>
                 <div className="space-y-4">
                   <h3 className="text-lg font-light text-foreground">Order Tracking</h3>
                   <p className="text-muted-foreground">
-                    Once your order is dispatched, we'll share a tracking number via email. You can track your parcel in real-time through the courier's website or app.
+                    Once your order is dispatched, we'll share a tracking number on WhatsApp. You can track your parcel through the courier's website or app.
                   </p>
                 </div>
               </div>
@@ -81,7 +81,7 @@ const DeliveryInfo = () => {
           <ContentSection title="Cities We Deliver To">
             <div className="space-y-6">
               <p className="text-muted-foreground leading-relaxed">
-                We deliver to all major and minor cities across, including but not limited to:
+                We deliver to all major and minor cities across Pakistan, including but not limited to:
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Sialkot", "Gujranwala", "Hyderabad", "Bahawalpur", "Sargodha", "Sukkur", "Abbottabad", "Mardan"].map((city) => (

@@ -4,23 +4,46 @@ import { Button } from "@/components/ui/button";
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
-import { getProductById, formatPrice, type Product } from "@/lib/productStore";
+import {
+  getProductBySlugOrId,
+  formatPKR,
+  parsePriceToNumber,
+  bundleUnitPrice,
+  bundleTotal,
+  bundleDiscountPct,
+  bundleIsMarginSafe,
+  type Product,
+} from "@/lib/productStore";
 import { useCart } from "@/lib/cartStore";
-import { Flame, Truck, ShieldCheck, RotateCcw, Clock, ShoppingBag, Check, Star } from "lucide-react";
+import { Flame, Truck, ShieldCheck, RotateCcw, Clock, ShoppingBag, Check, Star, Banknote, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import ProductDescription from "./ProductDescription";
 
-const ProductInfo = () => {
+// WhatsApp is support-only. Orders go through the website into the admin panel.
+const SUPPORT_WHATSAPP_URL = "https://wa.me/923263820112?text=Hi%20Gen%20Z%20Storee%20support%2C%20I%20have%20a%20question%20about%20a%20product.";
+
+interface ProductInfoProps {
+  bundleTier?: 1 | 2 | 3;
+  onBundleTierChange?: (tier: 1 | 2 | 3) => void;
+}
+
+const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: ProductInfoProps) => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [justAdded, setJustAdded] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string>("");
+  const [internalTier, setInternalTier] = useState<1 | 2 | 3>(1);
+  const bundleTier = controlledTier ?? internalTier;
+  const setBundleTier = (tier: 1 | 2 | 3) => {
+    setInternalTier(tier);
+    onBundleTierChange?.(tier);
+  };
   const { addItem } = useCart();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then((p) => {
+      getProductBySlugOrId(productId).then((p) => {
         setProduct(p);
         if (p?.sizes && p.sizes.length > 0) {
           setSelectedSize(p.sizes[0].size);
@@ -29,12 +52,21 @@ const ProductInfo = () => {
     }
   }, [productId]);
 
+  const isDigital = product?.category === "Digital Gifts";
   const productName = product?.name || "Product";
-  const productPrice = formatPrice(product?.price) || "";
   const productCategory = product?.category || "Shop";
-  const productDescription = product?.description || "High quality product available at Gen Z Store.";
-  const originalPrice = product?.original_price ? formatPrice(product.original_price) : null;
+  const productDescription = product?.description || "High quality product available at Gen Z Storee.";
+  const originalPrice = product?.original_price ? formatPKR(product.original_price) : null;
   const discountPercent = product?.discount_percent;
+
+  // Bundle pricing (physical products only). Tier 1 is the single-item price.
+  const sellingPrice = product ? parsePriceToNumber(product.price) : 0;
+  const unitPrice = product && !isDigital ? bundleUnitPrice(product, bundleTier) : sellingPrice;
+  const productPrice = formatPKR(unitPrice);
+  const bundleTotalPrice = product && !isDigital ? bundleTotal(product, bundleTier) : sellingPrice;
+  const bundleSaving = product && !isDigital
+    ? Math.max(0, sellingPrice * bundleTier - bundleTotalPrice)
+    : 0;
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -44,10 +76,21 @@ const ProductInfo = () => {
       price: product.price,
       image: product.image || "",
       category: product.category,
+      bundle_tier: isDigital ? 1 : bundleTier,
+      unit_price_override: isDigital ? undefined : unitPrice,
     });
     setJustAdded(true);
-    toast.success("Added to bag!", { description: product.name });
+    toast.success("Added to bag!", { description: isDigital ? product.name : `${product.name} — Buy ${bundleTier}` });
     setTimeout(() => setJustAdded(false), 2000);
+  };
+
+  const handleOrderNow = () => {
+    if (!product) return;
+    const orderPath = isDigital ? "/order/digital" : "/order";
+    const params = new URLSearchParams({ product: product.id });
+    if (selectedSize) params.set("size", selectedSize);
+    if (!isDigital && bundleTier > 1) params.set("bundle", String(bundleTier));
+    navigate(`${orderPath}?${params.toString()}`);
   };
 
   return (
@@ -79,7 +122,7 @@ const ProductInfo = () => {
       <div className="space-y-3">
         <div className="flex items-baseline gap-3 flex-wrap">
           <span className="text-2xl md:text-3xl font-bold text-foreground">{productPrice}</span>
-          {originalPrice && (
+          {originalPrice && bundleTier === 1 && (
             <span className="text-base text-muted-foreground line-through">{originalPrice}</span>
           )}
           {discountPercent && (
@@ -89,6 +132,14 @@ const ProductInfo = () => {
             </span>
           )}
         </div>
+        {!isDigital && product && bundleTier > 1 && (
+          <p className="text-sm font-semibold text-foreground">
+            Total for Buy {bundleTier}: <span className="text-primary">{formatPKR(bundleTotalPrice)}</span>
+            {bundleSaving > 0 && (
+              <span className="text-green-600 dark:text-green-400 ml-2">You save {formatPKR(bundleSaving)}</span>
+            )}
+          </p>
+        )}
 
         {discountPercent && (
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/20">
@@ -100,6 +151,62 @@ const ProductInfo = () => {
 
       {/* Short description */}
       <p className="text-sm text-foreground/70 leading-relaxed line-clamp-2">{productDescription}</p>
+
+      {/* Bundle selector — physical products only */}
+      {!isDigital && product && (
+        <div className="space-y-3">
+          <p className="text-sm font-bold text-foreground">Bundle &amp; Save — Cash on Delivery</p>
+          <div className="grid grid-cols-3 gap-2">
+            {([1, 2, 3] as const).map((tier) => {
+              const safe = tier === 1 ? true : bundleIsMarginSafe(product, tier);
+              const tierUnit = bundleUnitPrice(product, tier);
+              const tierTotal = bundleTotal(product, tier);
+              const tierSaving = Math.max(0, sellingPrice * tier - tierTotal);
+              const isSelected = bundleTier === tier;
+              return (
+                <button
+                  key={tier}
+                  type="button"
+                  onClick={() => safe && setBundleTier(tier)}
+                  disabled={!safe}
+                  aria-pressed={isSelected}
+                  className={`rounded-xl border-2 px-2 py-3 text-center transition-all duration-200 ${
+                    isSelected
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : safe
+                        ? "border-border hover:border-primary/50 text-foreground"
+                        : "border-border/30 text-muted-foreground/50 cursor-not-allowed bg-muted/20"
+                  }`}
+                >
+                  <span className="block text-sm font-bold">Buy {tier}</span>
+                  {tier > 1 && (
+                    <span className="block text-[10px] font-bold text-destructive mt-0.5">
+                      {bundleDiscountPct(product, tier)}% OFF
+                    </span>
+                  )}
+                  <span className="block text-xs font-semibold text-primary mt-1">{formatPKR(tierUnit)} each</span>
+                  <span className="block text-[11px] text-muted-foreground mt-0.5">
+                    Total {formatPKR(tierTotal)}
+                  </span>
+                  {tier > 1 && tierSaving > 0 && (
+                    <span className="block text-[10px] font-semibold text-green-600 dark:text-green-400">
+                      Save {formatPKR(tierSaving)}
+                    </span>
+                  )}
+                  {!safe && (
+                    <span className="block text-[10px] font-semibold text-muted-foreground mt-0.5">
+                      Unavailable — below cost
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Bundle price is per item. Pay in cash when your order arrives — no advance payment.
+          </p>
+        </div>
+      )}
 
       {/* Size Selector */}
       {product?.sizes && product.sizes.length > 0 && (
@@ -156,8 +263,8 @@ const ProductInfo = () => {
       {product?.category !== "Digital Gifts" && (
         <div className="grid grid-cols-2 gap-2.5">
           {[
-            { icon: Truck, title: "3-5 Days Delivery", sub: "All over" },
-            { icon: ShieldCheck, title: "Secure global checkout", sub: "No advance payment" },
+            { icon: Truck, title: "3-5 Days Delivery", sub: "Across Pakistan" },
+            { icon: Banknote, title: "Cash on Delivery", sub: "No advance payment" },
             { icon: RotateCcw, title: "7-Day Returns", sub: "Easy exchange" },
             { icon: ShieldCheck, title: "100% Original", sub: "Quality guaranteed" },
           ].map(({ icon: Icon, title, sub }) => (
@@ -188,16 +295,13 @@ const ProductInfo = () => {
             <span className="flex items-center gap-2">
               <ShoppingBag size={18} />
               Add to Cart — {productPrice}
+              {!isDigital && bundleTier > 1 ? ` × ${bundleTier}` : ""}
             </span>
           )}
         </Button>
 
         <Button
-          onClick={() => {
-            const isDigital = product?.category === "Digital Gifts";
-            const orderPath = isDigital ? "/order/digital" : "/order";
-            navigate(`${orderPath}?product=${productId}${selectedSize ? `&size=${encodeURIComponent(selectedSize)}` : ''}`);
-          }}
+          onClick={handleOrderNow}
           className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
         >
           <Flame size={18} />
@@ -205,7 +309,19 @@ const ProductInfo = () => {
         </Button>
 
         <p className="text-xs text-center text-muted-foreground">
-          🛒 Add to bag and check out securely • Worldwide shipping 🌍
+          🛒 Add to bag and check out with Cash on Delivery • Delivery across Pakistan in 3–5 days
+        </p>
+        <p className="text-xs text-center text-muted-foreground">
+          Questions?{" "}
+          <a
+            href={SUPPORT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+          >
+            <MessageCircle size={12} /> WhatsApp support
+          </a>{" "}
+          — support only, orders are placed on this website.
         </p>
       </div>
 

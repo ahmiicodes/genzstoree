@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
-import { Phone, MapPin, Sparkles, Flame, ShieldCheck, Truck, Gift, ArrowLeft, Check, Mail, Globe2 } from "lucide-react";
+import { Phone, MapPin, Sparkles, Flame, ShieldCheck, Truck, Gift, ArrowLeft, Check, Banknote, MessageCircle } from "lucide-react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import SEOHead from "../components/SEOHead";
@@ -9,27 +9,41 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { getProductById, formatPrice, type Product } from "@/lib/productStore";
+import {
+  getProductBySlugOrId,
+  formatPKR,
+  parsePriceToNumber,
+  bundleUnitPrice,
+  bundleTotal,
+  bundleDiscountPct,
+  bundleIsMarginSafe,
+  costSnapshotFor,
+  type Product,
+} from "@/lib/productStore";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
-const COUNTRIES = [
-  "United States","United Kingdom","Canada","Australia","Germany","France","Italy","Spain","Netherlands","Sweden","Ireland","Japan","South Korea","Singapore","UAE","Saudi Arabia","India","Pakistan","Bangladesh","Brazil","Mexico","South Africa","New Zealand","Other",
-];
+// Physical products are Pakistan-only, Cash on Delivery only.
+// WhatsApp is support-only — orders are placed on this website.
+const COUNTRIES = ["Pakistan"];
+const SUPPORT_WHATSAPP_URL = "https://wa.me/923263820112?text=Hi%20Gen%20Z%20Storee%20support%2C%20I%20need%20help%20with%20my%20order.";
 
 const OrderForm = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const productId = searchParams.get("product");
   const selectedSize = searchParams.get("size") || "";
+  const bundleParam = searchParams.get("bundle");
+  const initialTier: 1 | 2 | 3 = bundleParam === "2" ? 2 : bundleParam === "3" ? 3 : 1;
   const [product, setProduct] = useState<Product | null>(null);
+  const [bundleTier, setBundleTier] = useState<1 | 2 | 3>(initialTier);
   const [submitted, setSubmitted] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    country: "United States",
+    country: "Pakistan",
     city: "",
     state: "",
     postal: "",
@@ -38,56 +52,70 @@ const OrderForm = () => {
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then(setProduct);
+      getProductBySlugOrId(productId).then(setProduct);
     }
   }, [productId]);
+
+  // Guard the bundle param against a margin-unsafe tier once the product loads.
+  useEffect(() => {
+    if (product && bundleTier > 1 && !bundleIsMarginSafe(product, bundleTier)) {
+      setBundleTier(1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product]);
 
   const handleChange = (field: string, value: string) => {
     setForm(prev => ({ ...prev, [field]: value }));
   };
 
   const { toast } = useToast();
-  const isValid = form.name.trim() && form.phone.trim() && form.email.trim() && form.country && form.address.trim() && form.city.trim();
+  const isValid = form.name.trim() && form.phone.trim() && form.email.trim() && form.country === "Pakistan" && form.address.trim() && form.city.trim();
+
+  const unit = product ? bundleUnitPrice(product, bundleTier) : 0;
+  const total = product ? bundleTotal(product, bundleTier) : 0;
 
   const handleSubmit = async () => {
     if (!isValid || !product) return;
-    const unit = Number(product.price.replace(/[^0-9.]/g, "")) || 0;
+    const snapshot = costSnapshotFor(product, bundleTier);
     const { data: order, error } = await ((supabase as any).from("orders")).insert({
       product_id: product.id,
-      product_name: product.name,
-      product_price: unit.toFixed(2),
+      product_name: bundleTier > 1 ? `${product.name} — Buy ${bundleTier}` : product.name,
+      product_price: total.toFixed(2),
       customer_name: form.name,
       customer_phone: form.phone,
       customer_email: form.email,
       country: form.country,
-      currency: "USD",
-      subtotal: unit,
-      total: unit,
-      shipping_total: 0,
+      currency: "PKR",
+      subtotal: total,
+      total,
+      shipping_total: 0, // Built-in free delivery: delivery + COD included in the listed price, no separate charge.
       shipping_address: form,
       status: "pending",
+      // COD: nothing is paid until the customer receives the order.
       payment_status: "unpaid",
     }).select().single();
     if (error || !order) {
       toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
       return;
     }
+    // Cost snapshot fields need the order_items migration columns (see report).
     await ((supabase as any).from("order_items")).insert({
       order_id: order.id,
       product_id: product.id,
       product_name: product.name,
       product_image: product.image,
       unit_price: unit,
-      quantity: 1,
+      quantity: bundleTier,
       size: selectedSize || null,
-      line_total: unit,
+      line_total: total,
+      ...snapshot,
     });
     setSubmitted(true);
   };
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title="Place Your Order — Gen Z Store" description="Complete your order at Gen Z Store. Secure global checkout." noindex />
+      <SEOHead title="Place Your Order — Gen Z Storee" description="Complete your order at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days." noindex />
       <Header />
 
       <main className="pt-4 pb-16">
@@ -110,7 +138,7 @@ const OrderForm = () => {
               <h2 className="text-2xl md:text-3xl font-black tracking-tight">
                 🔥 Mega Sale is LIVE!
               </h2>
-              <p className="text-sm opacity-90 mt-2">Extra discounts on all products • Hurry, stock is limited!</p>
+              <p className="text-sm opacity-90 mt-2">Extra discounts on all products • Cash on Delivery across Pakistan • Hurry, stock is limited!</p>
             </div>
             <Flame className="absolute -right-3 -top-3 w-20 h-20 opacity-10 rotate-12" />
             <Gift className="absolute -left-3 -bottom-3 w-16 h-16 opacity-10 -rotate-12" />
@@ -118,8 +146,8 @@ const OrderForm = () => {
 
           {/* Product Summary Card */}
           {product && (() => {
-            const salePriceNum = Number(product.price.replace(/[^0-9.]/g, ""));
-            const originalPriceNum = product.original_price ? Number(product.original_price.replace(/[^0-9.]/g, "")) : salePriceNum;
+            const salePriceNum = parsePriceToNumber(product.price);
+            const originalPriceNum = product.original_price ? parsePriceToNumber(product.original_price) : salePriceNum;
             const savings = originalPriceNum - salePriceNum;
             return (
               <div className="rounded-2xl border border-border bg-card p-4 mb-6">
@@ -136,22 +164,57 @@ const OrderForm = () => {
                       <p className="text-xs font-semibold text-foreground/70 mt-1">Size: <span className="text-primary">{selectedSize}</span></p>
                     )}
                     <div className="flex items-baseline gap-2 mt-2">
-                      <span className="text-xl font-black text-primary">{formatPrice(product.price)}</span>
-                      {product.original_price && (
-                        <span className="text-sm text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                      <span className="text-xl font-black text-primary">{formatPKR(unit)}</span>
+                      {product.original_price && bundleTier === 1 && (
+                        <span className="text-sm text-muted-foreground line-through">{formatPKR(product.original_price)}</span>
+                      )}
+                      {bundleTier > 1 && (
+                        <span className="text-sm font-bold text-foreground">× {bundleTier} = {formatPKR(total)}</span>
                       )}
                     </div>
                   </div>
                 </div>
+                {/* Bundle selector */}
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {([1, 2, 3] as const).map((tier) => {
+                    const safe = tier === 1 ? true : bundleIsMarginSafe(product, tier);
+                    const tierUnit = bundleUnitPrice(product, tier);
+                    const tierTotal = bundleTotal(product, tier);
+                    return (
+                      <button
+                        key={tier}
+                        type="button"
+                        onClick={() => safe && setBundleTier(tier)}
+                        disabled={!safe}
+                        aria-pressed={bundleTier === tier}
+                        className={`rounded-xl border-2 px-2 py-2.5 text-center transition-all ${
+                          bundleTier === tier
+                            ? "border-primary bg-primary/10"
+                            : safe
+                              ? "border-border hover:border-primary/50"
+                              : "border-border/30 text-muted-foreground/50 cursor-not-allowed bg-muted/20"
+                        }`}
+                      >
+                        <span className="block text-sm font-bold text-foreground">Buy {tier}</span>
+                        {tier > 1 && (
+                          <span className="block text-[10px] font-bold text-destructive">{bundleDiscountPct(product, tier)}% OFF</span>
+                        )}
+                        <span className="block text-xs font-semibold text-primary mt-0.5">{formatPKR(tierUnit)} each</span>
+                        <span className="block text-[11px] text-muted-foreground">Total {formatPKR(tierTotal)}</span>
+                        {!safe && <span className="block text-[10px] text-muted-foreground">Unavailable — below cost</span>}
+                      </button>
+                    );
+                  })}
+                </div>
                 {/* Discount breakdown */}
-                {product.discount_percent && savings > 0 && (
+                {product.discount_percent && savings > 0 && bundleTier === 1 && (
                   <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Flame size={14} className="text-destructive" />
                       <span className="text-xs font-bold text-destructive">{product.discount_percent}% Discount Applied</span>
                     </div>
                     <span className="text-xs font-black text-green-600 dark:text-green-400 bg-green-500/10 px-2.5 py-1 rounded-lg">
-                      You Save Rs. {savings.toLocaleString()}
+                      You Save {formatPKR(savings)}
                     </span>
                   </div>
                 )}
@@ -191,7 +254,7 @@ const OrderForm = () => {
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                     <MapPin size={18} className="text-primary" />
                   </div>
-                  <h2 className="text-lg font-bold text-foreground">Address Details</h2>
+                  <h2 className="text-lg font-bold text-foreground">Address Details — Pakistan only</h2>
                 </div>
                 <div className="space-y-4">
                   <div>
@@ -211,12 +274,12 @@ const OrderForm = () => {
                       <Input id="city" value={form.city} onChange={e => handleChange("city", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                     </div>
                     <div>
-                      <Label htmlFor="state" className="text-sm text-foreground/80">State / Province</Label>
+                      <Label htmlFor="state" className="text-sm text-foreground/80">Province</Label>
                       <Input id="state" value={form.state} onChange={e => handleChange("state", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                     </div>
                   </div>
                   <div>
-                    <Label htmlFor="postal" className="text-sm text-foreground/80">Postal / ZIP code</Label>
+                    <Label htmlFor="postal" className="text-sm text-foreground/80">Postal code</Label>
                     <Input id="postal" value={form.postal} onChange={e => handleChange("postal", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                   <div>
@@ -226,12 +289,23 @@ const OrderForm = () => {
                 </div>
               </div>
 
+              {/* Payment — COD only */}
+              <div className="rounded-2xl border border-border bg-card p-6 mb-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Banknote size={18} className="text-primary" />
+                  </div>
+                  <h2 className="text-lg font-bold text-foreground">Payment — Cash on Delivery</h2>
+                </div>
+                <p className="text-sm text-muted-foreground">Pay in cash when your order arrives. No advance payment, no card, no bank transfer. Free delivery across Pakistan — delivery and COD charges included in the listed price. Delivery in 3–5 days, 7-day returns.</p>
+              </div>
+
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-2 mb-6">
                 {[
-                  { icon: Globe2, label: "Worldwide shipping" },
+                  { icon: Banknote, label: "Cash on Delivery" },
                   { icon: ShieldCheck, label: "Buyer protection" },
-                  { icon: Gift, label: "Best Deals" },
+                  { icon: Truck, label: "Delivery in 3–5 days across Pakistan" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-muted/30 border border-border/40 text-center">
                     <Icon size={18} className="text-primary" />
@@ -243,13 +317,20 @@ const OrderForm = () => {
               {/* Submit Button */}
               <Button
                 onClick={handleSubmit}
-                disabled={!isValid}
+                disabled={!isValid || !product}
                 className="w-full h-14 rounded-2xl font-black text-base bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-300 disabled:opacity-50"
               >
-                Place Order
+                Place Order — {formatPKR(total)} (Cash on Delivery)
               </Button>
               <p className="text-xs text-center text-muted-foreground mt-3">
-                Secure global checkout — payment instructions emailed after order
+                Cash on Delivery across Pakistan — pay in cash when your order arrives.
+              </p>
+              <p className="text-xs text-center text-muted-foreground mt-2">
+                Need help?{" "}
+                <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                  <MessageCircle size={12} /> WhatsApp support
+                </a>{" "}
+                — support only, orders are placed on this website.
               </p>
             </>
           ) : (
@@ -258,8 +339,8 @@ const OrderForm = () => {
                 <Check className="h-8 w-8 text-green-600" />
               </div>
               <h3 className="text-xl font-black text-foreground mb-2">Order received</h3>
-              <p className="text-muted-foreground mb-1">Thanks {form.name.split(" ")[0]}! We've recorded your order.</p>
-              <p className="text-sm text-muted-foreground mb-6">A confirmation with payment instructions will arrive at <span className="font-semibold text-foreground">{form.email}</span> shortly.</p>
+              <p className="text-muted-foreground mb-1">Thanks {form.name.split(" ")[0]}! We&apos;ve recorded your order.</p>
+              <p className="text-sm text-muted-foreground mb-6">Total {formatPKR(total)} — pay in cash on delivery. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order.</p>
               <Button asChild variant="outline" className="rounded-xl">
                 <Link to="/">Continue Shopping</Link>
               </Button>

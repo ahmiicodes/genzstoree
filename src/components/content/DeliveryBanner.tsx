@@ -8,7 +8,7 @@ const cities = [
 
 const DeliveryBanner = () => {
   return (
-    <section className="py-10 px-6" aria-label="Delivery across">
+    <section className="py-10 px-6" aria-label="Delivery across Pakistan">
       <div className="container mx-auto">
         <div className="rounded-2xl border border-border/50 bg-card p-6 md:p-8">
           <div className="flex items-center gap-3 mb-4">
@@ -17,7 +17,7 @@ const DeliveryBanner = () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-foreground">We Deliver Across 🇵🇰</h2>
-              <p className="text-xs text-muted-foreground">Secure global checkout available in all major cities</p>
+              <p className="text-xs text-muted-foreground">Free delivery across Pakistan — delivery and COD charges included in the listed price. Cash on Delivery only, delivery in 3–5 days.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">

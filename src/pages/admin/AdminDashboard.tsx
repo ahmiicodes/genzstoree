@@ -9,6 +9,8 @@ import AdminProducts from "@/components/admin/AdminProducts";
 import AdminCategories from "@/components/admin/AdminCategories";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminOrders from "@/components/admin/AdminOrders";
+import AdminRecords from "@/components/admin/AdminRecords";
+import AdminCustomers from "@/components/admin/AdminCustomers";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -47,6 +49,9 @@ const AdminDashboard = () => {
         <div className="max-w-6xl mx-auto p-4 md:p-6">
           {activeSection === "dashboard" && <AdminOverview products={products} />}
           {activeSection === "orders" && <AdminOrders />}
+          {activeSection === "records" && <AdminRecords products={products} />}
+          {activeSection === "payouts" && <AdminRecords products={products} mode="payouts" />}
+          {activeSection === "customers" && <AdminCustomers products={products} />}
           {activeSection === "products" && <AdminProducts products={products} onRefresh={refresh} />}
           {activeSection === "categories" && <AdminCategories products={products} />}
           {activeSection === "settings" && <AdminSettings />}

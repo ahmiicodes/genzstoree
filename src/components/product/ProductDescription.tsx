@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { getProductById, type Product } from "@/lib/productStore";
+import { getProductBySlugOrId, type Product } from "@/lib/productStore";
 
 const ProductDescription = () => {
   const { productId } = useParams();
@@ -11,7 +11,7 @@ const ProductDescription = () => {
   const [isDeliveryOpen, setIsDeliveryOpen] = useState(false);
 
   useEffect(() => {
-    if (productId) getProductById(productId).then(setProduct);
+    if (productId) getProductBySlugOrId(productId).then(setProduct);
   }, [productId]);
 
   const AccordionItem = ({
@@ -93,8 +93,8 @@ const ProductDescription = () => {
             Delivery within 3–5 business days across Pakistan
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
-            <span className="text-lg mt-0">💳</span>
-            Secure card checkout (Visa, Mastercard, Apple/Google Pay)
+            <span className="text-lg mt-0">💵</span>
+            Cash on Delivery — pay in cash when your order arrives. No advance payment.
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">🔄</span>
@@ -102,7 +102,7 @@ const ProductDescription = () => {
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">📧</span>
-            Email confirmation with tracking after checkout
+            Order confirmation by phone/email after checkout. Delivery across Pakistan only.
           </p>
         </div>
       </AccordionItem>

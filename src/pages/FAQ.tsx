@@ -8,43 +8,43 @@ import RevealOnScroll from "../components/RevealOnScroll";
 const faqs = [
   {
     question: "How can I place an order?",
-    answer: "You can place an order directly through our website by adding items to your cart and proceeding to checkout. You can also order via email by clicking the email button on any product page.",
+    answer: "Place your order directly on our website — add items to your cart and check out with your name, delivery address, and phone number. No advance payment is needed; you pay in cash when your order arrives.",
   },
   {
     question: "What payment methods do you accept?",
-    answer: "We accept Secure global checkout (COD) across all of. Online bank transfers and JazzCash/EasyPaisa payments are also available at checkout.",
+    answer: "Cash on Delivery (COD) only. You pay in cash, in Pakistani Rupees (Rs.), when your order arrives at your doorstep. We do not accept cards, bank transfer, JazzCash / EasyPaisa, or any online payment.",
   },
   {
     question: "How long does delivery take?",
-    answer: "Orders are typically delivered within 3-5 business days across. Major cities like Karachi, Lahore, and Islamabad may receive orders within 2-3 days.",
+    answer: "Delivery takes 3-5 days across Pakistan. Major cities like Karachi, Lahore, and Islamabad usually receive orders within 2-3 days, while remote areas may take 5-7 days.",
   },
   {
     question: "What is your return policy?",
-    answer: "We offer a 7-day return policy. If you're not satisfied with your purchase, you can return it within 7 days of delivery in its original condition for a full refund or exchange.",
+    answer: "We offer a 7-day return policy. If you're not satisfied with your purchase, or you receive a damaged or wrong item, message us on WhatsApp (0326 3820112) within 7 days of delivery with your order details and photos. Items must be unused and in original packaging.",
   },
   {
-    question: "Are the products authentic?",
-    answer: "Yes! We guarantee 100% authentic products. All items are sourced directly from verified manufacturers and trusted suppliers.",
+    question: "Are the products quality-checked?",
+    answer: "Yes — every order is checked before dispatch. If something still arrives damaged or wrong, contact us on WhatsApp within 7 days and we'll arrange a replacement or refund.",
   },
   {
     question: "Do you offer free shipping?",
-    answer: "Yes, we offer free shipping on all orders above Rs. 3,000. Orders below this amount have a flat delivery fee of Rs. 200.",
+    answer: "Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.",
   },
   {
     question: "Can I track my order?",
-    answer: "Yes, once your order is dispatched, you'll receive a tracking number via email. You can use it to track your delivery in real-time.",
+    answer: "Yes, once your order is dispatched, you'll receive tracking details on WhatsApp. You can use them to track your delivery through the courier's website.",
   },
   {
     question: "Do you deliver internationally?",
-    answer: "Currently, we only deliver within. We are working on expanding our delivery services to international destinations soon.",
+    answer: "No — physical orders are delivered within Pakistan only. We do not deliver outside Pakistan.",
   },
   {
     question: "How do I contact customer support?",
-    answer: "You can reach us via email at Supportgenz@gmail.com, email at Supportgenz@gmail.com, or through the Customer Care page on our website. We're available 24/7.",
+    answer: "Message us on WhatsApp at 0326 3820112 (support only) or email Supportgenz@gmail.com. We're available Mon–Sat, 10AM – 8PM (PKT).",
   },
   {
     question: "Can I cancel my order?",
-    answer: "Yes, you can cancel your order before it's dispatched by contacting us on email or through our Customer Care page. Once dispatched, cancellation is not possible but you can use our return policy.",
+    answer: "Yes, you can cancel your order before it's dispatched by messaging us on WhatsApp with your order details. Once dispatched, cancellation is not possible but you can use our 7-day return policy.",
   },
 ];
 
@@ -54,9 +54,9 @@ const FAQ = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="FAQ — Frequently Asked Questions | Gen Z Store"
-        description="Find answers to common questions about Gen Z Store. Learn about Secure global checkout, shipping, returns, order tracking, payment methods and more. Shop with confidence!"
-        keywords="Gen Z Store FAQ, online shopping questions, cash on delivery FAQ, shipping, return policy, order tracking, Gen Z Store help"
+        title="FAQ — Frequently Asked Questions | Gen Z Storee Pakistan"
+        description="Find answers to common questions about Gen Z Storee Pakistan. Learn about Cash on Delivery (COD) in PKR, delivery in 3–5 days across Pakistan, 7-day returns, order tracking and more."
+        keywords="Gen Z Storee FAQ, online shopping Pakistan questions, cash on delivery FAQ, COD Pakistan, delivery Pakistan, return policy, order tracking, Gen Z Storee help"
         canonical="/faq"
         jsonLd={{
           "@context": "https://schema.org",
@@ -78,7 +78,7 @@ const FAQ = () => {
                 Frequently Asked Questions
               </h1>
               <p className="text-muted-foreground text-sm md:text-base max-w-lg mx-auto">
-                Got questions? We've got answers. Find everything you need to know about shopping with Gen Z Store.
+                Got questions? We've got answers. Find everything you need to know about shopping with Gen Z Storee in Pakistan.
               </p>
               <div className="luxury-divider mt-6" />
             </div>
@@ -124,15 +124,21 @@ const FAQ = () => {
           <RevealOnScroll>
             <div className="mt-12 text-center p-8 rounded-2xl border border-border/60 bg-card">
               <h3 className="text-lg font-bold text-foreground mb-2">Still have questions?</h3>
-              <p className="text-muted-foreground text-sm mb-4">Our team is here to help you 24/7</p>
+              <p className="text-muted-foreground text-sm mb-4">Our team is here to help you, Mon–Sat 10AM – 8PM (PKT)</p>
               <a
-                href="mailto:Supportgenz@gmail.com"
+                href="https://wa.me/923263820112"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all duration-300 text-sm"
               >
-                💬 Chat on email
+                💬 Chat with Support on WhatsApp
               </a>
+              <p className="text-muted-foreground text-xs mt-3">
+                Or email us at{" "}
+                <a href="mailto:Supportgenz@gmail.com" className="underline">
+                  Supportgenz@gmail.com
+                </a>
+              </p>
             </div>
           </RevealOnScroll>
         </div>

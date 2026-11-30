@@ -10,7 +10,7 @@ const LargeHero = () => {
       <div className="w-full aspect-[16/7] overflow-hidden relative rounded-3xl glow-border">
         <img
           src={heroImage}
-          alt="Gen Z Store -'s trending marketplace"
+          alt="Gen Z Storee — Pakistan's trending marketplace"
           className="w-full h-full object-cover scale-105 animate-[scale-in_1.2s_ease-out_forwards]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
@@ -23,12 +23,12 @@ const LargeHero = () => {
               Exclusive Collection
             </p>
             <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.1] animate-fade-in opacity-0 stagger-2">
-             's Premium
+             Pakistan's Premium
               <br />
               <span className="gold-shimmer">Marketplace</span>
             </h1>
             <p className="text-foreground/70 text-sm md:text-base font-light max-w-md animate-fade-in opacity-0 stagger-3">
-              Curated deals on fashion, beauty, electronics & more — delivered to your doorstep
+              Curated deals on fashion, beauty, electronics & more — delivered to your doorstep across Pakistan, Cash on Delivery
             </p>
             <div className="flex gap-4 animate-fade-in opacity-0 stagger-4">
               <a

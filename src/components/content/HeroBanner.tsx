@@ -19,9 +19,9 @@ const HeroBanner = () => {
   }, []);
 
   const trustBadges = [
-    { icon: Truck, text: "Free Delivery" },
-    { icon: ShieldCheck, text: "100% Original" },
-    { icon: Star, text: "500+ Products" },
+    { icon: Truck, text: "Delivery in 3–5 Days" },
+    { icon: ShieldCheck, text: "Quality Checked" },
+    { icon: Star, text: "Cash on Delivery" },
   ];
 
   return (
@@ -42,13 +42,13 @@ const HeroBanner = () => {
           </div>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.08] mb-5 animate-fade-in opacity-0 stagger-2">
-           's Best
+           Pakistan's Best
             <br />
             <span className="gradient-text">Deals & Styles</span>
           </h1>
 
           <p className="text-foreground/60 text-sm md:text-base font-light max-w-lg mb-8 leading-relaxed animate-fade-in opacity-0 stagger-3">
-            Fashion, beauty, electronics & more — curated deals delivered to your doorstep with Secure global checkout.
+            Fashion, beauty, electronics & more — curated deals delivered to your doorstep across Pakistan. Pay in cash on delivery.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 animate-fade-in opacity-0 stagger-4">
@@ -60,12 +60,12 @@ const HeroBanner = () => {
               <ArrowRight size={16} />
             </Link>
             <a
-              href="https://wa.me/923124027080?text=Hi!%20I'd%20like%20to%20place%20an%20order."
+              href="https://wa.me/923263820112?text=Hi!%20I%20need%20help%20with%20my%20order."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3 text-sm font-medium tracking-wider uppercase text-foreground border border-border rounded-xl hover:border-gold hover:text-gold transition-all duration-300"
             >
-              WhatsApp Order
+              Chat with Support
             </a>
           </div>
 

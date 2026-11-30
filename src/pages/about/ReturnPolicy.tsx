@@ -30,13 +30,13 @@ const ReturnPolicy = () => {
                 <div className="space-y-4 p-6 border border-border rounded-lg">
                   <h3 className="text-lg font-light text-foreground">7-Day Return Window</h3>
                   <p className="text-muted-foreground">
-                    You can request a return or exchange within 7 days of receiving your order. Contact us on email with your order details and photos of the product.
+                    You can request a return or exchange within 7 days of receiving your order. Message us on WhatsApp (0326 3820112) with your order details and photos of the product.
                   </p>
                 </div>
                 <div className="space-y-4 p-6 border border-border rounded-lg">
                   <h3 className="text-lg font-light text-foreground">Damaged / Wrong Items</h3>
                   <p className="text-muted-foreground">
-                    If you receive a damaged, defective, or wrong item, contact us immediately on email. We'll arrange a free replacement or full refund.
+                    If you receive a damaged, defective, or wrong item, message us immediately on WhatsApp. We'll arrange a free replacement or full refund.
                   </p>
                 </div>
               </div>
@@ -50,7 +50,7 @@ const ReturnPolicy = () => {
                   <div className="text-3xl">📱</div>
                   <h4 className="text-lg font-light text-foreground">Step 1</h4>
                   <p className="text-muted-foreground text-sm">
-                    Contact us on email at Supportgenz@gmail.com with your order ID and photos
+                    Message us on WhatsApp at 0326 3820112 with your order ID and photos
                   </p>
                 </div>
                 <div className="space-y-3 text-center">
@@ -90,11 +90,11 @@ const ReturnPolicy = () => {
             <div className="bg-muted/10 rounded-lg p-8">
               <h3 className="text-xl font-light text-foreground mb-4">Have a question about returns?</h3>
               <p className="text-muted-foreground mb-6">
-                Our customer care team is available on email to help you with any return or exchange queries. We respond within minutes during business hours.
+                Our customer care team is available on WhatsApp and email to help you with any return or exchange queries. We respond within minutes during business hours.
               </p>
               <a href="mailto:Supportgenz@gmail.com" target="_blank" rel="noopener noreferrer">
                 <button className="bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
-                  Contact Us on email
+                  Email Us
                 </button>
               </a>
             </div>

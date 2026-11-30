@@ -46,7 +46,7 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
         <CarouselContent>
           {products.map((product) => (
             <CarouselItem key={product.id} className="basis-[45%] md:basis-1/3 lg:basis-1/5 pr-3">
-              <Link to={`/product/${product.id}`} className="group block">
+              <Link to={`/product/${product.slug || product.id}`} className="group block">
                 <div className="bold-card overflow-hidden">
                   <div className="aspect-square overflow-hidden relative">
                     <ProductImage

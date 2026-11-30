@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getProductById, formatPrice, type Product } from "@/lib/productStore";
+import { getProductBySlugOrId, formatPKR, bundleUnitPrice, type Product } from "@/lib/productStore";
 import { useCart } from "@/lib/cartStore";
 import { ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
-const MobileStickyBar = () => {
+const MobileStickyBar = ({ bundleTier = 1 }: { bundleTier?: 1 | 2 | 3 }) => {
   const { productId } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const { addItem } = useCart();
@@ -13,11 +13,15 @@ const MobileStickyBar = () => {
 
   useEffect(() => {
     if (productId) {
-      getProductById(productId).then(setProduct);
+      getProductBySlugOrId(productId).then(setProduct);
     }
   }, [productId]);
 
   if (!product) return null;
+
+  const isDigital = product.category === "Digital Gifts";
+  const tier: 1 | 2 | 3 = isDigital ? 1 : bundleTier;
+  const unitPrice = isDigital ? product.price : bundleUnitPrice(product, tier);
 
   const handleAddToCart = () => {
     addItem({
@@ -26,6 +30,8 @@ const MobileStickyBar = () => {
       price: product.price,
       image: product.image || "",
       category: product.category,
+      bundle_tier: tier,
+      unit_price_override: isDigital ? undefined : unitPrice,
     });
     toast.success("Added to bag!", { description: product.name });
   };
@@ -35,9 +41,12 @@ const MobileStickyBar = () => {
       <div className="flex items-center gap-3">
         {/* Price */}
         <div className="flex-shrink-0">
-          <p className="text-lg font-bold text-primary leading-tight">{formatPrice(product.price)}</p>
-          {product.original_price && (
-            <p className="text-[10px] text-muted-foreground line-through">{formatPrice(product.original_price)}</p>
+          <p className="text-lg font-bold text-primary leading-tight">{formatPKR(unitPrice)}</p>
+          {product.original_price && tier === 1 && (
+            <p className="text-[10px] text-muted-foreground line-through">{formatPKR(product.original_price)}</p>
+          )}
+          {tier > 1 && (
+            <p className="text-[10px] font-semibold text-muted-foreground">Buy {tier} bundle</p>
           )}
         </div>
 
@@ -53,8 +62,9 @@ const MobileStickyBar = () => {
         {/* Order Now */}
         <button
           onClick={() => {
-            const isDigital = product.category === "Digital Gifts";
-            navigate(`${isDigital ? "/order/digital" : "/order"}?product=${product.id}`);
+            const params = new URLSearchParams({ product: product.id });
+            if (!isDigital && tier > 1) params.set("bundle", String(tier));
+            navigate(`${isDigital ? "/order/digital" : "/order"}?${params.toString()}`);
           }}
           className="flex-1 h-12 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] transition-all duration-300"
         >

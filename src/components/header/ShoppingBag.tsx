@@ -1,8 +1,8 @@
 import { X, Minus, Plus, Trash2, ShoppingBag as BagIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useCart } from "@/lib/cartStore";
-import { formatPrice } from "@/lib/productStore";
+import { useCart, cartItemUnitPrice, cartItemKey } from "@/lib/cartStore";
+import { formatPKR } from "@/lib/productStore";
 
 const ShoppingBag = () => {
   const { items, updateQuantity, removeItem, subtotal, isOpen, setIsOpen } = useCart();
@@ -44,7 +44,7 @@ const ShoppingBag = () => {
             <>
               <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {items.map((item) => (
-                  <div key={item.id} className="flex gap-3 p-3 rounded-xl bg-muted/30 border border-border/50">
+                  <div key={cartItemKey(item)} className="flex gap-3 p-3 rounded-xl bg-muted/30 border border-border/50">
                     <div className="w-20 h-20 bg-muted rounded-lg overflow-hidden flex-shrink-0">
                       {item.image ? (
                         <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
@@ -55,18 +55,21 @@ const ShoppingBag = () => {
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{item.category}</p>
                       <h3 className="text-sm font-medium text-foreground truncate">{item.name}</h3>
-                      <p className="text-sm font-bold text-primary mt-1">{formatPrice(item.price)}</p>
+                      <p className="text-sm font-bold text-primary mt-1">{formatPKR(cartItemUnitPrice(item))} each</p>
+                      {(item.bundle_tier ?? 1) > 1 && (
+                        <p className="text-[10px] font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
+                      )}
                       <div className="flex items-center justify-between mt-2">
                         <div className="flex items-center border border-border rounded-lg overflow-hidden">
-                          <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Decrease">
+                          <button onClick={() => updateQuantity(item.id, item.quantity - 1, item.bundle_tier)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Decrease">
                             <Minus size={12} />
                           </button>
                           <span className="px-3 text-xs font-semibold min-w-[28px] text-center">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Increase">
+                          <button onClick={() => updateQuantity(item.id, item.quantity + 1, item.bundle_tier)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Increase">
                             <Plus size={12} />
                           </button>
                         </div>
-                        <button onClick={() => removeItem(item.id)} className="p-1.5 text-destructive/60 hover:text-destructive transition-colors" aria-label="Remove">
+                        <button onClick={() => removeItem(item.id, item.bundle_tier)} className="p-1.5 text-destructive/60 hover:text-destructive transition-colors" aria-label="Remove">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -79,13 +82,13 @@ const ShoppingBag = () => {
               <div className="border-t border-border p-6 space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">Subtotal</span>
-                  <span className="text-lg font-bold text-foreground">Rs. {subtotal.toLocaleString()}</span>
+                  <span className="text-lg font-bold text-foreground">{formatPKR(subtotal)}</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground">💳 Cash on Delivery — Pay when you receive</p>
+                <p className="text-[10px] text-muted-foreground">💵 Cash on Delivery — Pay in cash when you receive. Delivery in 3–5 days across Pakistan.</p>
                 
                 <Button asChild className="w-full h-12 rounded-xl bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)]" onClick={() => setIsOpen(false)}>
                   <Link to="/checkout">
-                    Proceed to Checkout — Rs. {subtotal.toLocaleString()}
+                    Proceed to Checkout — {formatPKR(subtotal)}
                   </Link>
                 </Button>
                 

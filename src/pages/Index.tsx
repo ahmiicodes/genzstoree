@@ -4,7 +4,6 @@ import HeroSlider from "../components/content/HeroSlider";
 import FeaturedProducts from "../components/content/FeaturedProducts";
 
 import BestSellers from "../components/content/BestSellers";
-import Testimonials from "../components/content/Testimonials";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
 import Newsletter from "../components/content/Newsletter";
 import RevealOnScroll from "../components/RevealOnScroll";
@@ -15,10 +14,10 @@ const Index = () => {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Gen Z Store",
+      "name": "Gen Z Storee",
       "alternateName": ["GenZ Store", "Gen Z Storee"],
       "url": "https://www.genzstoree.site",
-      "description": "Global online marketplace for trending fashion, electronics, beauty, jewellery, perfumes, and custom digital gifts. Secure card checkout, worldwide shipping.",
+      "description": "Pakistan online store for trending fashion, electronics, beauty, jewellery, perfumes, and custom digital gifts. Prices in PKR, Cash on Delivery only, delivery across Pakistan.",
       "inLanguage": "en",
       "potentialAction": {
         "@type": "SearchAction",
@@ -29,12 +28,12 @@ const Index = () => {
     {
       "@context": "https://schema.org",
       "@type": "OnlineStore",
-      "name": "Gen Z Store",
+      "name": "Gen Z Storee",
       "url": "https://www.genzstoree.site",
-      "description": "Global online marketplace for trending products with secure card checkout and worldwide shipping.",
-      "currenciesAccepted": "USD",
-      "paymentAccepted": "Credit Card, Debit Card, Apple Pay, Google Pay",
-      "areaServed": "Worldwide",
+      "description": "Pakistan online store for trending products. Prices in PKR, Cash on Delivery only, delivery in 3–5 days across Pakistan.",
+      "currenciesAccepted": "PKR",
+      "paymentAccepted": "Cash on Delivery",
+      "areaServed": "PK",
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "Supportgenz@gmail.com",
@@ -47,9 +46,9 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Gen Z Store — Global Marketplace for Trending Fashion, Electronics & Digital Gifts"
-        description="Shop trending products from Gen Z Store. Fashion, electronics, beauty, perfumes, jewellery and custom digital gift websites. Secure card checkout, worldwide shipping."
-        keywords="Gen Z Store, GenZ Store, global online store, trending products, fashion online, electronics online, perfumes, jewellery, digital gift websites, custom love website, surprise website"
+        title="Gen Z Storee — Pakistan Online Shopping: Trending Fashion, Electronics & Digital Gifts | Cash on Delivery"
+        description="Shop trending products from Gen Z Storee, Pakistan's online store. Fashion, electronics, beauty, perfumes, jewellery and custom digital gift websites. Prices in PKR, Cash on Delivery only, delivery in 3–5 days across Pakistan."
+        keywords="Gen Z Storee, GenZ Storee, Gen Z Store, Pakistan online shopping, online shopping Pakistan, COD Pakistan, cash on delivery Pakistan, trending products Pakistan, fashion online Pakistan, electronics Pakistan, perfumes Pakistan, jewellery Pakistan, digital gift websites, custom love website, surprise website"
         canonical="/"
         jsonLd={homepageJsonLd}
       />
@@ -64,10 +63,6 @@ const Index = () => {
 
         <RevealOnScroll>
           <BestSellers />
-        </RevealOnScroll>
-
-        <RevealOnScroll>
-          <Testimonials />
         </RevealOnScroll>
 
         <RevealOnScroll direction="scale">

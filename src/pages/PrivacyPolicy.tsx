@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
                 <div>
                   <h3 className="text-xl font-light text-foreground mb-2">Personal Information</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    We may collect personal information that you provide when placing an order via email, including:
+                    We may collect personal information that you provide when placing an order on our website, including:
                   </p>
                   <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
                     <li>Full name and phone number</li>
@@ -55,11 +55,11 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">How We Use Your Information</h2>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                <li>Processing and fulfilling your Secure global checkout orders</li>
-                <li>Sending order confirmations and shipping updates via email</li>
+                <li>Processing and fulfilling your Cash on Delivery orders</li>
+                <li>Sending order confirmations and delivery updates via WhatsApp or email</li>
                 <li>Providing customer support and responding to inquiries</li>
                 <li>Improving our website and product offerings</li>
-                <li>Sending promotional messages (with your consent via email)</li>
+                <li>Sending promotional messages (with your consent, via WhatsApp or email)</li>
               </ul>
             </section>
 
@@ -70,7 +70,7 @@ const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside text-muted-foreground space-y-1">
                 <li>Courier partners (TCS, Leopards, M&P) for order delivery</li>
-                <li>When required byi law or authorities</li>
+                <li>When required by law or authorities in Pakistan</li>
               </ul>
             </section>
 
@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
                 If you have any questions about this Privacy Policy, please contact us:
               </p>
               <div className="mt-4 text-muted-foreground">
-                <p>email: Supportgenz@gmail.com</p>
+                <p>WhatsApp (support only): 0326 3820112</p>
                 <p>Email: Supportgenz@gmail.com</p>
               </div>
             </section>

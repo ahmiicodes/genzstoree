@@ -54,9 +54,11 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Fetch all products
+    // Slug URLs (/product/<slug>); UUID only as a fallback for rows whose
+    // slug is still missing (pre-migration). Keep UUID routes working.
     const { data: products } = await supabase
       .from("products")
-      .select("id, name, image, category, updated_at")
+      .select("id, slug, name, image, category, updated_at")
       .eq("is_hidden", false)
       .order("updated_at", { ascending: false });
 
@@ -84,7 +86,7 @@ Deno.serve(async (req) => {
     <image:image>
       <image:loc>${LOGO_URL}</image:loc>
       <image:title>Gen Z Store Logo</image:title>
-      <image:caption>Gen Z Store - Global Online Marketplace | Fashion, Electronics, Beauty &amp; More</image:caption>
+      <image:caption>Gen Z Store - Pakistan Online Store | Fashion, Electronics, Beauty &amp; More — Cash on Delivery across Pakistan</image:caption>
     </image:image>
   </url>`;
 
@@ -109,9 +111,10 @@ Deno.serve(async (req) => {
         const name = escapeXml(product.name || "Product");
         const category = escapeXml(product.category || "");
 
+        const productPath = (product as { slug?: string | null }).slug || product.id;
         xml += `
   <url>
-    <loc>${BASE_URL}/product/${product.id}</loc>
+    <loc>${BASE_URL}/product/${productPath}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>`;

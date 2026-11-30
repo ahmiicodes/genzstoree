@@ -42,7 +42,7 @@ const NewArrivals = () => {
           return (
             <Link
               key={product.id}
-              to={`/product/${product.id}`}
+              to={`/product/${product.slug || product.id}`}
               className={`group block ${isLarge ? "row-span-2" : ""}`}
             >
               <div className="bold-card overflow-hidden h-full">

@@ -27,9 +27,9 @@ const CustomerCare = () => {
         <ContentSection title="Contact Us">
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">email</h3>
-              <a href="mailto:Supportgenz@gmail.com" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">Supportgenz@gmail.com</a>
-              <p className="text-sm text-muted-foreground">Mon–Sat: 10AM – 8PM (PKT)<br />Response within minutes</p>
+              <h3 className="text-lg font-light text-foreground">WhatsApp</h3>
+              <a href="https://wa.me/923263820112" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">0326 3820112</a>
+              <p className="text-sm text-muted-foreground">Mon–Sat: 10AM – 8PM (PKT)<br />Response within minutes<br />Support only — orders are placed on our website</p>
             </div>
             <div className="space-y-4">
               <h3 className="text-lg font-light text-foreground">Email</h3>
@@ -37,13 +37,13 @@ const CustomerCare = () => {
               <p className="text-sm text-muted-foreground">Response within 24 hours</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-lg font-light text-foreground">Order via email</h3>
-              <a href="mailto:Supportgenz@gmail.com" target="_blank" rel="noopener noreferrer">
+              <h3 className="text-lg font-light text-foreground">Order on Our Website</h3>
+              <a href="/category/shop">
                 <Button variant="outline" className="rounded-none">
-                  Chat Now
+                  Shop Now
                 </Button>
               </a>
-              <p className="text-sm text-muted-foreground">Fastest way to reach us</p>
+              <p className="text-sm text-muted-foreground">Orders are placed on our website and paid by Cash on Delivery</p>
             </div>
           </div>
         </ContentSection>
@@ -52,10 +52,10 @@ const CustomerCare = () => {
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="cod" className="border border-border rounded-lg px-6">
               <AccordionTrigger className="text-left hover:no-underline">
-                How does Secure global checkout (COD) work?
+                How does Cash on Delivery (COD) work?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Simply place your order via email. We'll confirm your order and ship it to your address. You pay the delivery person in cash when you receive your package. No upfront payment or credit card required.
+                Simply place your order on our website. We'll confirm your order and ship it to your address. You pay the delivery person in cash, in Pakistani Rupees, when you receive your package. No upfront payment, no card, no online payment.
               </AccordionContent>
             </AccordionItem>
 
@@ -64,7 +64,7 @@ const CustomerCare = () => {
                 What are your delivery timeframes?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We deliver across all of within 3-5 business days. Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad) usually receive orders within 2-3 days. Remote areas may take 5-7 days.
+                We deliver across Pakistan within 3-5 days. Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad) usually receive orders within 2-3 days. Remote areas may take 5-7 days.
               </AccordionContent>
             </AccordionItem>
 
@@ -73,7 +73,7 @@ const CustomerCare = () => {
                 What is your return policy?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We offer a 7-day return/exchange policy. If you receive a damaged or wrong product, contact us on email immediately with photos. We'll arrange a replacement or refund. Items must be unused and in original packaging.
+                We offer a 7-day return/exchange policy. If you receive a damaged or wrong product, message us on WhatsApp immediately with photos. We'll arrange a replacement or refund. Items must be unused and in original packaging.
               </AccordionContent>
             </AccordionItem>
 
@@ -82,7 +82,7 @@ const CustomerCare = () => {
                 How do I place an order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Browse our products, click the "Order on email" button on any product page, and send us a message. Share your name, address, and phone number, and we'll confirm your order instantly.
+                Browse our products, add what you like to your cart, and place your order on our website with your name, address, and phone number. We'll confirm your order, and you pay in cash on delivery.
               </AccordionContent>
             </AccordionItem>
 
@@ -91,7 +91,7 @@ const CustomerCare = () => {
                 Can I track my order?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Yes! Once your order is shipped, we'll share a tracking number and courier details on email. You can track your parcel in real-time through the courier's website.
+                Yes! Once your order is shipped, we'll share a tracking number and courier details on WhatsApp. You can track your parcel through the courier's website.
               </AccordionContent>
             </AccordionItem>
 
@@ -100,7 +100,7 @@ const CustomerCare = () => {
                 Which areas do you deliver to?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We deliver to all cities and towns across including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, and all other areas covered by courier services.
+                We deliver to all cities and towns across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, Hyderabad, and all other areas covered by courier services.
               </AccordionContent>
             </AccordionItem>
           </Accordion>

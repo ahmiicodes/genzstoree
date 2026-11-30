@@ -163,6 +163,16 @@ export type Database = {
           product_price: string
           status: string
           updated_at: string
+          // PROVISIONAL — pending DB migration (see migration note in report).
+          markaz_order_id: string | null
+          markaz_status: string | null
+          cod_status: string | null
+          cod_collected_at: string | null
+          payout_status: string | null
+          payout_method: string | null
+          payout_received_at: string | null
+          payout_reference: string | null
+          return_status: string | null
         }
         Insert: {
           created_at?: string
@@ -174,6 +184,16 @@ export type Database = {
           product_price: string
           status?: string
           updated_at?: string
+          // PROVISIONAL — pending DB migration.
+          markaz_order_id?: string | null
+          markaz_status?: string | null
+          cod_status?: string | null
+          cod_collected_at?: string | null
+          payout_status?: string | null
+          payout_method?: string | null
+          payout_received_at?: string | null
+          payout_reference?: string | null
+          return_status?: string | null
         }
         Update: {
           created_at?: string
@@ -185,10 +205,98 @@ export type Database = {
           product_price?: string
           status?: string
           updated_at?: string
+          // PROVISIONAL — pending DB migration.
+          markaz_order_id?: string | null
+          markaz_status?: string | null
+          cod_status?: string | null
+          cod_collected_at?: string | null
+          payout_status?: string | null
+          payout_method?: string | null
+          payout_received_at?: string | null
+          payout_reference?: string | null
+          return_status?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          id: string
+          order_id: string | null
+          product_id: string | null
+          product_name: string
+          product_image: string | null
+          size: string | null
+          unit_price: number
+          quantity: number
+          line_total: number
+          // PROVISIONAL — pending DB migration. Cost snapshot taken at order
+          // time so profit never depends on a price/cost that later changes.
+          markaz_serial: string | null
+          unit_cost_pkr: number | null
+          unit_price_pkr: number | null
+          unit_profit_pkr: number | null
+          bundle_tier: number | null
+          // PROVISIONAL — pending DB migration. Built-in delivery/COD fees for this line.
+          delivery_fee_pkr: number | null
+          cod_fee_pkr: number | null
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          order_id?: string | null
+          product_id?: string | null
+          product_name: string
+          product_image?: string | null
+          size?: string | null
+          unit_price: number
+          quantity: number
+          line_total: number
+          markaz_serial?: string | null
+          unit_cost_pkr?: number | null
+          unit_price_pkr?: number | null
+          unit_profit_pkr?: number | null
+          bundle_tier?: number | null
+          delivery_fee_pkr?: number | null
+          cod_fee_pkr?: number | null
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          order_id?: string | null
+          product_id?: string | null
+          product_name?: string
+          product_image?: string | null
+          size?: string | null
+          unit_price?: number
+          quantity?: number
+          line_total?: number
+          markaz_serial?: string | null
+          unit_cost_pkr?: number | null
+          unit_price_pkr?: number | null
+          unit_profit_pkr?: number | null
+          bundle_tier?: number | null
+          delivery_fee_pkr?: number | null
+          cod_fee_pkr?: number | null
+          created_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -208,6 +316,14 @@ export type Database = {
           is_hidden: boolean
           is_new: boolean | null
           markaz_url: string | null
+          // PROVISIONAL — pending DB migration (see migration note in report).
+          slug: string | null
+          markaz_serial: string | null
+          markaz_cost_pkr: number | null
+          bundle_2_discount_pct: number | null
+          bundle_3_discount_pct: number | null
+          delivery_fee_pkr: number | null
+          cod_fee_pkr: number | null
           name: string
           original_price: string | null
           price: string
@@ -227,6 +343,14 @@ export type Database = {
           is_hidden?: boolean
           is_new?: boolean | null
           markaz_url?: string | null
+          // PROVISIONAL — pending DB migration.
+          slug?: string | null
+          markaz_serial?: string | null
+          markaz_cost_pkr?: number | null
+          bundle_2_discount_pct?: number | null
+          bundle_3_discount_pct?: number | null
+          delivery_fee_pkr?: number | null
+          cod_fee_pkr?: number | null
           name: string
           original_price?: string | null
           price?: string
@@ -246,6 +370,14 @@ export type Database = {
           is_hidden?: boolean
           is_new?: boolean | null
           markaz_url?: string | null
+          // PROVISIONAL — pending DB migration.
+          slug?: string | null
+          markaz_serial?: string | null
+          markaz_cost_pkr?: number | null
+          bundle_2_discount_pct?: number | null
+          bundle_3_discount_pct?: number | null
+          delivery_fee_pkr?: number | null
+          cod_fee_pkr?: number | null
           name?: string
           original_price?: string | null
           price?: string

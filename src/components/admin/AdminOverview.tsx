@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Package, Tag, TrendingUp, DollarSign, ShoppingCart, Users, BarChart3, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Area, AreaChart } from "recharts";
-import type { Product } from "@/lib/productStore";
+import { formatPKR, parsePriceToNumber, builtInFeesPkr, type Product } from "@/lib/productStore";
 import { supabase } from "@/integrations/supabase/client";
 
 interface AdminOverviewProps {
@@ -19,6 +19,11 @@ interface Order {
   customer_email?: string | null;
   order_number?: string | null;
   country?: string | null;
+  product_id?: string | null;
+  // PROVISIONAL — pending DB migration; read as any until the migration lands.
+  markaz_status?: string | null;
+  cod_status?: string | null;
+  payout_status?: string | null;
 }
 
 const CHART_COLORS = [
@@ -45,33 +50,72 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
   const orderAmount = (o: Order) =>
     typeof o.total === "number" && o.total > 0
       ? o.total
-      : parseFloat((o.product_price || "").replace(/[^0-9.]/g, "")) || 0;
+      : parsePriceToNumber(o.product_price);
 
-  const fmtUSD = (n: number) =>
-    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
+  // Markaz cost + built-in delivery/COD lookup by product id, then by name
+  // (legacy orders only carry product_name). Unknown cost => profit is
+  // "unknown", never 100%. Payable = base cost + delivery + COD fees, because
+  // delivery is built into the listed price and comes out of profit.
+  const costByProduct = useMemo(() => {
+    const byId = new Map<string, number | null>();
+    const byName = new Map<string, number | null>();
+    const feesById = new Map<string, number>();
+    const feesByName = new Map<string, number>();
+    products.forEach((p) => {
+      byId.set(p.id, p.markaz_cost_pkr ?? null);
+      byName.set(p.name, p.markaz_cost_pkr ?? null);
+      feesById.set(p.id, builtInFeesPkr(p));
+      feesByName.set(p.name, builtInFeesPkr(p));
+    });
+    return { byId, byName, feesById, feesByName };
+  }, [products]);
 
-  const totalRevenue = useMemo(
-    () => orders.filter(o => o.status === "delivered").reduce((s, o) => s + orderAmount(o), 0),
-    [orders]
+  const orderCost = (o: Order): number | null => {
+    const c = (o.product_id && costByProduct.byId.get(o.product_id)) ??
+      costByProduct.byName.get(o.product_name);
+    if (c === null || c === undefined) return null;
+    const fees = (o.product_id && costByProduct.feesById.get(o.product_id)) ??
+      costByProduct.feesByName.get(o.product_name) ?? 215;
+    return c + fees;
+  };
+
+  // Delivered-only basis for every money figure (headline + chart alike).
+  const delivered = useMemo(() => orders.filter((o) => o.status === "delivered"), [orders]);
+  const deliveredWithCost = useMemo(() => delivered.filter((o) => orderCost(o) !== null), [delivered, costByProduct]);
+  const unknownCostCount = delivered.length - deliveredWithCost.length;
+
+  // GMV = everything the customer paid (delivered orders). NOT revenue.
+  const gmv = useMemo(() => delivered.reduce((s, o) => s + orderAmount(o), 0), [delivered]);
+  // Markaz payable = sum of Markaz base costs + built-in delivery/COD fees, only where the cost is known.
+  const markazPayable = useMemo(
+    () => deliveredWithCost.reduce((s, o) => s + (orderCost(o) ?? 0), 0),
+    [deliveredWithCost, costByProduct]
   );
+  // Net profit = GMV − payable (incl. delivery + COD), computed ONLY over delivered orders whose
+  // cost is known. Orders with unknown cost are excluded, never counted
+  // as 100% profit.
+  const knownGmv = useMemo(() => deliveredWithCost.reduce((s, o) => s + orderAmount(o), 0), [deliveredWithCost]);
+  const netProfit = knownGmv - markazPayable;
 
   const pendingOrders = orders.filter(o => o.status === "pending").length;
   const confirmedOrders = orders.filter(o => o.status === "confirmed").length;
   const deliveredOrders = orders.filter(o => o.status === "delivered").length;
 
-  // Revenue by day (last 7 days)
+  // GMV by day (last 7 days) — SAME delivered-only basis as the headline
+  // totals above (previously this chart counted every order regardless of
+  // status, so it disagreed with the headline figure).
   const revenueByDay = useMemo(() => {
     const days: { date: string; revenue: number; orders: number }[] = [];
     for (let i = 6; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
       const key = d.toISOString().slice(0, 10);
-      const dayOrders = orders.filter(o => o.created_at.slice(0, 10) === key);
+      const dayOrders = delivered.filter(o => o.created_at.slice(0, 10) === key);
       const rev = dayOrders.reduce((s, o) => s + orderAmount(o), 0);
       days.push({ date: d.toLocaleDateString("en", { weekday: "short" }), revenue: rev, orders: dayOrders.length });
     }
     return days;
-  }, [orders]);
+  }, [delivered]);
 
   // Category pie data
   const categoryPieData = useMemo(() => {
@@ -97,12 +141,16 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
     return [...m.values()].sort((a, b) => b.count - a.count).slice(0, 5);
   }, [orders]);
 
+  // Money cards are teal (store primary). GMV is customer-paid cash — it is
+  // NOT our revenue: Markaz keeps its base cost + delivery + COD out of the COD collection.
   const stats = [
-    { label: "Total Products", value: products.length, icon: Package, color: "text-gold", bg: "bg-gold/10" },
-    { label: "Total Orders", value: orders.length, icon: ShoppingCart, color: "text-blue-400", bg: "bg-blue-400/10" },
-    { label: "Revenue", value: fmtUSD(totalRevenue), icon: DollarSign, color: "text-green-400", bg: "bg-green-400/10" },
-    { label: "Pending", value: pendingOrders, icon: Users, color: "text-orange-400", bg: "bg-orange-400/10" },
-    { label: "Categories", value: cats.size, icon: Tag, color: "text-purple-400", bg: "bg-purple-400/10" },
+    { label: "Total Products", value: products.length, icon: Package, color: "text-gold", bg: "bg-gold/10", sub: undefined as string | undefined },
+    { label: "Total Orders", value: orders.length, icon: ShoppingCart, color: "text-blue-400", bg: "bg-blue-400/10", sub: undefined },
+    { label: "GMV (customer paid)", value: formatPKR(gmv), icon: DollarSign, color: "text-teal-400", bg: "bg-teal-400/10", sub: "Delivered only" },
+    { label: "Markaz payable", value: formatPKR(markazPayable), icon: ShoppingCart, color: "text-teal-400", bg: "bg-teal-400/10", sub: unknownCostCount > 0 ? `Cost unknown for ${unknownCostCount} order(s)` : "Base + delivery + COD" },
+    { label: "Net profit", value: unknownCostCount > 0 && deliveredWithCost.length === 0 ? "Unknown" : formatPKR(netProfit), icon: TrendingUp, color: "text-teal-400", bg: "bg-teal-400/10", sub: unknownCostCount > 0 ? `Excludes ${unknownCostCount} order(s) with unknown cost` : "GMV − payable (incl. delivery + COD)" },
+    { label: "Pending", value: pendingOrders, icon: Users, color: "text-orange-400", bg: "bg-orange-400/10", sub: undefined },
+    { label: "Categories", value: cats.size, icon: Tag, color: "text-purple-400", bg: "bg-purple-400/10", sub: undefined },
   ];
 
   return (
@@ -113,19 +161,25 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        {stats.map(({ label, value, icon: Icon, color, bg }) => (
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map(({ label, value, icon: Icon, color, bg, sub }) => (
           <div key={label} className="glass-card p-4 flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${bg} ${color}`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${bg} ${color}`}>
               <Icon className="w-5 h-5" />
             </div>
-            <div>
-              <p className="text-xl font-semibold text-foreground">{value}</p>
+            <div className="min-w-0">
+              <p className="text-xl font-semibold text-foreground truncate">{value}</p>
               <p className="text-[11px] text-muted-foreground">{label}</p>
+              {sub && <p className="text-[10px] text-muted-foreground/70">{sub}</p>}
             </div>
           </div>
         ))}
       </div>
+      {unknownCostCount > 0 && (
+        <p className="text-xs text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg px-3 py-2">
+          Profit is unknown for {unknownCostCount} delivered order(s) because their Markaz cost was never entered. Add the cost in Products — never treat the full customer payment as profit.
+        </p>
+      )}
 
       {/* Charts row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -133,7 +187,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
         <div className="glass-card p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-gold" /> Revenue (Last 7 Days)
+              <BarChart3 className="w-4 h-4 text-teal-400" /> GMV — Delivered Only (Last 7 Days)
             </h3>
           </div>
           <div className="h-[240px]">
@@ -259,7 +313,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
                   <span className="text-xs font-bold text-gold w-5">{i + 1}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-foreground truncate">{p.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{p.count} orders · {fmtUSD(p.revenue)}</p>
+                    <p className="text-[10px] text-muted-foreground">{p.count} orders · {formatPKR(p.revenue)} GMV</p>
                   </div>
                 </div>
               ))}
@@ -282,7 +336,7 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
                   <p className="text-[10px] text-muted-foreground">{o.customer_name || "Unknown"} · {new Date(o.created_at).toLocaleDateString()}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-foreground">{fmtUSD(orderAmount(o))}</span>
+                  <span className="text-sm font-medium text-foreground">{formatPKR(orderAmount(o))}</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
                     o.status === "delivered" ? "bg-green-400/10 text-green-400" :
                     o.status === "confirmed" ? "bg-blue-400/10 text-blue-400" :

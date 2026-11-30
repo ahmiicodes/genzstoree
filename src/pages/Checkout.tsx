@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Minus, Plus, Check, Trash2, ShieldCheck, Truck, Lock, CreditCard } from "lucide-react";
+import { Minus, Plus, Check, Trash2, ShieldCheck, Truck, Banknote } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import CheckoutHeader from "../components/header/CheckoutHeader";
 import Footer from "../components/footer/Footer";
@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useCart } from "@/lib/cartStore";
-import { formatPrice } from "@/lib/productStore";
+import { useCart, cartItemUnitPrice, cartItemKey } from "@/lib/cartStore";
+import { formatPKR, getProducts, costSnapshotFor, type Product } from "@/lib/productStore";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 
-const COUNTRIES = [
-  "United States","United Kingdom","Canada","Australia","Germany","France","Italy","Spain","Netherlands","Belgium","Sweden","Norway","Denmark","Finland","Ireland","Portugal","Switzerland","Austria","Poland","Czechia","Greece","Japan","South Korea","Singapore","Hong Kong","Malaysia","Indonesia","Philippines","Thailand","Vietnam","India","Pakistan","Bangladesh","Sri Lanka","Nepal","UAE","Saudi Arabia","Qatar","Kuwait","Bahrain","Oman","Turkey","South Africa","Nigeria","Kenya","Egypt","Morocco","Brazil","Mexico","Argentina","Chile","Colombia","New Zealand","Other",
-];
+// Physical products are Pakistan-only. Digital Gifts are ordered separately
+// (global, via WhatsApp) and never go through this checkout.
+const COUNTRIES = ["Pakistan"];
 
 const schema = z.object({
   fullName: z.string().trim().min(2,"Enter your full name").max(120),
@@ -27,7 +27,7 @@ const schema = z.object({
   city: z.string().trim().min(1,"Enter your city").max(80),
   state: z.string().trim().max(80).optional(),
   postal: z.string().trim().max(20).optional(),
-  country: z.string().trim().min(2,"Select a country").max(80),
+  country: z.string().refine(v => v === "Pakistan", { message: "Delivery is available in Pakistan only" }),
 });
 
 const Checkout = () => {
@@ -40,7 +40,7 @@ const Checkout = () => {
 
   const [form, setForm] = useState({
     fullName: "", email: "", phone: "",
-    line1: "", line2: "", city: "", state: "", postal: "", country: "United States",
+    line1: "", line2: "", city: "", state: "", postal: "", country: "Pakistan",
   });
 
   // Auto-fill from profile when logged in
@@ -59,7 +59,11 @@ const Checkout = () => {
     });
   }, [user]);
 
-  const shipping = subtotal > 50 ? 0 : subtotal === 0 ? 0 : 6.99;
+  // Built-in free delivery: delivery + COD charges are included in the listed
+  // price, so no separate delivery charge is added at checkout (shipping = 0).
+  // The Markaz delivery (~Rs 165) + COD (~Rs 50) fees are deducted from profit
+  // in the admin, not charged to the customer here. Cash on Delivery only.
+  const shipping = 0;
   const total = subtotal + shipping;
 
   const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
@@ -82,12 +86,13 @@ const Checkout = () => {
       customer_phone: parsed.data.phone,
       customer_email: parsed.data.email,
       country: parsed.data.country,
-      currency: "USD",
+      currency: "PKR",
       subtotal,
       shipping_total: shipping,
       total,
       shipping_address: parsed.data,
       status: "pending",
+      // COD: nothing is paid until the customer receives the order.
       payment_status: "unpaid",
       fulfillment_status: "unfulfilled",
     }).select().single();
@@ -99,15 +104,40 @@ const Checkout = () => {
       return;
     }
 
-    const lineItems = items.map(it => ({
-      order_id: order.id,
-      product_id: it.id,
-      product_name: it.name,
-      product_image: it.image,
-      unit_price: Number(String(it.price).replace(/[^0-9.]/g,"")) || 0,
-      quantity: it.quantity,
-      line_total: (Number(String(it.price).replace(/[^0-9.]/g,"")) || 0) * it.quantity,
-    }));
+    // Cost snapshot per line, so profit never depends on a price/cost that
+    // later changes. Requires the order_items snapshot columns (see report).
+    let productsById = new Map<string, Product>();
+    try {
+      const all = await getProducts();
+      productsById = new Map(all.map(p => [p.id, p]));
+    } catch {
+      productsById = new Map();
+    }
+    const lineItems = items.map(it => {
+      const tier = (it.bundle_tier ?? 1) as 1 | 2 | 3;
+      const unitPrice = cartItemUnitPrice(it);
+      const product = productsById.get(it.id);
+      const snapshot = product
+        ? costSnapshotFor(product, tier)
+        : {
+            product_id: it.id,
+            markaz_serial: null,
+            unit_cost_pkr: null,
+            unit_price_pkr: unitPrice,
+            unit_profit_pkr: null,
+            bundle_tier: tier,
+          };
+      return {
+        order_id: order.id,
+        product_id: it.id,
+        product_name: it.name,
+        product_image: it.image,
+        unit_price: unitPrice,
+        quantity: it.quantity,
+        line_total: unitPrice * it.quantity,
+        ...snapshot,
+      };
+    });
     await ((supabase as any).from("order_items")).insert(lineItems);
 
     clearCart();
@@ -125,7 +155,7 @@ const Checkout = () => {
           </div>
           <h1 className="text-2xl font-bold text-foreground mb-2">Order received</h1>
           <p className="text-muted-foreground mb-1">Your order <span className="font-semibold text-foreground">#{done.orderNumber}</span> is confirmed.</p>
-          <p className="text-sm text-muted-foreground mb-6">A confirmation email with payment instructions will arrive within minutes. Our team will reach out to finalize payment and shipping.</p>
+          <p className="text-sm text-muted-foreground mb-6">Pay in cash when your order arrives — no advance payment needed. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order.</p>
           <div className="flex gap-3 justify-center">
             <Button asChild variant="outline" className="rounded-xl"><Link to="/">Continue shopping</Link></Button>
             {user && <Button asChild className="rounded-xl"><Link to="/account">View order</Link></Button>}
@@ -157,9 +187,9 @@ const Checkout = () => {
           {/* Trust strip */}
           <div className="grid grid-cols-3 gap-2 mb-6">
             {[
-              { icon: Lock, label: "Encrypted checkout" },
+              { icon: Banknote, label: "Cash on Delivery" },
               { icon: ShieldCheck, label: "Buyer protection" },
-              { icon: Truck, label: "Worldwide shipping" },
+              { icon: Truck, label: "Delivery across Pakistan in 3–5 days" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-muted/30 border border-border/50 text-xs text-muted-foreground">
                 <Icon size={14} className="text-primary" /><span className="hidden sm:inline">{label}</span>
@@ -183,13 +213,13 @@ const Checkout = () => {
                   </div>
                   <div>
                     <Label className="text-xs text-muted-foreground">Phone *</Label>
-                    <Input value={form.phone} onChange={e=>set("phone",e.target.value)} placeholder="+1 555 000 0000" className="mt-1 h-11 rounded-lg" />
+                    <Input value={form.phone} onChange={e=>set("phone",e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1 h-11 rounded-lg" />
                   </div>
                 </div>
               </section>
 
               <section className="rounded-2xl border border-border bg-card p-6">
-                <h2 className="text-base font-bold text-foreground mb-4">Shipping address</h2>
+                <h2 className="text-base font-bold text-foreground mb-4">Delivery address — Pakistan only</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-muted-foreground">Country / Region *</Label>
@@ -201,7 +231,7 @@ const Checkout = () => {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-xs text-muted-foreground">Postal / ZIP</Label>
+                    <Label className="text-xs text-muted-foreground">Postal code</Label>
                     <Input value={form.postal} onChange={e=>set("postal",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div className="md:col-span-2">
@@ -217,17 +247,18 @@ const Checkout = () => {
                     <Input value={form.city} onChange={e=>set("city",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
-                    <Label className="text-xs text-muted-foreground">State / Province</Label>
+                    <Label className="text-xs text-muted-foreground">Province</Label>
                     <Input value={form.state} onChange={e=>set("state",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                 </div>
+                <p className="text-xs text-muted-foreground mt-3">Delivery in 3–5 days across Pakistan. 7-day returns.</p>
               </section>
 
               <section className="rounded-2xl border border-border bg-card p-6">
-                <h2 className="text-base font-bold text-foreground mb-4 flex items-center gap-2"><CreditCard size={16} className="text-primary"/> Payment</h2>
+                <h2 className="text-base font-bold text-foreground mb-4 flex items-center gap-2"><Banknote size={16} className="text-primary"/> Payment — Cash on Delivery only</h2>
                 <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
-                  <p className="font-medium text-foreground">Card payment coming soon</p>
-                  <p className="text-muted-foreground text-xs mt-1">Place your order now — our team will email you secure payment instructions (card / bank transfer / Wise) within minutes.</p>
+                  <p className="font-medium text-foreground">Pay in cash when your order arrives</p>
+                  <p className="text-muted-foreground text-xs mt-1">No advance payment, no card, no bank transfer. Pay the courier in cash on delivery.</p>
                 </div>
               </section>
             </div>
@@ -238,32 +269,35 @@ const Checkout = () => {
                 <h2 className="text-base font-bold text-foreground mb-4">Order summary</h2>
                 <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
                   {items.map(item => (
-                    <div key={item.id} className="flex gap-3">
+                    <div key={cartItemKey(item)} className="flex gap-3">
                       <div className="w-14 h-14 rounded-lg bg-muted overflow-hidden flex-shrink-0">
                         {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover"/> : null}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium text-foreground truncate">{item.name}</p>
-                        <p className="text-xs text-primary font-bold mt-0.5">{formatPrice(item.price)}</p>
+                        {(item.bundle_tier ?? 1) > 1 && (
+                          <p className="text-[10px] font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
+                        )}
+                        <p className="text-xs text-primary font-bold mt-0.5">{formatPKR(cartItemUnitPrice(item))} each</p>
                         <div className="flex items-center gap-1 mt-1">
-                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity-1)} className="h-6 w-6 p-0 rounded-md"><Minus className="h-3 w-3"/></Button>
+                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity-1,item.bundle_tier)} className="h-6 w-6 p-0 rounded-md"><Minus className="h-3 w-3"/></Button>
                           <span className="text-[11px] font-semibold w-5 text-center">{item.quantity}</span>
-                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity+1)} className="h-6 w-6 p-0 rounded-md"><Plus className="h-3 w-3"/></Button>
-                          <button onClick={()=>removeItem(item.id)} className="ml-auto text-destructive/60 hover:text-destructive"><Trash2 size={12}/></button>
+                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity+1,item.bundle_tier)} className="h-6 w-6 p-0 rounded-md"><Plus className="h-3 w-3"/></Button>
+                          <button onClick={()=>removeItem(item.id,item.bundle_tier)} className="ml-auto text-destructive/60 hover:text-destructive"><Trash2 size={12}/></button>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-border mt-5 pt-4 space-y-2 text-sm">
-                  <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span className="text-foreground">${subtotal.toFixed(2)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Shipping</span><span className="text-foreground">{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span></div>
-                  <div className="flex justify-between text-base font-bold border-t border-border pt-3 mt-2"><span className="text-foreground">Total</span><span className="text-foreground">${total.toFixed(2)} USD</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span className="text-foreground">{formatPKR(subtotal)}</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Delivery</span><span className="text-foreground">Free — included in price</span></div>
+                  <div className="flex justify-between text-base font-bold border-t border-border pt-3 mt-2"><span className="text-foreground">Total (PKR)</span><span className="text-foreground">{formatPKR(total)}</span></div>
                 </div>
                 <Button onClick={placeOrder} disabled={submitting} className="w-full h-12 rounded-xl mt-5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
-                  {submitting ? "Placing order..." : `Place order — $${total.toFixed(2)}`}
+                  {submitting ? "Placing order..." : `Place order — ${formatPKR(total)} (COD)`}
                 </Button>
-                <p className="text-[10px] text-center text-muted-foreground mt-3">By placing your order you agree to our <Link to="/terms-of-service" className="underline">Terms</Link> and <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
+                <p className="text-[10px] text-center text-muted-foreground mt-3">Cash on Delivery across Pakistan. By placing your order you agree to our <Link to="/terms-of-service" className="underline">Terms</Link> and <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
               </div>
             </aside>
           </div>

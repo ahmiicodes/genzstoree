@@ -17,17 +17,17 @@ const OurStory = () => {
         <main className="w-full lg:w-[70vw] lg:ml-auto px-6">
           <PageHeader 
             title="Our Story" 
-            subtitle="Bringing's best products to your doorstep"
+            subtitle="Pakistan's best-loved finds, delivered to your doorstep"
           />
           
           <ContentSection>
             <div className="space-y-6">
               <h3 className="text-xl font-light text-foreground">Who We Are</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Gen Z Store was born from a simple idea — make it easier foris to shop trending, high-quality products without the hassle. We curate the best deals from topi marketplaces and deliver them straight to your door with Secure global checkout across all of.
+                Gen Z Storee started with a simple idea — make it easier for people across Pakistan to shop trending, high-quality products without the hassle. We hand-pick the products worth your money and deliver them straight to your door across Pakistan. Pay in cash when your order arrives — no advance payment.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Whether you're looking for elegant unstitched suits, premium perfumes, stylish jewellery, or the latest beauty products — Gen Z Store brings it all together in one place. Just browse, pick your favorites, and order via email. It's that simple.
+                Whether you're looking for elegant unstitched suits, premium perfumes, stylish jewellery, or the latest beauty products — Gen Z Storee brings it all together in one place. Just browse, pick your favourites, and order on our website. It's that simple.
               </p>
             </div>
           </ContentSection>
@@ -35,15 +35,15 @@ const OurStory = () => {
           <ContentSection title="Why Choose Gen Z Store?">
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">Secure global checkout</h3>
+                <h3 className="text-xl font-light text-foreground">Cash on Delivery</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  We understand trust matters. That's why we offer Secure global checkout (COD) across all cities and towns in. Pay only when your order arrives at your doorstep — no upfront payment needed.
+                  We understand trust matters. That's why every order is Cash on Delivery across all cities and towns in Pakistan. Pay only when your order arrives at your doorstep — no upfront payment, no online payment.
                 </p>
               </div>
               <div className="space-y-6">
-                <h3 className="text-xl font-light text-foreground">email Ordering</h3>
+                <h3 className="text-xl font-light text-foreground">Order on Our Website</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  No complicated checkout forms. Simply tap the email button on any product, confirm your order details, and we handle the rest. Fast, personal, and hassle-free shopping experience.
+                  No complicated forms. Browse the site, place your order, confirm your details, and we handle the rest. Fast, personal, and hassle-free shopping.
                 </p>
               </div>
             </div>
@@ -54,7 +54,7 @@ const OurStory = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-light text-foreground">🇵🇰 Delivery All Over</h3>
                 <p className="text-muted-foreground">
-                  We deliver to every city, town, and village across within 3-5 business days.
+                  We deliver to every city, town, and village across Pakistan within 3-5 business days.
                 </p>
               </div>
               <div className="space-y-4">
@@ -66,7 +66,7 @@ const OurStory = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-light text-foreground">💬 Personal Service</h3>
                 <p className="text-muted-foreground">
-                  Our team is available on email to answer questions, help you choose, and track your orders in real-time.
+                  Our team is available on WhatsApp and email to answer questions, help you choose, and track your orders.
                 </p>
               </div>
             </div>

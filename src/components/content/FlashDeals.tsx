@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, type Product } from "@/lib/productStore";
+import { getProducts, formatPKR, type Product } from "@/lib/productStore";
 import { Flame, Clock } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
@@ -60,7 +60,7 @@ const FlashDeals = () => {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {products.map((product) => (
-          <Link key={product.id} to={`/product/${product.id}`} className="group block">
+          <Link key={product.id} to={`/product/${product.slug || product.id}`} className="group block">
             <div className="bold-card overflow-hidden">
               <div className="aspect-square overflow-hidden relative">
                 <ProductImage
@@ -86,9 +86,9 @@ const FlashDeals = () => {
               </div>
               <div className="p-3 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <p className="text-base font-bold text-foreground">{product.price}</p>
+                  <p className="text-base font-bold text-foreground">{formatPKR(product.price)}</p>
                   {product.original_price && (
-                    <span className="text-xs text-muted-foreground line-through">{product.original_price}</span>
+                    <span className="text-xs text-muted-foreground line-through">{formatPKR(product.original_price)}</span>
                   )}
                 </div>
                 <h3 className="text-xs text-muted-foreground truncate">{product.name}</h3>

@@ -3,10 +3,10 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 
 const EditorialSection = () => {
   const features = [
-    "Secure card checkout worldwide",
-    "Fast email order confirmations",
-    "Worldwide shipping with tracking",
-    "Best prices guaranteed",
+    "Cash on Delivery across Pakistan",
+    "Order updates on WhatsApp and email",
+    "Delivery in 3–5 days across Pakistan",
+    "Prices in PKR — pay in rupees on delivery",
   ];
 
   return (
@@ -23,7 +23,7 @@ const EditorialSection = () => {
             <span className="gradient-text">Premium Shop</span>
           </h2>
           <p className="text-foreground/60 text-sm font-light leading-relaxed">
-            Gen Z Store curates the most trending products from across the globe. Browse, add to bag, check out securely — we ship worldwide.
+            Gen Z Storee picks the trending products Pakistan is actually buying — fashion, beauty, electronics and more. Order on our website and pay in cash when it arrives at your door.
           </p>
           <div className="space-y-3 text-sm text-foreground/70">
             {features.map((item, i) => (
