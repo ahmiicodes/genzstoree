@@ -295,7 +295,7 @@ const Checkout = () => {
                 </div>
                 <div className="border-t border-border mt-5 pt-4 space-y-2 text-sm">
                   <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span className="text-foreground">{formatPKR(subtotal)}</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Delivery</span><span className="text-foreground">Free — included in price</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Delivery</span><span className="text-foreground">Included in price</span></div>
                   <div className="flex justify-between text-base font-bold border-t border-border pt-3 mt-2"><span className="text-foreground">Total (PKR)</span><span className="text-foreground">{formatPKR(total)}</span></div>
                 </div>
                 <Button onClick={placeOrder} disabled={submitting} className="w-full h-12 rounded-xl mt-5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold">

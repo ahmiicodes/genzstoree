@@ -17,7 +17,7 @@ const DeliveryBanner = () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-foreground">We Deliver Across 🇵🇰</h2>
-              <p className="text-xs text-muted-foreground">Free delivery across Pakistan — delivery and COD charges included in the listed price. Cash on Delivery only, delivery in 3–5 days.</p>
+              <p className="text-xs text-muted-foreground">Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">

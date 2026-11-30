@@ -8,7 +8,7 @@ import SEOHead from "../../components/SEOHead";
 const DeliveryInfo = () => {
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title="Delivery Info — Gen Z Storee Pakistan" description="Delivery across Pakistan in 3–5 days, free delivery included in the listed price. Cash on Delivery only, pay in cash on arrival." canonical="/about/delivery-info" />
+      <SEOHead title="Delivery Info — Gen Z Storee Pakistan" description="Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival." canonical="/about/delivery-info" />
       <Header />
       
       <div className="flex">
@@ -60,7 +60,7 @@ const DeliveryInfo = () => {
           <ContentSection title="Shipping Charges">
             <div className="space-y-8">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.
+                Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival.
               </p>
               
               <div className="grid md:grid-cols-2 gap-8">

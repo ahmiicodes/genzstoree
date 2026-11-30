@@ -27,8 +27,8 @@ const faqs = [
     answer: "Yes — every order is checked before dispatch. If something still arrives damaged or wrong, contact us on WhatsApp within 7 days and we'll arrange a replacement or refund.",
   },
   {
-    question: "Do you offer free shipping?",
-    answer: "Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.",
+    question: "Is there a delivery charge?",
+    answer: "No — the price you see is the full price, including delivery across Pakistan in 3–5 days. Cash on Delivery only.",
   },
   {
     question: "Can I track my order?",

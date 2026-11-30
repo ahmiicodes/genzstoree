@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Truck, ShieldCheck, Banknote, Headphones, RotateCcw, MapPin } from "lucide-react";
 
 const trustFeatures = [
-  { icon: Truck, title: "Free Delivery", desc: "Included in the listed price" },
+  { icon: Truck, title: "Delivery Included", desc: "In the listed price" },
   { icon: Banknote, title: "Cash on Delivery", desc: "Pay when you receive" },
   { icon: RotateCcw, title: "7-Day Returns", desc: "Easy return policy" },
   { icon: ShieldCheck, title: "Quality Checked", desc: "Checked before dispatch" },

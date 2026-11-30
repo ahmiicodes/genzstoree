@@ -134,7 +134,7 @@ const OrderForm = () => {
               <h2 className="text-2xl md:text-3xl font-black tracking-tight">
                 Order with Cash on Delivery
               </h2>
-              <p className="text-sm opacity-90 mt-2">Cash on Delivery across Pakistan • Free delivery • No advance payment</p>
+              <p className="text-sm opacity-90 mt-2">Cash on Delivery across Pakistan • Delivery in 3–5 days • No advance payment</p>
             </div>
             <Flame className="absolute -right-3 -top-3 w-20 h-20 opacity-10 rotate-12" />
             <Gift className="absolute -left-3 -bottom-3 w-16 h-16 opacity-10 -rotate-12" />
@@ -293,7 +293,7 @@ const OrderForm = () => {
                   </div>
                   <h2 className="text-lg font-bold text-foreground">Payment — Cash on Delivery</h2>
                 </div>
-                <p className="text-sm text-muted-foreground">Pay in cash when your order arrives. No advance payment, no card, no bank transfer. Free delivery across Pakistan — delivery and COD charges included in the listed price. Delivery in 3–5 days, 7-day returns.</p>
+                <p className="text-sm text-muted-foreground">Pay in cash when your order arrives. No advance payment, no card, no bank transfer. The price you see is the full price, including delivery across Pakistan. Delivery in 3–5 days, 7-day returns.</p>
               </div>
 
               {/* Trust Badges */}

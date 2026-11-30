@@ -256,7 +256,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
       {product?.category !== "Digital Gifts" && (
         <div className="grid grid-cols-2 gap-2.5">
           {[
-            { icon: Truck, title: "Free Delivery", sub: "Included in price · 3–5 days" },
+            { icon: Truck, title: "Delivery Included", sub: "In the listed price · 3–5 days" },
             { icon: Banknote, title: "Cash on Delivery", sub: "No advance payment" },
             { icon: RotateCcw, title: "7-Day Returns", sub: "Easy exchange" },
             { icon: ShieldCheck, title: "100% Original", sub: "Quality guaranteed" },

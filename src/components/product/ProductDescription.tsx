@@ -90,7 +90,7 @@ const ProductDescription = () => {
         <div className="space-y-3.5">
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">🚚</span>
-            Free delivery — delivery and COD charges included in the listed price. No separate delivery charge at checkout.
+            Delivery included in the listed price. The price you see is the full price.
           </p>
           <p className="text-sm text-foreground/90 font-medium flex items-start gap-3">
             <span className="text-lg mt-0">🚚</span>

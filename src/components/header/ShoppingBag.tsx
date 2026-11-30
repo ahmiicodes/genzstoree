@@ -84,7 +84,7 @@ const ShoppingBag = () => {
                   <span className="text-sm text-muted-foreground">Subtotal</span>
                   <span className="text-lg font-bold text-foreground">{formatPKR(subtotal)}</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground">💵 Cash on Delivery — Pay in cash when you receive. Free delivery across Pakistan, delivery in 3–5 days.</p>
+                <p className="text-[10px] text-muted-foreground">💵 Cash on Delivery — Pay in cash when you receive. Delivery across Pakistan in 3–5 days.</p>
                 
                 <Button asChild className="w-full h-12 rounded-xl bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)]" onClick={() => setIsOpen(false)}>
                   <Link to="/checkout">

@@ -19,7 +19,7 @@ const Index = () => {
     "@id": "https://www.genzstoree.site/#webpage",
     "url": "https://www.genzstoree.site/",
     "name": "Gen Z Storee — Online Shopping in Pakistan | COD",
-    "description": "Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, free delivery in 3–5 days.",
+    "description": "Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, delivery in 3–5 days.",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://www.genzstoree.site/#website" },
     "about": {
@@ -35,7 +35,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Gen Z Storee — Online Shopping in Pakistan | COD"
-        description="Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, free delivery in 3–5 days."
+        description="Shop trending fashion, electronics, beauty and digital gifts at Gen Z Storee, Pakistan. Prices in PKR, Cash on Delivery, delivery in 3–5 days."
         keywords="Gen Z Storee, Pakistan online shopping, online shopping Pakistan, COD Pakistan, cash on delivery Pakistan, trending products Pakistan, fashion online Pakistan, electronics Pakistan, digital gift websites"
         canonical="/"
         jsonLd={homepageJsonLd}

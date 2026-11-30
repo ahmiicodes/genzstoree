@@ -120,7 +120,7 @@ const HeroSlider = () => {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6">
               <span className="flex items-center gap-1.5 text-white/70 text-xs">
                 <Truck size={14} />
-                Free delivery across Pakistan
+                Delivery in 3–5 days across Pakistan
               </span>
               <span className="flex items-center gap-1.5 text-white/70 text-xs">
                 <Banknote size={14} />

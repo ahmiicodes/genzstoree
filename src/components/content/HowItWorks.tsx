@@ -19,7 +19,7 @@ const steps = [
   {
     icon: Truck,
     title: "Fast Delivery",
-    description: "Free delivery — included in the listed price. Receive your order at your doorstep across Pakistan within 3-5 days.",
+    description: "Delivery included in the listed price. Receive your order at your doorstep across Pakistan within 3-5 days.",
   },
 ];
 

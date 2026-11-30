@@ -47,7 +47,7 @@ const TermsOfService = () => {
                 <div>
                   <h3 className="text-xl font-light text-foreground mb-2">Prices</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    All prices are listed in Pakistani Rupees (Rs. / PKR). Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival. We reserve the right to update prices without prior notice.
+                    All prices are listed in Pakistani Rupees (Rs. / PKR). Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival. We reserve the right to update prices without prior notice.
                   </p>
                 </div>
                 <div>
@@ -62,7 +62,7 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-2xl font-light text-foreground mb-4">Shipping & Delivery</h2>
               <p className="text-muted-foreground leading-relaxed">
-                We deliver across Pakistan only, via trusted courier partners (TCS, Leopards, M&P). Delivery takes 3-5 days — 2-3 days for major cities and 5-7 days for remote areas. Delivery dates are estimates and may vary due to courier delays or unforeseen circumstances. Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.
+                We deliver across Pakistan only, via trusted courier partners (TCS, Leopards, M&P). Delivery takes 3-5 days — 2-3 days for major cities and 5-7 days for remote areas. Delivery dates are estimates and may vary due to courier delays or unforeseen circumstances. Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival.
               </p>
             </section>
 

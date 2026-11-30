@@ -103,7 +103,7 @@ const ProductDetail = () => {
   const productPrice = product ? formatPKR(product.price) : "";
   // Meta description: one line, under 155 characters so Google does not truncate it.
   const productDescription = product
-    ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, free delivery in 3–5 days, 7-day returns.`.slice(0, 155)
+    ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155)
     : "Loading product details...";
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";

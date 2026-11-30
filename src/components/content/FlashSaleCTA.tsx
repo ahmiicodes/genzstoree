@@ -18,7 +18,7 @@ const FlashSaleCTA = () => {
               Cash on Delivery across Pakistan.
             </h2>
             <p className="text-primary-foreground/80 text-sm md:text-base max-w-lg mx-auto mb-8">
-              Pay in cash when your order arrives. Free delivery, no advance payment. Delivery in 3–5 days across Pakistan.
+              Pay in cash when your order arrives. No advance payment. Delivery in 3–5 days across Pakistan.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

@@ -62,7 +62,7 @@ export function productSlug(name: string): string {
 //   profit = selling price − Markaz base cost − delivery fee − COD fee.
 // Example: cost 2,300 / sell 3,000 = 485 profit built-in, not 700.
 // NEVER count the full customer-paid total as revenue.
-export const FREE_DELIVERY_COPY = "Free delivery across Pakistan — delivery and COD charges included in the listed price. No separate delivery charge at checkout. Cash on Delivery only, pay in cash on arrival.";
+export const DELIVERY_COPY = "Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival.";
 export const DEFAULT_DELIVERY_FEE_PKR = 165; // provisional — Markaz example; live fee must be checked per order in the Markaz app
 export const DEFAULT_COD_FEE_PKR = 50; // provisional — Markaz example; live fee must be checked per order
 export const DEFAULT_DELIVERY_COD_FEE_PKR = DEFAULT_DELIVERY_FEE_PKR + DEFAULT_COD_FEE_PKR; // 215
