@@ -11,15 +11,15 @@ import { formatPKR, parsePriceToNumber, type Product } from "@/lib/productStore"
 
 interface CustomerOrder {
   id: string;
-  order_number: string | null;
+  order_number?: string | null;
   product_id: string | null;
   product_name: string;
   product_price: string;
   customer_name: string | null;
   customer_phone: string | null;
-  customer_email: string | null;
+  customer_email?: string | null;
   status: string;
-  total: number | null;
+  total?: number | null;
   created_at: string;
   cod_status?: string | null;
   shipping_address?: { city?: string | null } | null;

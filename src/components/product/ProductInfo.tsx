@@ -179,7 +179,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
                   }`}
                 >
                   <span className="block text-sm font-bold">Buy {tier}</span>
-                  {tier > 1 && (
+                  {(tier === 2 || tier === 3) && (
                     <span className="block text-[10px] font-bold text-destructive mt-0.5">
                       {bundleDiscountPct(product, tier)}% OFF
                     </span>

@@ -277,7 +277,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   const { data, error } = await supabase
     .from('products')
     .select('*')
-    .eq('slug', slug)
+    .filter('slug', 'eq', slug)
     .maybeSingle();
 
   if (error || !data) return null;

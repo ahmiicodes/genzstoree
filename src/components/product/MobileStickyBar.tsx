@@ -31,7 +31,7 @@ const MobileStickyBar = ({ bundleTier = 1 }: { bundleTier?: 1 | 2 | 3 }) => {
       image: product.image || "",
       category: product.category,
       bundle_tier: tier,
-      unit_price_override: isDigital ? undefined : unitPrice,
+      unit_price_override: isDigital ? undefined : bundleUnitPrice(product, tier),
     });
     toast.success("Added to bag!", { description: product.name });
   };

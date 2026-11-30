@@ -16,14 +16,14 @@ import { formatPKR, parsePriceToNumber, builtInFeesPkr, DEFAULT_DELIVERY_FEE_PKR
 
 interface RecordOrder {
   id: string;
-  order_number: string | null;
+  order_number?: string | null;
   product_id: string | null;
   product_name: string;
   product_price: string;
   customer_name: string | null;
   customer_phone: string | null;
   status: string;
-  total: number | null;
+  total?: number | null;
   created_at: string;
   markaz_status?: string | null;
   cod_status?: string | null;

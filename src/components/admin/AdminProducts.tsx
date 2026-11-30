@@ -261,6 +261,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       const product = await scrapeMarkazProduct(cloneUrl);
       if (product) {
         setForm({
+          ...emptyForm,
           name: product.name || "", category: product.category || "",
           price: product.price || "", original_price: product.original_price || "",
           discount_percent: product.discount_percent ? String(product.discount_percent) : "40",

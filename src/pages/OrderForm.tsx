@@ -58,7 +58,7 @@ const OrderForm = () => {
 
   // Guard the bundle param against a margin-unsafe tier once the product loads.
   useEffect(() => {
-    if (product && bundleTier > 1 && !bundleIsMarginSafe(product, bundleTier)) {
+    if (product && (bundleTier === 2 || bundleTier === 3) && !bundleIsMarginSafe(product, bundleTier)) {
       setBundleTier(1);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -196,7 +196,7 @@ const OrderForm = () => {
                         }`}
                       >
                         <span className="block text-sm font-bold text-foreground">Buy {tier}</span>
-                        {tier > 1 && (
+                        {(tier === 2 || tier === 3) && (
                           <span className="block text-[10px] font-bold text-destructive">{bundleDiscountPct(product, tier)}% OFF</span>
                         )}
                         <span className="block text-xs font-semibold text-primary mt-0.5">{formatPKR(tierUnit)} each</span>
