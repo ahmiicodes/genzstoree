@@ -78,33 +78,6 @@ const Checkout = () => {
     if (!items.length) return;
     setSubmitting(true);
 
-    const { data: order, error } = await (supabase.from("orders") as any).insert({
-      user_id: user?.id ?? null,
-      product_name: items.length === 1 ? items[0].name : `${items.length} items`,
-      product_price: total.toFixed(2),
-      product_id: items.length === 1 ? items[0].id : null,
-      customer_name: parsed.data.fullName,
-      customer_phone: parsed.data.phone,
-      customer_email: parsed.data.email,
-      country: parsed.data.country,
-      currency: "PKR",
-      subtotal,
-      shipping_total: shipping,
-      total,
-      shipping_address: parsed.data,
-      status: "pending",
-      // COD: nothing is paid until the customer receives the order.
-      payment_status: "unpaid",
-      fulfillment_status: "unfulfilled",
-    }).select().single();
-
-    if (error || !order) {
-      console.error(error);
-      toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
-      setSubmitting(false);
-      return;
-    }
-
     // Cost snapshot per line, so profit never depends on a price/cost that
     // later changes. Requires the order_items snapshot columns (see report).
     let productsById = new Map<string, Product>();
@@ -129,7 +102,6 @@ const Checkout = () => {
             bundle_tier: tier,
           };
       return {
-        order_id: order.id,
         product_id: it.id,
         product_name: it.name,
         product_image: it.image,
@@ -139,10 +111,41 @@ const Checkout = () => {
         ...snapshot,
       };
     });
-    await ((supabase as any).from("order_items")).insert(lineItems);
+
+    // One atomic call — see OrderForm: anon may not SELECT orders, so
+    // insert().select() fails RLS. place_order() creates order + items
+    // server-side and returns only id / order number / total.
+    const { data: placed, error } = await (supabase as any).rpc("place_order", {
+      order_data: {
+        user_id: user?.id ?? null,
+        product_name: items.length === 1 ? items[0].name : `${items.length} items`,
+        product_price: total.toFixed(2),
+        product_id: items.length === 1 ? items[0].id : null,
+        customer_name: parsed.data.fullName,
+        customer_phone: parsed.data.phone,
+        customer_email: parsed.data.email,
+        country: parsed.data.country,
+        currency: "PKR",
+        subtotal,
+        shipping_total: shipping,
+        total,
+        shipping_address: parsed.data,
+        status: "pending",
+        // COD: nothing is paid until the customer receives the order.
+        payment_status: "unpaid",
+        fulfillment_status: "unfulfilled",
+      },
+      items: lineItems,
+    });
+    if (error || !placed) {
+      console.error(error);
+      toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
+      setSubmitting(false);
+      return;
+    }
 
     clearCart();
-    setDone({ orderNumber: order.order_number || order.id.slice(0,8) });
+    setDone({ orderNumber: placed.order_number || placed.id.slice(0, 8) });
     setSubmitting(false);
   };
 

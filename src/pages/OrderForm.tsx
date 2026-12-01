@@ -77,39 +77,43 @@ const OrderForm = () => {
   const handleSubmit = async () => {
     if (!isValid || !product) return;
     const snapshot = costSnapshotFor(product, bundleTier);
-    const { data: order, error } = await ((supabase as any).from("orders")).insert({
-      product_id: product.id,
-      product_name: bundleTier > 1 ? `${product.name} — Buy ${bundleTier}` : product.name,
-      product_price: total.toFixed(2),
-      customer_name: form.name,
-      customer_phone: form.phone,
-      customer_email: form.email,
-      country: form.country,
-      currency: "PKR",
-      subtotal: total,
-      total,
-      shipping_total: 0, // Built-in free delivery: delivery + COD included in the listed price, no separate charge.
-      shipping_address: form,
-      status: "pending",
-      // COD: nothing is paid until the customer receives the order.
-      payment_status: "unpaid",
-    }).select().single();
-    if (error || !order) {
+    // One atomic call: the storefront uses the anon key, and anon may not
+    // SELECT orders (customer data must stay private), so insert().select()
+    // fails RLS. place_order() creates the order + items server-side and
+    // returns only the new order's id / order number / total.
+    const { data: placed, error } = await ((supabase as any).rpc("place_order", {
+      order_data: {
+        product_id: product.id,
+        product_name: bundleTier > 1 ? `${product.name} — Buy ${bundleTier}` : product.name,
+        product_price: total.toFixed(2),
+        customer_name: form.name,
+        customer_phone: form.phone,
+        customer_email: form.email,
+        country: form.country,
+        currency: "PKR",
+        subtotal: total,
+        total,
+        shipping_total: 0, // Built-in free delivery: delivery + COD included in the listed price, no separate charge.
+        shipping_address: form,
+        status: "pending",
+        // COD: nothing is paid until the customer receives the order.
+        payment_status: "unpaid",
+      },
+      items: [{
+        product_id: product.id,
+        product_name: product.name,
+        product_image: product.image,
+        unit_price: unit,
+        quantity: bundleTier,
+        size: selectedSize || null,
+        line_total: total,
+        ...snapshot,
+      }],
+    }));
+    if (error || !placed) {
       toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
       return;
     }
-    // Cost snapshot fields need the order_items migration columns (see report).
-    await ((supabase as any).from("order_items")).insert({
-      order_id: order.id,
-      product_id: product.id,
-      product_name: product.name,
-      product_image: product.image,
-      unit_price: unit,
-      quantity: bundleTier,
-      size: selectedSize || null,
-      line_total: total,
-      ...snapshot,
-    });
     setSubmitted(true);
   };
 

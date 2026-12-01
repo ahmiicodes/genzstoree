@@ -43,29 +43,31 @@ const DigitalGiftOrder = () => {
   const handleSubmit = async () => {
     if (!isValid || !product) return;
     const unit = Number(product.price.replace(/[^0-9.]/g, "")) || 0;
-    const { data: order, error } = await ((supabase as any).from("orders")).insert({
-      product_id: product.id,
-      product_name: `[DIGITAL] ${product.name}`,
-      product_price: unit.toFixed(2),
-      customer_name: form.name,
-      customer_phone: form.phone,
-      customer_email: form.email || null,
-      currency: "USD",
-      subtotal: unit, total: unit, shipping_total: 0,
-      shipping_address: { type: "digital", instructions: form.message || null },
-      status: "pending",
-      payment_status: "unpaid",
-      notes: form.message || null,
-    }).select().single();
-    if (error || !order) {
+    const { data: placed, error } = await ((supabase as any).rpc("place_order", {
+      order_data: {
+        product_id: product.id,
+        product_name: `[DIGITAL] ${product.name}`,
+        product_price: unit.toFixed(2),
+        customer_name: form.name,
+        customer_phone: form.phone,
+        customer_email: form.email || null,
+        currency: "USD",
+        subtotal: unit, total: unit, shipping_total: 0,
+        shipping_address: { type: "digital", instructions: form.message || null },
+        status: "pending",
+        payment_status: "unpaid",
+        notes: form.message || null,
+      },
+      items: [{
+        product_id: product.id, product_name: product.name,
+        product_image: product.image, unit_price: unit, quantity: 1, line_total: unit,
+        customization: { type: "digital_gift", instructions: form.message || null },
+      }],
+    }));
+    if (error || !placed) {
       toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
       return;
     }
-    await ((supabase as any).from("order_items")).insert({
-      order_id: order.id, product_id: product.id, product_name: product.name,
-      product_image: product.image, unit_price: unit, quantity: 1, line_total: unit,
-      customization: { type: "digital_gift", instructions: form.message || null },
-    });
     setSubmitted(true);
   };
 
