@@ -38,6 +38,7 @@ const OrderForm = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [bundleTier, setBundleTier] = useState<1 | 2 | 3>(initialTier);
   const [submitted, setSubmitted] = useState(false);
+  const [orderNumber, setOrderNumber] = useState<string | null>(null);
 
   const [form, setForm] = useState({
     name: "",
@@ -114,6 +115,7 @@ const OrderForm = () => {
       toast({ title: "Could not place order", description: error?.message || "Try again", variant: "destructive" });
       return;
     }
+    setOrderNumber(placed.order_number ?? null);
     setSubmitted(true);
   };
 
@@ -340,7 +342,10 @@ const OrderForm = () => {
               </div>
               <h3 className="text-xl font-black text-foreground mb-2">Order received</h3>
               <p className="text-muted-foreground mb-1">Thanks {form.name.split(" ")[0]}! We&apos;ve recorded your order.</p>
-              <p className="text-sm text-muted-foreground mb-6">Total {formatPKR(total)} — pay in cash on delivery. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order.</p>
+              {orderNumber && (
+                <p className="text-sm font-bold text-foreground mb-1">Order number: {orderNumber}</p>
+              )}
+              <p className="text-sm text-muted-foreground mb-6">Total {formatPKR(total)} — pay in cash on delivery. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order. Please keep your order number for any questions about your order.</p>
               <Button asChild variant="outline" className="rounded-xl">
                 <Link to="/">Continue Shopping</Link>
               </Button>
