@@ -51,7 +51,7 @@ const DigitalGiftDetail = () => {
     );
   }
 
-  // The digital catalogue was removed (2026-12-01) pending the Ahme Codes
+  // The digital catalogue was removed (2026-12-01) pending the Ahmii Codes
   // rebuild, so old gift links land here. Show a real message, not an
   // endless spinner.
   if (!product) {

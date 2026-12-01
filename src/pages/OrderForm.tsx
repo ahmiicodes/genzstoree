@@ -172,7 +172,7 @@ const OrderForm = () => {
                 </div>
                 {/* Bundle selector */}
                 <div className="mt-4 grid grid-cols-3 gap-2">
-                  {([1, 2, 3] as const).map((tier) => {
+                  {([1, 2, 3] as const).filter((tier) => tier === 1 || bundleDiscountPct(product, tier) > 0).map((tier) => {
                     const safe = tier === 1 ? true : bundleIsMarginSafe(product, tier);
                     const tierUnit = bundleUnitPrice(product, tier);
                     const tierTotal = bundleTotal(product, tier);

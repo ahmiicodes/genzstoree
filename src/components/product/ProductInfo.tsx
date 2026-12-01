@@ -150,7 +150,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
         <div className="space-y-3">
           <p className="text-sm font-bold text-foreground">Bundle &amp; Save — Cash on Delivery</p>
           <div className="grid grid-cols-3 gap-2">
-            {([1, 2, 3] as const).map((tier) => {
+            {([1, 2, 3] as const).filter((tier) => tier === 1 || bundleDiscountPct(product, tier) > 0).map((tier) => {
               const safe = tier === 1 ? true : bundleIsMarginSafe(product, tier);
               const tierUnit = bundleUnitPrice(product, tier);
               const tierTotal = bundleTotal(product, tier);
