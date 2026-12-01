@@ -2,138 +2,152 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.genzstoree.site/</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/shop</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/trending-now</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/trending-collection</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/womens-unstitched</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/womens-stitched</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/mens-clothing</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/perfumes</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/jewellery</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/beauty-health</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/mobile-accessories</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/home-gifts</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/bags-clutches</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/kids-baby</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/fashion-apparel</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://www.genzstoree.site/category/pet-food-supplies</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.genzstoree.site/category/womens-unstitched</loc>
   </url>
   <url>
-    <loc>https://www.genzstoree.site/category/beauty-skincare</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.genzstoree.site/category/womens-stitched</loc>
   </url>
   <url>
-    <loc>https://www.genzstoree.site/category/home-kitchen</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.genzstoree.site/category/mens-clothing</loc>
   </url>
   <url>
-    <loc>https://www.genzstoree.site/category/electronics</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.genzstoree.site/category/perfumes</loc>
   </url>
   <url>
-    <loc>https://www.genzstoree.site/category/tech-gadgets</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/fitness-outdoors</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/health-wellness</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/toys-games</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.genzstoree.site/category/bags-accessories</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://www.genzstoree.site/category/jewellery</loc>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/jewellery-watches</loc>
-    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/electronics</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/tech-gadgets</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/beauty-skincare</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/beauty-health</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/mobile-accessories</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/home-kitchen</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/home-gifts</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/bags-accessories</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/bags-clutches</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/kids-baby</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/fitness-outdoors</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/health-wellness</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/toys-games</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/category/pet-food-supplies</loc>
   </url>
   <url>
     <loc>https://www.genzstoree.site/category/digital-gifts</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/blog</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/faq</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/about/our-story</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/about/customer-care</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/about/delivery-info</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/about/return-policy</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/privacy-policy</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.genzstoree.site/terms-of-service</loc>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/product/7-in-1-smart-watch-bluetooth-5-3</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/product/p9-wireless-bluetooth-headphones</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/product/m10-wireless-earbuds</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/trending-products-pakistan-2026</loc>
+    <lastmod>2026-04-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/custom-digital-gift-websites-surprise-loved-ones</loc>
+    <lastmod>2026-03-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/skincare-routine-tips-pakistan-beginners</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/best-watches-for-men-pakistan-2026</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/best-mobile-accessories-pakistan-guide</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/eid-gift-ideas-pakistan-2026</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/best-perfumes-for-men-women-pakistan-2026</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/eid-collection-2026-fashion-trends-pakistan</loc>
+    <lastmod>2026-03-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.genzstoree.site/blog/online-shopping-guide-pakistan-beginners</loc>
+    <lastmod>2026-03-10</lastmod>
   </url>
 </urlset>
