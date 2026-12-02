@@ -31,6 +31,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -76,6 +77,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -136,6 +139,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -152,39 +156,188 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          bundle_tier: number | null
+          cod_fee_pkr: number
+          created_at: string | null
+          customization: Json | null
+          delivery_fee_pkr: number
+          id: string
+          line_total: number
+          markaz_serial: string | null
+          order_id: string | null
+          product_id: string | null
+          product_image: string | null
+          product_name: string
+          quantity: number
+          size: string | null
+          unit_cost_pkr: number | null
+          unit_price: number
+          unit_price_pkr: number | null
+          unit_profit_pkr: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          bundle_tier?: number | null
+          cod_fee_pkr?: number
+          created_at?: string | null
+          customization?: Json | null
+          delivery_fee_pkr?: number
+          id?: string
+          line_total?: number
+          markaz_serial?: string | null
+          order_id?: string | null
+          product_id?: string | null
+          product_image?: string | null
+          product_name: string
+          quantity?: number
+          size?: string | null
+          unit_cost_pkr?: number | null
+          unit_price?: number
+          unit_price_pkr?: number | null
+          unit_profit_pkr?: number | null
+        }
+        Update: {
+          bundle_tier?: number | null
+          cod_fee_pkr?: number
+          created_at?: string | null
+          customization?: Json | null
+          delivery_fee_pkr?: number
+          id?: string
+          line_total?: number
+          markaz_serial?: string | null
+          order_id?: string | null
+          product_id?: string | null
+          product_image?: string | null
+          product_name?: string
+          quantity?: number
+          size?: string | null
+          unit_cost_pkr?: number | null
+          unit_price?: number
+          unit_price_pkr?: number | null
+          unit_profit_pkr?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
+          cod_collected_at: string | null
+          cod_status: string | null
+          country: string | null
           created_at: string
+          currency: string | null
+          customer_email: string | null
           customer_name: string | null
           customer_phone: string | null
+          fulfillment_status: string | null
           id: string
+          markaz_order_id: string | null
+          markaz_status: string | null
+          notes: string | null
+          order_number: string | null
+          payment_status: string | null
+          payout_method: string | null
+          payout_received_at: string | null
+          payout_reference: string | null
+          payout_status: string | null
           product_id: string | null
           product_name: string
           product_price: string
+          return_status: string | null
+          shipping_address: Json | null
+          shipping_total: number | null
           status: string
+          subtotal: number | null
+          total: number | null
+          tracking_carrier: string | null
+          tracking_number: string | null
           updated_at: string
+          user_id: string | null
         }
+        ComputedFields: never
         Insert: {
+          cod_collected_at?: string | null
+          cod_status?: string | null
+          country?: string | null
           created_at?: string
+          currency?: string | null
+          customer_email?: string | null
           customer_name?: string | null
           customer_phone?: string | null
+          fulfillment_status?: string | null
           id?: string
+          markaz_order_id?: string | null
+          markaz_status?: string | null
+          notes?: string | null
+          order_number?: string | null
+          payment_status?: string | null
+          payout_method?: string | null
+          payout_received_at?: string | null
+          payout_reference?: string | null
+          payout_status?: string | null
           product_id?: string | null
           product_name: string
           product_price: string
+          return_status?: string | null
+          shipping_address?: Json | null
+          shipping_total?: number | null
           status?: string
+          subtotal?: number | null
+          total?: number | null
+          tracking_carrier?: string | null
+          tracking_number?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
+          cod_collected_at?: string | null
+          cod_status?: string | null
+          country?: string | null
           created_at?: string
+          currency?: string | null
+          customer_email?: string | null
           customer_name?: string | null
           customer_phone?: string | null
+          fulfillment_status?: string | null
           id?: string
+          markaz_order_id?: string | null
+          markaz_status?: string | null
+          notes?: string | null
+          order_number?: string | null
+          payment_status?: string | null
+          payout_method?: string | null
+          payout_received_at?: string | null
+          payout_reference?: string | null
+          payout_status?: string | null
           product_id?: string | null
           product_name?: string
           product_price?: string
+          return_status?: string | null
+          shipping_address?: Json | null
+          shipping_total?: number | null
           status?: string
+          subtotal?: number | null
+          total?: number | null
+          tracking_carrier?: string | null
+          tracking_number?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -198,8 +351,12 @@ export type Database = {
       }
       products: {
         Row: {
+          bundle_2_discount_pct: number | null
+          bundle_3_discount_pct: number | null
           category: string
+          cod_fee_pkr: number
           created_at: string
+          delivery_fee_pkr: number
           description: string | null
           discount_percent: number | null
           id: string
@@ -207,18 +364,26 @@ export type Database = {
           images: string[] | null
           is_hidden: boolean
           is_new: boolean | null
+          markaz_cost_pkr: number | null
+          markaz_serial: string | null
           markaz_url: string | null
           name: string
           original_price: string | null
           price: string
           sizes: Json | null
+          slug: string | null
           stock: number | null
           updated_at: string
           videos: string[] | null
         }
+        ComputedFields: never
         Insert: {
+          bundle_2_discount_pct?: number | null
+          bundle_3_discount_pct?: number | null
           category?: string
+          cod_fee_pkr?: number
           created_at?: string
+          delivery_fee_pkr?: number
           description?: string | null
           discount_percent?: number | null
           id?: string
@@ -226,18 +391,25 @@ export type Database = {
           images?: string[] | null
           is_hidden?: boolean
           is_new?: boolean | null
+          markaz_cost_pkr?: number | null
+          markaz_serial?: string | null
           markaz_url?: string | null
           name: string
           original_price?: string | null
           price?: string
           sizes?: Json | null
+          slug?: string | null
           stock?: number | null
           updated_at?: string
           videos?: string[] | null
         }
         Update: {
+          bundle_2_discount_pct?: number | null
+          bundle_3_discount_pct?: number | null
           category?: string
+          cod_fee_pkr?: number
           created_at?: string
+          delivery_fee_pkr?: number
           description?: string | null
           discount_percent?: number | null
           id?: string
@@ -245,11 +417,14 @@ export type Database = {
           images?: string[] | null
           is_hidden?: boolean
           is_new?: boolean | null
+          markaz_cost_pkr?: number | null
+          markaz_serial?: string | null
           markaz_url?: string | null
           name?: string
           original_price?: string | null
           price?: string
           sizes?: Json | null
+          slug?: string | null
           stock?: number | null
           updated_at?: string
           videos?: string[] | null
@@ -268,6 +443,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           avatar_url?: string | null
@@ -301,6 +477,7 @@ export type Database = {
           rating: number
           reviewer_name: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -335,6 +512,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -358,6 +536,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -401,6 +580,7 @@ export type Database = {
         }
         Returns: number
       }
+      place_order: { Args: { items?: Json; order_data: Json }; Returns: Json }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
