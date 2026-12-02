@@ -7,7 +7,7 @@ const trustFeatures = [
   { icon: RotateCcw, title: "7-Day Returns", desc: "Easy return policy" },
   { icon: ShieldCheck, title: "Quality Checked", desc: "Checked before dispatch" },
   { icon: MapPin, title: "Pakistan-wide", desc: "Delivery in 3–5 days" },
-  { icon: Headphones, title: "24/7 Support", desc: "WhatsApp & email" },
+  { icon: Headphones, title: "Mon–Sat Support", desc: "10AM–8PM (PKT) · WhatsApp & email" },
 ];
 
 const TrustBadges = () => {

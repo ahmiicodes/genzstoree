@@ -32,6 +32,9 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
   const [product, setProduct] = useState<Product | null>(null);
   const [justAdded, setJustAdded] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
+  // Swatch dots for the colour buttons.
+  const colorHex: Record<string, string> = { Blue: "#2563eb", Black: "#171717", Brown: "#7c4a21", Maroon: "#7f1d1d", Mustard: "#d9a404" };
   const [internalTier, setInternalTier] = useState<1 | 2 | 3>(1);
   const bundleTier = controlledTier ?? internalTier;
   const setBundleTier = (tier: 1 | 2 | 3) => {
@@ -47,6 +50,9 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
         setProduct(p);
         if (p?.sizes && p.sizes.length > 0) {
           setSelectedSize(p.sizes[0].size);
+        }
+        if (p?.colors && p.colors.length > 0) {
+          setSelectedColor(p.colors[0]);
         }
       });
     }
@@ -78,6 +84,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
       category: product.category,
       bundle_tier: isDigital ? 1 : bundleTier,
       unit_price_override: isDigital ? undefined : unitPrice,
+      color: isDigital ? undefined : (selectedColor || undefined),
     });
     setJustAdded(true);
     toast.success("Added to bag!", { description: isDigital ? product.name : `${product.name} — Buy ${bundleTier}` });
@@ -89,6 +96,7 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
     const orderPath = isDigital ? "/order/digital" : "/order";
     const params = new URLSearchParams({ product: product.id });
     if (selectedSize) params.set("size", selectedSize);
+    if (selectedColor) params.set("color", selectedColor);
     if (!isDigital && bundleTier > 1) params.set("bundle", String(bundleTier));
     navigate(`${orderPath}?${params.toString()}`);
   };
@@ -234,6 +242,35 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
                   }`}
                 >
                   {s.size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Colour Selector */}
+      {product?.colors && product.colors.length > 0 && (
+        <div className="space-y-3">
+          <p className="text-sm font-bold text-foreground">Select Colour</p>
+          <div className="flex flex-wrap gap-2">
+            {product.colors.map((c) => {
+              const isSelected = selectedColor === c;
+              return (
+                <button
+                  key={c}
+                  onClick={() => setSelectedColor(c)}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all duration-200 ${
+                    isSelected
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border hover:border-primary/50 text-foreground hover:bg-primary/5"
+                  }`}
+                >
+                  <span
+                    className="w-3.5 h-3.5 rounded-full border border-black/20"
+                    style={{ backgroundColor: colorHex[c] || "#888888" }}
+                  />
+                  {c}
                 </button>
               );
             })}

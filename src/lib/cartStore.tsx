@@ -15,6 +15,10 @@ export interface CartItem {
   bundle_tier?: 1 | 2 | 3;
   /** Per-unit price after the bundle discount (PKR). Overrides `price`. */
   unit_price_override?: number;
+  /** Chosen colour for multi-colour products (e.g. the tote). Part of the
+      line identity, like the bundle tier — a different colour is a
+      different line. */
+  color?: string | null;
 }
 
 /** Effective per-unit price (PKR) for a cart line. */
@@ -25,15 +29,15 @@ export function cartItemUnitPrice(item: CartItem): number {
   return parsePriceToNumber(item.price);
 }
 
-export function cartItemKey(item: Pick<CartItem, "id" | "bundle_tier">): string {
-  return `${item.id}::${item.bundle_tier ?? 1}`;
+export function cartItemKey(item: Pick<CartItem, "id" | "bundle_tier" | "color">): string {
+  return `${item.id}::${item.bundle_tier ?? 1}::${item.color ?? ""}`;
 }
 
 interface CartContextType {
   items: CartItem[];
   addItem: (item: Omit<CartItem, "quantity">) => void;
-  removeItem: (id: string, bundle_tier?: 1 | 2 | 3) => void;
-  updateQuantity: (id: string, quantity: number, bundle_tier?: 1 | 2 | 3) => void;
+  removeItem: (id: string, bundle_tier?: 1 | 2 | 3, color?: string | null) => void;
+  updateQuantity: (id: string, quantity: number, bundle_tier?: 1 | 2 | 3, color?: string | null) => void;
   clearCart: () => void;
   itemCount: number;
   subtotal: number;
@@ -70,37 +74,43 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = (item: Omit<CartItem, "quantity">) => {
     const tier = (item.bundle_tier ?? 1) as 1 | 2 | 3;
+    const color = item.color ?? null;
     setItems(prev => {
-      // Same product + same bundle tier merges; a different tier is a
-      // separate line so its bundle unit price is preserved.
-      const existing = prev.find(i => i.id === item.id && (i.bundle_tier ?? 1) === tier);
+      // Same product + same bundle tier + same colour merges; anything
+      // different is a separate line so its price and variant are preserved.
+      const existing = prev.find(i => i.id === item.id && (i.bundle_tier ?? 1) === tier && (i.color ?? null) === color);
       if (existing) {
         return prev.map(i =>
-          i.id === item.id && (i.bundle_tier ?? 1) === tier
+          i.id === item.id && (i.bundle_tier ?? 1) === tier && (i.color ?? null) === color
             ? { ...i, quantity: i.quantity + 1 }
             : i,
         );
       }
-      return [...prev, { ...item, bundle_tier: tier, quantity: 1 }];
+      return [...prev, { ...item, bundle_tier: tier, color, quantity: 1 }];
     });
     setIsOpen(true);
   };
 
-  const removeItem = (id: string, bundle_tier?: 1 | 2 | 3) => {
+  const removeItem = (id: string, bundle_tier?: 1 | 2 | 3, color?: string | null) => {
     setItems(prev =>
-      bundle_tier === undefined
-        ? prev.filter(i => i.id !== id)
-        : prev.filter(i => !(i.id === id && (i.bundle_tier ?? 1) === bundle_tier)),
+      prev.filter(i => {
+        if (i.id !== id) return true;
+        if (bundle_tier !== undefined && (i.bundle_tier ?? 1) !== bundle_tier) return true;
+        if (color !== undefined && (i.color ?? null) !== color) return true;
+        return false;
+      }),
     );
   };
 
-  const updateQuantity = (id: string, quantity: number, bundle_tier?: 1 | 2 | 3) => {
+  const updateQuantity = (id: string, quantity: number, bundle_tier?: 1 | 2 | 3, color?: string | null) => {
     if (quantity <= 0) {
-      removeItem(id, bundle_tier);
+      removeItem(id, bundle_tier, color);
     } else {
       setItems(prev =>
         prev.map(i =>
-          i.id === id && (bundle_tier === undefined || (i.bundle_tier ?? 1) === bundle_tier)
+          i.id === id
+            && (bundle_tier === undefined || (i.bundle_tier ?? 1) === bundle_tier)
+            && (color === undefined || (i.color ?? null) === color)
             ? { ...i, quantity }
             : i,
         ),

@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { CartProvider } from "./lib/cartStore";
 import { AuthProvider } from "./hooks/useAuth";
@@ -72,6 +72,8 @@ const App = () => (
             <Route path="/order/digital" element={<DigitalGiftOrder />} />
             <Route path="/about/our-story" element={<OurStory />} />
             <Route path="/about/customer-care" element={<CustomerCare />} />
+            {/* /contact is the address customers expect; it lives on the Customer Care page. */}
+            <Route path="/contact" element={<Navigate to="/about/customer-care" replace />} />
             <Route path="/about/delivery-info" element={<DeliveryInfo />} />
             <Route path="/about/return-policy" element={<ReturnPolicy />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

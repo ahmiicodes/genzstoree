@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import ProductImageGallery from "../components/product/ProductImageGallery";
@@ -9,6 +9,8 @@ import ProductCarousel from "../components/content/ProductCarousel";
 import MobileStickyBar from "../components/product/MobileStickyBar";
 import SEOHead from "../components/SEOHead";
 import DigitalGiftDetail from "./DigitalGiftDetail";
+import NotFound from "./NotFound";
+import { categorySlug } from "@/lib/categoryMap";
 import {
   getProductBySlugOrId,
   getProductReviewStats,
@@ -26,32 +28,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
-
-const categorySlugMap: Record<string, string> = {
-  "Trending Collection": "trending-collection",
-  "Women's Unstitched": "womens-unstitched",
-  "Women's Stitched": "womens-stitched",
-  "Men's Clothing": "mens-clothing",
-  "Kids & Baby": "kids-baby",
-  "Perfumes": "perfumes",
-  "Jewellery": "jewellery",
-  "Home & Gifts": "home-gifts",
-  "Electronics": "electronics",
-  "Beauty & Health": "beauty-health",
-  "Mobile Accessories": "mobile-accessories",
-  "Bags & Clutches": "bags-clutches",
-  "Digital Gifts": "digital-gifts",
-  "Shop": "shop",
-};
-
-const getCategorySlug = (category: string) =>
-  categorySlugMap[category] ??
-  category
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/'/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 
 const ProductDetail = () => {
   const { productId } = useParams();
@@ -99,15 +75,41 @@ const ProductDetail = () => {
     return <DigitalGiftDetail />;
   }
 
+  // A missing product is a real 404, not a fake generic page.
+  if (!isLoading && !product) {
+    return (
+      <div className="min-h-screen bg-background">
+        <SEOHead title="Product Not Found | Gen Z Storee" description="This product is no longer available at Gen Z Storee. Browse our live catalogue instead." noindex />
+        <Header />
+        <main className="flex min-h-[60vh] items-center justify-center px-4">
+          <div className="text-center space-y-4">
+            <h1 className="text-6xl font-light text-foreground">404</h1>
+            <p className="text-xl text-muted-foreground">This product doesn't exist</p>
+            <p className="text-sm text-muted-foreground">It may have been removed or the link is wrong.</p>
+            <Link to="/" className="inline-block mt-4 bg-gold text-primary-foreground px-6 py-3 text-sm font-medium tracking-wider uppercase hover:bg-gold-dark transition-all duration-500">
+              Back to Gen Z Store
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Old /product/<UUID> links redirect to the canonical slug URL.
+  if (product?.slug && productId && productId !== product.slug && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(productId)) {
+    return <Navigate to={`/product/${product.slug}`} replace />;
+  }
+
   const productName = product?.name || "Product";
   const productPrice = product ? formatPKR(product.price) : "";
   // Meta description: one line, under 155 characters so Google does not truncate it.
   const productDescription = product
     ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155)
-    : "Loading product details...";
+    : "Shop online at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns.";
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";
-  const productCategorySlug = getCategorySlug(productCategory);
+  const productCategorySlug = categorySlug(productCategory);
   // Canonical slug URL; falls back to the UUID for legacy products.
   const productSlugValue = product ? (product.slug || productSlug(product.name) || product.id) : "";
   const canonicalPath = product ? `/product/${productSlugValue}` : `/product/${productId}`;
@@ -179,7 +181,7 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={product ? `${productName} — Buy Online in Pakistan | Gen Z Storee` : "Loading Product... | Gen Z Storee"}
+        title={product ? `${productName} — Buy Online in Pakistan | Gen Z Storee` : "Gen Z Storee — Shop Online in Pakistan | Cash on Delivery"}
         description={productDescription}
         keywords={product ? `buy ${productName} in Pakistan, ${productName} price in Pakistan, ${productCategory} Pakistan, ${productName} Gen Z Storee, Cash on Delivery` : ""}
         canonical={canonicalPath}

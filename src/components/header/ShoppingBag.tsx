@@ -59,17 +59,20 @@ const ShoppingBag = () => {
                       {(item.bundle_tier ?? 1) > 1 && (
                         <p className="text-[10px] font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
                       )}
+                      {item.color && (
+                        <p className="text-[10px] font-semibold text-foreground/70">Colour: {item.color}</p>
+                      )}
                       <div className="flex items-center justify-between mt-2">
                         <div className="flex items-center border border-border rounded-lg overflow-hidden">
-                          <button onClick={() => updateQuantity(item.id, item.quantity - 1, item.bundle_tier)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Decrease">
+                          <button onClick={() => updateQuantity(item.id, item.quantity - 1, item.bundle_tier, item.color)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Decrease">
                             <Minus size={12} />
                           </button>
                           <span className="px-3 text-xs font-semibold min-w-[28px] text-center">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, item.quantity + 1, item.bundle_tier)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Increase">
+                          <button onClick={() => updateQuantity(item.id, item.quantity + 1, item.bundle_tier, item.color)} className="p-1.5 hover:bg-muted/50 transition-colors" aria-label="Increase">
                             <Plus size={12} />
                           </button>
                         </div>
-                        <button onClick={() => removeItem(item.id, item.bundle_tier)} className="p-1.5 text-destructive/60 hover:text-destructive transition-colors" aria-label="Remove">
+                        <button onClick={() => removeItem(item.id, item.bundle_tier, item.color)} className="p-1.5 text-destructive/60 hover:text-destructive transition-colors" aria-label="Remove">
                           <Trash2 size={14} />
                         </button>
                       </div>

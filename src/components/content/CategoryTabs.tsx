@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
+import { slugToCategoryMap } from "@/lib/categoryMap";
 
 const tabs = [
   { label: "All", slug: "shop" },
@@ -17,22 +18,6 @@ const tabs = [
   { label: "Home & Gifts", slug: "home-gifts" },
   { label: "Digital Gifts", slug: "digital-gifts" },
 ];
-
-const slugToCategoryMap: Record<string, string[]> = {
-  "trending-collection": ["Trending Collection"],
-  "shop": [],
-  "women": ["Women's Unstitched", "Women's Stitched"],
-  "men": ["Men's Clothing"],
-  "kids": ["Kids & Baby"],
-  "perfumes": ["Perfumes"],
-  "jewellery": ["Jewellery"],
-  "electronics": ["Electronics"],
-  "beauty-health": ["Beauty & Health"],
-  "mobile-accessories": ["Mobile Accessories"],
-  "bags-clutches": ["Bags & Clutches"],
-  "home-gifts": ["Home & Gifts"],
-  "digital-gifts": ["Digital Gifts"],
-};
 
 const CategoryTabs = () => {
   const { category } = useParams();

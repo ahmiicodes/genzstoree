@@ -8,27 +8,27 @@ import heroSlide3 from "@/assets/hero-slide-3.jpg";
 const slides = [
   {
     image: heroSlide1,
-    title: "Premium Western Fashion",
-    subtitle: "Trending styles across Pakistan, priced in PKR with delivery included.",
-    badge: "Sale live",
+    title: "Tech & Smart Gadgets",
+    subtitle: "Smartwatches, earbuds, headphones and a wireless mic — priced in PKR with delivery included.",
+    badge: "Cash on Delivery",
+    link: "/category/tech-gadgets",
+    cta: "Shop gadgets",
+  },
+  {
+    image: heroSlide2,
+    title: "Winter Fashion — Dhanak Suits & Shawls",
+    subtitle: "Mustard Dhanak 3-piece suits and warm wool pashmina shawls for men and women.",
+    badge: "Winter collection",
     link: "/category/fashion-apparel",
     cta: "Shop fashion",
   },
   {
-    image: heroSlide2,
-    title: "Pet, Beauty & Lifestyle",
-    subtitle: "Pet food, skincare and everyday essentials, delivered across Pakistan.",
-    badge: "New in",
-    link: "/category/shop",
-    cta: "Shop all products",
-  },
-  {
     image: heroSlide3,
-    title: "Tech & Smart Gadgets",
-    subtitle: "Latest electronics — pay in cash when your order arrives.",
-    badge: "Flash deals",
-    link: "/category/electronics",
-    cta: "Shop electronics",
+    title: "Bags for Everyday",
+    subtitle: "Structured rexine tote bags in five colours, made for daily use.",
+    badge: "New in",
+    link: "/category/bags-accessories",
+    cta: "Shop bags",
   },
 ];
 
@@ -141,7 +141,7 @@ const HeroSlider = () => {
           <button
             key={i}
             onClick={() => goTo(i)}
-            className={`h-1 rounded-full transition-all duration-500 ${
+            className={`h-2 rounded-full transition-all duration-500 ${
               i === current ? "w-8 bg-primary" : "w-4 bg-white/40 hover:bg-white/60"
             }`}
             aria-label={`Go to slide ${i + 1}`}
@@ -154,14 +154,14 @@ const HeroSlider = () => {
       <div className="absolute bottom-4 right-4 md:right-8 z-20 flex items-center gap-2">
         <button
           onClick={prev}
-          className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
+          className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
           aria-label="Previous slide"
         >
           <ChevronLeft size={18} />
         </button>
         <button
           onClick={next}
-          className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
+          className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
           aria-label="Next slide"
         >
           <ChevronRight size={18} />

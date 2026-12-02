@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import CategoryHeader from "../components/category/CategoryHeader";
@@ -8,39 +8,9 @@ import FilterSortBar, { type SortOption } from "../components/category/FilterSor
 import ProductGrid from "../components/category/ProductGrid";
 import SEOHead from "../components/SEOHead";
 import ExploreCategoriesSection from "../components/category/ExploreCategoriesSection";
+import NotFound from "./NotFound";
 
-// Same slug -> category mapping as ProductGrid, so the header count matches
-// the products actually listed on this page.
-const slugToCategoryMap: Record<string, string[]> = {
-  "trending-collection": ["Trending Collection"],
-  "trending-now": ["Trending Now", "Trending Collection"],
-  "eid-collection": ["Trending Collection"],
-  "fashion-apparel": ["Fashion & Apparel"],
-  "womens-unstitched": ["Women's Unstitched"],
-  "womens-stitched": ["Women's Stitched"],
-  "mens-clothing": ["Men's Clothing"],
-  "perfumes": ["Perfumes"],
-  "jewellery": ["Jewellery"],
-  "jewellery-watches": ["Jewellery", "Jewellery & Watches"],
-  "electronics": ["Electronics"],
-  "tech-gadgets": ["Tech Gadgets", "Electronics"],
-  "beauty-health": ["Beauty & Health"],
-  "beauty-skincare": ["Beauty & Skincare", "Beauty & Health"],
-  "mobile-accessories": ["Mobile Accessories"],
-  "home-gifts": ["Home & Gifts"],
-  "home-kitchen": ["Home & Kitchen", "Home & Gifts"],
-  "bags-clutches": ["Bags & Clutches"],
-  "bags-accessories": ["Bags & Accessories", "Bags & Clutches"],
-  "kids-baby": ["Kids & Baby"],
-  "fitness-outdoors": ["Fitness & Outdoors"],
-  "health-wellness": ["Health & Wellness", "Beauty & Health"],
-  "toys-games": ["Toys & Games", "Kids & Baby"],
-  "pet-food-supplies": ["Pet Food & Supplies"],
-  "digital-gifts": ["Digital Gifts"],
-  "women": ["Women's Unstitched", "Women's Stitched"],
-  "men": ["Men's Clothing"],
-  "kids": ["Kids & Baby"],
-};
+import { slugToCategoryMap, categorySlug } from "@/lib/categoryMap";
 
 const categoryMeta: Record<string, { title: string; description: string; keywords: string }> = {
   "trending-collection": {
@@ -172,6 +142,10 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
 
 const Category = () => {
   const { category } = useParams();
+  // Normalised slug: old links with literal spaces (e.g. /category/tech
+  // gadgets) redirect to the hyphenated URL so one category has one URL.
+  const rawSlug = (category || "shop").toLowerCase();
+  const slug = categorySlug(rawSlug);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [itemCount, setItemCount] = useState(0);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -183,13 +157,21 @@ const Category = () => {
   };
 
   const meta = useMemo(() => {
-    const slug = category?.toLowerCase() || "shop";
     return categoryMeta[slug] || {
-      title: `${category?.charAt(0).toUpperCase()}${category?.slice(1)} — Online Shopping in Pakistan | Gen Z Storee`,
-      description: `Shop ${category} online at Gen Z Storee. Best prices in Pakistan with Cash on Delivery across all cities.`,
-      keywords: `${category}, buy ${category} online in Pakistan, ${category} Gen Z Storee, online shopping Pakistan, Cash on Delivery`
+      title: `${slug.charAt(0).toUpperCase()}${slug.slice(1)} — Online Shopping in Pakistan | Gen Z Storee`,
+      description: `Shop ${slug} online at Gen Z Storee. Best prices in Pakistan with Cash on Delivery across all cities.`,
+      keywords: `${slug}, buy ${slug} online in Pakistan, ${slug} Gen Z Storee, online shopping Pakistan, Cash on Delivery`
     };
-  }, [category]);
+  }, [slug]);
+
+  // Old space URLs redirect to the hyphenated URL; unknown slugs are a real
+  // 404, not an empty indexable page.
+  if (rawSlug !== slug) {
+    return <Navigate to={`/category/${slug}`} replace />;
+  }
+  if (slug !== "shop" && !(slug in slugToCategoryMap)) {
+    return <NotFound />;
+  }
 
   const breadcrumbJsonLd = [
     {
@@ -197,7 +179,7 @@ const Category = () => {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.genzstoree.site/" },
-        { "@type": "ListItem", "position": 2, "name": meta.title.split("—")[0].trim(), "item": `https://www.genzstoree.site/category/${category?.toLowerCase()}` }
+        { "@type": "ListItem", "position": 2, "name": meta.title.split("—")[0].trim(), "item": `https://www.genzstoree.site/category/${slug}` }
       ]
     },
     {
@@ -205,7 +187,7 @@ const Category = () => {
       "@type": "CollectionPage",
       "name": meta.title,
       "description": meta.description,
-      "url": `https://www.genzstoree.site/category/${category?.toLowerCase()}`,
+      "url": `https://www.genzstoree.site/category/${slug}`,
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Gen Z Storee", "url": "https://www.genzstoree.site" }
     }
@@ -217,7 +199,7 @@ const Category = () => {
         title={meta.title}
         description={meta.description}
         keywords={meta.keywords}
-        canonical={`/category/${category?.toLowerCase()}`}
+        canonical={`/category/${slug}`}
         jsonLd={breadcrumbJsonLd}
       />
       <Header />

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import Pagination from "./Pagination";
 import { getProducts, formatPrice, parsePriceToNumber, type Product } from "@/lib/productStore";
 import { PRICE_RANGES, type SortOption } from "./FilterSortBar";
 
@@ -8,26 +7,7 @@ import { PRICE_RANGES, type SortOption } from "./FilterSortBar";
 import ProductImage from "@/components/product/ProductImage";
 
 // Map URL slugs to database category values
-const slugToCategoryMap: Record<string, string[]> = {
-  "trending-collection": ["Trending Collection"],
-  "eid-collection": ["Trending Collection"],
-  "fashion-apparel": ["Fashion & Apparel"],
-  "womens-unstitched": ["Women's Unstitched"],
-  "womens-stitched": ["Women's Stitched"],
-  "mens-clothing": ["Men's Clothing"],
-  "perfumes": ["Perfumes"],
-  "jewellery": ["Jewellery"],
-  "electronics": ["Electronics"],
-  "beauty-health": ["Beauty & Health"],
-  "mobile-accessories": ["Mobile Accessories"],
-  "home-gifts": ["Home & Gifts"],
-  "bags-clutches": ["Bags & Clutches"],
-  "kids-baby": ["Kids & Baby"],
-  "digital-gifts": ["Digital Gifts"],
-  "women": ["Women's Unstitched", "Women's Stitched"],
-  "men": ["Men's Clothing"],
-  "kids": ["Kids & Baby"],
-};
+import { slugToCategoryMap } from "@/lib/categoryMap";
 
 interface ProductGridProps {
   sortBy?: SortOption;
@@ -141,7 +121,6 @@ const ProductGrid = ({ sortBy = "featured", priceRangeId = null, onCountChange }
               </Link>
             ))}
           </div>
-          {products.length > 0 && <Pagination />}
         </>
       )}
     </section>

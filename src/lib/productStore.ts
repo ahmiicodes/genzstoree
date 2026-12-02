@@ -184,6 +184,8 @@ export interface Product {
   bundle_2_discount_pct?: number | null;
   bundle_3_discount_pct?: number | null;
   sizes: SizeVariant[];
+  /** Colours available for this product (empty = single colour / not applicable). */
+  colors: string[];
   stock: number | null;
   is_hidden?: boolean;
   created_at: string;
@@ -224,6 +226,7 @@ const mapRow = (d: any): Product => ({
   original_price: d.original_price || null,
   discount_percent: d.discount_percent || null,
   sizes: d.sizes || [],
+  colors: d.colors || [],
   stock: d.stock ?? null,
   is_hidden: d.is_hidden ?? false,
 });

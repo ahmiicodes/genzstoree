@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getProducts } from "@/lib/productStore";
 
 const categories = [
   { name: "Fashion & Apparel", slug: "fashion-apparel", emoji: "👕" },
@@ -20,8 +22,21 @@ interface ExploreCategoriesSectionProps {
 }
 
 const ExploreCategoriesSection = ({ currentCategory }: ExploreCategoriesSectionProps) => {
+  // Only show categories that actually have products — an empty category
+  // chip is a dead end for the customer.
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    getProducts().then((ps) => {
+      const m: Record<string, number> = {};
+      ps.forEach((p) => {
+        m[p.category] = (m[p.category] || 0) + 1;
+      });
+      setCounts(m);
+    }).catch(() => {});
+  }, []);
+
   const filteredCategories = categories.filter(
-    (c) => c.slug !== currentCategory?.toLowerCase()
+    (c) => c.slug !== currentCategory?.toLowerCase() && (counts[c.name] ?? 0) > 0
   );
 
   return (

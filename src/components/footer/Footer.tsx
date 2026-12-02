@@ -24,7 +24,7 @@ const Footer = () => {
               <a href="mailto:Supportgenz@gmail.com" className="block hover:text-gold transition-colors duration-300">
                 Supportgenz@gmail.com
               </a>
-              <p>24/7 customer support</p>
+              <p>Support Mon–Sat, 10AM–8PM (PKT)</p>
               <p className="text-gold font-medium">Cash on Delivery (COD) only — no online payment</p>
               <a href="https://wa.me/923263820112" target="_blank" rel="noopener noreferrer" className="block hover:text-gold transition-colors duration-300">WhatsApp (support only): 0326 3820112</a>
             </div>

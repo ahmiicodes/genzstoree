@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ShoppingBag as BagIcon, ArrowRight } from "lucide-react";
 import { useCart } from "@/lib/cartStore";
 import { categories } from "@/lib/productStore";
+import { categorySlug } from "@/lib/categoryMap";
 import ShoppingBag from "./ShoppingBag";
 import UserMenu from "./UserMenu";
 
@@ -44,7 +45,7 @@ const Navigation = () => {
           {/* Left: Logo */}
           <div className="flex items-center gap-3 shrink-0">
             <button
-              className="lg:hidden p-2 text-foreground hover:text-primary transition-colors duration-300"
+              className="lg:hidden min-w-11 min-h-11 p-2.5 text-foreground hover:text-primary transition-colors duration-300 flex items-center justify-center"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -93,7 +94,7 @@ const Navigation = () => {
                   {categories.map((cat) => (
                     <Link
                       key={cat}
-                      to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
+                      to={`/category/${categorySlug(cat)}`}
                       className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200 group"
                       onClick={() => setIsProductsOpen(false)}
                     >
@@ -198,7 +199,7 @@ const Navigation = () => {
                 {categories.map((cat) => (
                   <Link
                     key={cat}
-                    to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
+                    to={`/category/${categorySlug(cat)}`}
                     className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-foreground/70 hover:text-foreground hover:bg-primary/8 transition-all duration-200"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

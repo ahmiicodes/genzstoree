@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { categories } from "@/lib/productStore";
+import { categorySlug } from "@/lib/categoryMap";
 
 import catWomenUnstitched from "@/assets/cat-women-unstitched.jpg";
 import catWomenStitched from "@/assets/cat-women-stitched.jpg";
@@ -53,7 +54,7 @@ const CategoryChain = () => {
         {categories.map((cat) => (
           <Link
             key={cat}
-            to={`/category/${cat.toLowerCase().replace(/\s+&\s+/g, "-").replace(/'/g, "")}`}
+            to={`/category/${categorySlug(cat)}`}
             className="flex flex-col items-center gap-2.5 min-w-[85px] group"
           >
             <div className="w-[68px] h-[68px] md:w-[76px] md:h-[76px] rounded-2xl border border-border overflow-hidden transition-all duration-500 group-hover:border-primary/40 group-hover:shadow-[0_0_20px_-5px_hsl(var(--primary)/0.2)] group-hover:scale-110 group-hover:-translate-y-1">

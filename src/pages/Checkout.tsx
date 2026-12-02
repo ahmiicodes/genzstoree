@@ -21,7 +21,7 @@ const COUNTRIES = ["Pakistan"];
 
 const schema = z.object({
   fullName: z.string().trim().min(2,"Enter your full name").max(120),
-  email: z.string().trim().email("Enter a valid email").max(255),
+  email: z.string().trim().email("Enter a valid email").max(255).optional().or(z.literal("")),
   phone: z.string().trim().min(5,"Enter a valid phone").max(40),
   line1: z.string().trim().min(3,"Enter your street address").max(200),
   line2: z.string().trim().max(200).optional(),
@@ -107,6 +107,7 @@ const Checkout = () => {
         product_image: it.image,
         unit_price: unitPrice,
         quantity: it.quantity,
+        customization: it.color ? { color: it.color } : null,
         line_total: unitPrice * it.quantity,
         ...snapshot,
       };
@@ -211,7 +212,7 @@ const Checkout = () => {
                 <h2 className="text-base font-bold text-foreground mb-4">Contact information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="md:col-span-2">
-                    <Label className="text-xs text-muted-foreground">Email *</Label>
+                    <Label className="text-xs text-muted-foreground">Email (optional)</Label>
                     <Input value={form.email} onChange={e=>set("email",e.target.value)} placeholder="you@example.com" className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
@@ -285,12 +286,15 @@ const Checkout = () => {
                         {(item.bundle_tier ?? 1) > 1 && (
                           <p className="text-[10px] font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
                         )}
+                        {item.color && (
+                          <p className="text-[10px] font-semibold text-foreground/70">Colour: {item.color}</p>
+                        )}
                         <p className="text-xs text-primary font-bold mt-0.5">{formatPKR(cartItemUnitPrice(item))} each</p>
                         <div className="flex items-center gap-1 mt-1">
-                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity-1,item.bundle_tier)} className="h-6 w-6 p-0 rounded-md"><Minus className="h-3 w-3"/></Button>
+                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity-1,item.bundle_tier,item.color)} className="h-6 w-6 p-0 rounded-md"><Minus className="h-3 w-3"/></Button>
                           <span className="text-[11px] font-semibold w-5 text-center">{item.quantity}</span>
-                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity+1,item.bundle_tier)} className="h-6 w-6 p-0 rounded-md"><Plus className="h-3 w-3"/></Button>
-                          <button onClick={()=>removeItem(item.id,item.bundle_tier)} className="ml-auto text-destructive/60 hover:text-destructive"><Trash2 size={12}/></button>
+                          <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity+1,item.bundle_tier,item.color)} className="h-6 w-6 p-0 rounded-md"><Plus className="h-3 w-3"/></Button>
+                          <button onClick={()=>removeItem(item.id,item.bundle_tier,item.color)} className="ml-auto text-destructive/60 hover:text-destructive"><Trash2 size={12}/></button>
                         </div>
                       </div>
                     </div>

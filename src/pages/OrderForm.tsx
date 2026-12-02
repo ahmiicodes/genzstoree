@@ -33,6 +33,7 @@ const OrderForm = () => {
   const navigate = useNavigate();
   const productId = searchParams.get("product");
   const selectedSize = searchParams.get("size") || "";
+  const selectedColor = searchParams.get("color") || "";
   const bundleParam = searchParams.get("bundle");
   const initialTier: 1 | 2 | 3 = bundleParam === "2" ? 2 : bundleParam === "3" ? 3 : 1;
   const [product, setProduct] = useState<Product | null>(null);
@@ -49,6 +50,7 @@ const OrderForm = () => {
     state: "",
     postal: "",
     address: "",
+    notes: "",
   });
 
   useEffect(() => {
@@ -70,7 +72,7 @@ const OrderForm = () => {
   };
 
   const { toast } = useToast();
-  const isValid = form.name.trim() && form.phone.trim() && form.email.trim() && form.country === "Pakistan" && form.address.trim() && form.city.trim();
+  const isValid = form.name.trim() && form.phone.trim() && form.country === "Pakistan" && form.address.trim() && form.city.trim();
 
   const unit = product ? bundleUnitPrice(product, bundleTier) : 0;
   const total = product ? bundleTotal(product, bundleTier) : 0;
@@ -99,6 +101,7 @@ const OrderForm = () => {
         status: "pending",
         // COD: nothing is paid until the customer receives the order.
         payment_status: "unpaid",
+        notes: form.notes || null,
       },
       items: [{
         product_id: product.id,
@@ -107,6 +110,7 @@ const OrderForm = () => {
         unit_price: unit,
         quantity: bundleTier,
         size: selectedSize || null,
+        customization: selectedColor ? { color: selectedColor } : null,
         line_total: total,
         ...snapshot,
       }],
@@ -164,6 +168,9 @@ const OrderForm = () => {
                     <h3 className="font-bold text-foreground text-sm leading-tight mt-0.5">{product.name}</h3>
                     {selectedSize && (
                       <p className="text-xs font-semibold text-foreground/70 mt-1">Size: <span className="text-primary">{selectedSize}</span></p>
+                    )}
+                    {selectedColor && (
+                      <p className="text-xs font-semibold text-foreground/70 mt-1">Colour: <span className="text-primary">{selectedColor}</span></p>
                     )}
                     <div className="flex items-baseline gap-2 mt-2">
                       <span className="text-xl font-black text-primary">{formatPKR(unit)}</span>
@@ -244,7 +251,7 @@ const OrderForm = () => {
                     <Input id="phone" type="tel" value={form.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                   <div>
-                    <Label htmlFor="email" className="text-sm text-foreground/80">Email *</Label>
+                    <Label htmlFor="email" className="text-sm text-foreground/80">Email (optional)</Label>
                     <Input id="email" type="email" value={form.email} onChange={e => handleChange("email", e.target.value)} placeholder="you@example.com" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                 </div>
@@ -287,6 +294,10 @@ const OrderForm = () => {
                   <div>
                     <Label htmlFor="address" className="text-sm text-foreground/80">Full street address *</Label>
                     <Textarea id="address" value={form.address} onChange={e => handleChange("address", e.target.value)} placeholder="Street, building, apartment" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[80px]" />
+                  </div>
+                  <div>
+                    <Label htmlFor="notes" className="text-sm text-foreground/80">Order notes (optional)</Label>
+                    <Textarea id="notes" value={form.notes} onChange={e => handleChange("notes", e.target.value)} placeholder="Anything we should know? Colour choice, delivery instructions…" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[60px]" />
                   </div>
                 </div>
               </div>
