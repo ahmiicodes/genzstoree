@@ -1,7 +1,7 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
 // Includes static routes + dynamic products and published blog posts.
 
-import { writeFileSync } from "fs";
+import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
 
 const BASE_URL = "https://www.genzstoree.site";
@@ -10,7 +10,26 @@ const BASE_URL = "https://www.genzstoree.site";
 // The key now comes from the environment only; never paste a key here.
 const SUPABASE_URL =
   process.env.SUPABASE_URL || "https://wxpxwmkkyvjiluchsioh.supabase.co";
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "";
+// Resolve the anon key: build env first, then the repo's .env file.
+// Lovable's build runs this script with tsx, which does NOT load .env, and
+// Lovable Secrets reject VITE_ names — so without this fallback the build
+// silently wrote a static-only sitemap (34 entries, no products). The .env
+// file is present in the Lovable-synced copy. The value used here is the
+// publishable key (already public in the client bundle); never log it.
+function resolveAnonKey(): string {
+  if (process.env.SUPABASE_ANON_KEY) return process.env.SUPABASE_ANON_KEY;
+  try {
+    const env = readFileSync(resolve(".env"), "utf8");
+    for (const line of env.split("\n")) {
+      const m = line.match(/^(?:SUPABASE_ANON_KEY|VITE_SUPABASE_PUBLISHABLE_KEY)=(.+)$/);
+      if (m) return m[1].trim().replace(/^["']|["']$/g, "");
+    }
+  } catch {
+    // No .env — fall through to the empty-key warning below.
+  }
+  return "";
+}
+const SUPABASE_ANON_KEY = resolveAnonKey();
 
 interface SitemapEntry {
   path: string;
