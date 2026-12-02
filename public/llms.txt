@@ -1,6 +1,6 @@
 # Gen Z Storee
 
-> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion and bags, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 7 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
+> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion and bags, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 11 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
 
 ## Key facts
 
@@ -22,6 +22,10 @@
 - [Mustard Dhanak 3-Piece Unstitched Suit for Women](/product/mustard-dhanak-3-piece-unstitched-suit): Rs 3,500.
 - [Men's Winter Wool Pashmina Shawl - 2.5 Yards](/product/mens-winter-wool-pashmina-shawl): Rs 2,200.
 - [Blue Rexine Tote Bag for Women Daily Use](/product/rexine-tote-bag-for-women-daily-use): Rs 2,500.
+- [Elegant 3 Pcs Women's Unstitched Khaddar Digital Print Suit](/product/womens-khaddar-3-piece-unstitched-suit): Rs 3,500.
+- [Men's Premium Stylish Analog Watch](/product/mens-premium-stylish-analog-watch): Rs 1,799.
+- [Mini Hair Straightener Pink Tourmaline Ceramic 292g](/product/mini-hair-straightener-pink-tourmaline-ceramic): Rs 1,500.
+- [Kemei 3 in 1 Rechargeable Beard Trimmer Kit KM-6330](/product/kemei-3-in-1-rechargeable-beard-trimmer-km-6330): Rs 2,699.
 
 ## Digital gifts (global, separate from physical products)
 
@@ -34,9 +38,9 @@
 
 - [Home](/): Featured products and best sellers.
 - [Shop](/category/shop): All products across every category.
-- [Tech Gadgets](/category/tech-gadgets): Smartwatches, earbuds, headphones and microphones.
+- [Tech Gadgets](/category/tech-gadgets): Smartwatches, earbuds, headphones, microphones, hair straighteners and beard trimmers.
 - [Electronics](/category/electronics): Smartwatches, earbuds and headphones.
-- [Fashion & Apparel](/category/fashion-apparel): Dhanak suits and pashmina shawls.
+- [Fashion & Apparel](/category/fashion-apparel): Dhanak and khaddar suits, pashmina shawls and analog watches.
 - [Bags & Accessories](/category/bags-accessories): Tote bags for daily use.
 - [Digital Gifts](/category/digital-gifts): Custom birthday, love, and surprise websites.
 - [Blog](/blog): Style guides, gift ideas, and product spotlights.
