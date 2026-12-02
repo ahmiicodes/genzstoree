@@ -11,7 +11,9 @@ const NewArrivals = () => {
 
   useEffect(() => {
     getProducts().then(all => {
-      const withImages = all.filter(p => p.image);
+      // Physical products only — digital gifts have their own section and
+      // would otherwise fill this list (they are the newest rows).
+      const withImages = all.filter(p => p.image && p.category !== "Digital Gifts");
       // newest first (already sorted by created_at desc)
       setProducts(withImages.slice(0, 8));
     });

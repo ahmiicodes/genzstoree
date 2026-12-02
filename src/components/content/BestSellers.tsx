@@ -11,7 +11,9 @@ const BestSellers = () => {
 
   useEffect(() => {
     getProducts().then(all => {
-      const withImages = all.filter(p => p.image);
+      // Physical products only — digital gifts have their own section and
+      // would otherwise dominate this list (all 27 paid ones are 50% off).
+      const withImages = all.filter(p => p.image && p.category !== "Digital Gifts");
       const discounted = withImages.filter(p => p.discount_percent && p.discount_percent > 0);
       const pool = discounted.length > 0 ? discounted : withImages;
       // Mix products from different categories
