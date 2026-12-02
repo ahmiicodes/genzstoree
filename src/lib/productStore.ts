@@ -122,6 +122,36 @@ export function bundleIsMarginSafe(product: Product, tier: 2 | 3): boolean {
   return unit > product.markaz_cost_pkr + builtInFeesPkr(product);
 }
 
+/** Margin % on one bundle-tier unit: (unit price − cost − fees) ÷ unit price.
+ *  Null when the Markaz cost is unknown — never report it as 100%. */
+export function bundleMarginPct(product: Product, tier: 1 | 2 | 3): number | null {
+  if (product.markaz_cost_pkr === null || product.markaz_cost_pkr === undefined) return null;
+  const unit = bundleUnitPrice(product, tier);
+  if (unit <= 0) return null;
+  const profit = unit - product.markaz_cost_pkr - builtInFeesPkr(product);
+  return Math.round((profit / unit) * 1000) / 10;
+}
+
+/** Margin guard for the admin panel: every tier that will actually be sold
+ *  (Buy 1 + each bundle tier, explicit or store default) must keep margin
+ *  at or above MIN_MARGIN_PCT. Returns one message per violation, or [].
+ *  Unknown cost never blocks — it is flagged, not treated as profit. */
+export function marginGuardViolations(product: Product): string[] {
+  if (product.markaz_cost_pkr === null || product.markaz_cost_pkr === undefined) return [];
+  const violations: string[] = [];
+  const m1 = marginPct(product);
+  if (m1 !== null && m1 < MIN_MARGIN_PCT) {
+    violations.push(`Buy 1 margin is ${m1}% — below the ${MIN_MARGIN_PCT}% floor. Raise the selling price or lower the Markaz cost.`);
+  }
+  ([2, 3] as const).forEach((tier) => {
+    const m = bundleMarginPct(product, tier);
+    if (m !== null && m < MIN_MARGIN_PCT) {
+      violations.push(`Buy ${tier} margin is ${m}% at ${bundleDiscountPct(product, tier)}% off — below the ${MIN_MARGIN_PCT}% floor. Lower the Buy ${tier} discount.`);
+    }
+  });
+  return violations;
+}
+
 /** Snapshot copied into order_items at order time, so profit never depends
  *  on a product price/cost that later changes. */
 export interface OrderItemCostSnapshot {
@@ -185,6 +215,16 @@ export interface Product {
   markaz_url: string;
   /** Markaz serial / SKU — the identity used to place the matching Markaz order. */
   markaz_serial?: string | null;
+  /** Last verified Markaz availability: unknown | in_stock | low | out_of_stock | unavailable.
+   *  Updated by hand in the admin panel after checking the Markaz listing — never guessed. */
+  markaz_stock_status?: string | null;
+  /** When the Markaz listing was last checked (by hand, in the admin panel). */
+  markaz_stock_checked_at?: string | null;
+  /** Stock quantity shown on the Markaz listing at the last check. */
+  markaz_stock_qty?: number | null;
+  /** Return terms exactly as the Markaz listing promises (7-day window on all live products). */
+  returnable?: boolean | null;
+  return_window_days?: number | null;
   /** Markaz base (cost) price in PKR. Profit = selling price − this − delivery − COD (built-in). */
   markaz_cost_pkr?: number | null;
   /** Per-order Markaz delivery fee in PKR (provisional default 165; live fee varies per product/city). */

@@ -11,6 +11,7 @@ import AdminSettings from "@/components/admin/AdminSettings";
 import AdminOrders from "@/components/admin/AdminOrders";
 import AdminRecords from "@/components/admin/AdminRecords";
 import AdminCustomers from "@/components/admin/AdminCustomers";
+import AdminReturns from "@/components/admin/AdminReturns";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -18,6 +19,8 @@ const AdminDashboard = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState("dashboard");
+  // Dashboard queues jump to Orders with a status pre-selected.
+  const [ordersFilter, setOrdersFilter] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const init = async () => {
@@ -34,6 +37,11 @@ const AdminDashboard = () => {
     setProducts(data);
   };
 
+  const goToOrders = (status: string) => {
+    setOrdersFilter(status);
+    setActiveSection("orders");
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -47,8 +55,22 @@ const AdminDashboard = () => {
       <AdminSidebar activeSection={activeSection} onSectionChange={setActiveSection} />
       <main className={`flex-1 overflow-y-auto ${isMobile ? 'pt-14' : ''}`}>
         <div className="max-w-6xl mx-auto p-4 md:p-6">
-          {activeSection === "dashboard" && <AdminOverview products={products} />}
-          {activeSection === "orders" && <AdminOrders />}
+          {activeSection === "dashboard" && (
+            <AdminOverview
+              products={products}
+              onGoToOrders={goToOrders}
+              onGoToReturns={() => setActiveSection("returns")}
+              onGoToProducts={() => setActiveSection("products")}
+            />
+          )}
+          {activeSection === "orders" && (
+            <AdminOrders
+              key={ordersFilter ?? "all"}
+              initialStatusFilter={ordersFilter}
+              onGoToReturns={() => setActiveSection("returns")}
+            />
+          )}
+          {activeSection === "returns" && <AdminReturns products={products} />}
           {activeSection === "records" && <AdminRecords products={products} />}
           {activeSection === "payouts" && <AdminRecords products={products} mode="payouts" />}
           {activeSection === "customers" && <AdminCustomers products={products} />}

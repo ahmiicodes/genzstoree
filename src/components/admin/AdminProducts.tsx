@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Plus, Pencil, Trash2, Search, Loader2, X,
   Upload, Download, Package, Image as ImageIcon, LayoutGrid,
-  List, Eye, EyeOff, Video, FileUp, GripVertical, Star
+  List, Eye, EyeOff, Video, FileUp, GripVertical, Star, RefreshCw
 } from "lucide-react";
 import {
   addProduct, addProductsBatch, updateProduct, deleteProduct,
@@ -23,7 +23,9 @@ import {
   categories, type Product,
   formatPKR, parsePriceToNumber, productSlug,
   unitProfitPkr, marginPct, bundleUnitPrice, bundleIsMarginSafe,
+  bundleMarginPct, marginGuardViolations, MIN_MARGIN_PCT,
 } from "@/lib/productStore";
+import { stockLabel, isDeadListing } from "@/lib/adminWorkflow";
 import { useToast } from "@/hooks/use-toast";
 import { parseProductsCsv, downloadCsvTemplate, type ParseResult } from "@/lib/csvImport";
 
@@ -32,6 +34,7 @@ const emptyForm = {
   image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
   markaz_serial: "", markaz_cost_pkr: "", delivery_fee_pkr: "", cod_fee_pkr: "", bundle_2_discount_pct: "", bundle_3_discount_pct: "",
+  returnable: true, return_window_days: "7",
   sizes: [] as { size: string; stock: number }[], stock: "",
 };
 
@@ -59,6 +62,9 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
   const [deleteAllConfirmText, setDeleteAllConfirmText] = useState("");
+  // Markaz stock re-check: what the admin saw on the Markaz listing just now.
+  const [recheckProduct, setRecheckProduct] = useState<Product | null>(null);
+  const [recheckForm, setRecheckForm] = useState({ status: "in_stock", qty: "", hideIfDead: true });
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -82,6 +88,38 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     } else {
       toast({ title: "Update failed", variant: "destructive" });
     }
+  };
+
+  // Markaz stock verification is a MANUAL check: open the Markaz listing,
+  // see what is actually there, record it here. No automated Markaz calls.
+  // A listing Markaz no longer has must not take orders — hide it.
+  const deadListings = useMemo(
+    () => products.filter((p) => isDeadListing(p.markaz_stock_status, p.stock) && !p.is_hidden),
+    [products]
+  );
+
+  const openRecheck = (p: Product) => {
+    setRecheckProduct(p);
+    setRecheckForm({ status: p.markaz_stock_status && p.markaz_stock_status !== "unknown" ? p.markaz_stock_status : "in_stock", qty: p.markaz_stock_qty !== null && p.markaz_stock_qty !== undefined ? String(p.markaz_stock_qty) : "", hideIfDead: true });
+  };
+
+  const saveRecheck = async () => {
+    if (!recheckProduct) return;
+    const dead = recheckForm.status === "out_of_stock" || recheckForm.status === "unavailable";
+    const ok = await updateProduct(recheckProduct.id, {
+      markaz_stock_status: recheckForm.status,
+      markaz_stock_checked_at: new Date().toISOString(),
+      markaz_stock_qty: recheckForm.qty ? parseInt(recheckForm.qty) : null,
+    } as Partial<Product>);
+    if (!ok) { toast({ title: "Update failed", variant: "destructive" }); return; }
+    if (dead && recheckForm.hideIfDead && !recheckProduct.is_hidden) {
+      await setProductHidden(recheckProduct.id, true);
+      toast({ title: `${stockLabel(recheckForm.status)} — product hidden from the store`, description: "It can no longer take orders until Markaz has it again." });
+    } else {
+      toast({ title: `Markaz stock recorded: ${stockLabel(recheckForm.status)}` });
+    }
+    setRecheckProduct(null);
+    await onRefresh();
   };
 
   const handleBulkHide = async (hide: boolean) => {
@@ -148,6 +186,13 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
         toast({ title: "Selling price must be above Markaz cost + delivery + COD", description: `Cost is ${formatPKR(costNum)} plus ~Rs 215 delivery/COD built into the price — raise the selling price or fix the cost.`, variant: "destructive" });
         return;
       }
+      // 15% margin floor (Buy 1 + every bundle tier, explicit or default):
+      // a price or discount that drops margin below 15% cannot be saved.
+      const violations = marginGuardViolations(probe);
+      if (violations.length > 0) {
+        toast({ title: "Margin below 15% — cannot save", description: violations[0], variant: "destructive" });
+        return;
+      }
       if (form.bundle_2_discount_pct && !bundleIsMarginSafe(probe, 2)) {
         toast({ title: "Buy 2 bundle loses money", description: `At ${b2Num}% off, the per-unit price (${formatPKR(bundleUnitPrice(probe, 2))}) is at or below the Markaz cost (${formatPKR(costNum)}). Lower the discount.`, variant: "destructive" });
         return;
@@ -179,6 +224,8 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       cod_fee_pkr: codNum,
       bundle_2_discount_pct: b2Num,
       bundle_3_discount_pct: b3Num,
+      returnable: form.returnable,
+      return_window_days: form.return_window_days ? parseInt(form.return_window_days) : 7,
       sizes: form.sizes,
       stock: form.stock ? parseInt(form.stock) : null,
     };
@@ -211,6 +258,8 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       cod_fee_pkr: p.cod_fee_pkr !== null && p.cod_fee_pkr !== undefined ? String(p.cod_fee_pkr) : "",
       bundle_2_discount_pct: p.bundle_2_discount_pct !== null && p.bundle_2_discount_pct !== undefined ? String(p.bundle_2_discount_pct) : "",
       bundle_3_discount_pct: p.bundle_3_discount_pct !== null && p.bundle_3_discount_pct !== undefined ? String(p.bundle_3_discount_pct) : "",
+      returnable: p.returnable !== false,
+      return_window_days: p.return_window_days !== null && p.return_window_days !== undefined ? String(p.return_window_days) : "7",
       sizes: p.sizes || [], stock: p.stock ? String(p.stock) : "",
     });
     setDialogOpen(true);
@@ -474,6 +523,13 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
         </div>
       )}
 
+      {/* Dead listings warning — products Markaz no longer has */}
+      {deadListings.length > 0 && (
+        <p className="text-xs text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2">
+          {deadListings.length} visible product(s) {deadListings.length === 1 ? "is" : "are"} out of stock or gone on Markaz and can still take orders: {deadListings.map((p) => p.name).join(", ")}. Re-check them on Markaz and hide the dead ones.
+        </p>
+      )}
+
       {/* Product list */}
       {viewMode === "list" ? (
         <div className="glass-card divide-y divide-border/50 overflow-hidden">
@@ -485,7 +541,8 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
             <div className="flex-1">Product</div>
             <div className="w-28 hidden md:block">Category</div>
             <div className="w-24 hidden md:block">Price</div>
-            <div className="w-20">Actions</div>
+            <div className="w-32 hidden lg:block">Markaz stock</div>
+            <div className="w-28">Actions</div>
           </div>
           {filtered.length === 0 && (
             <div className="p-12 text-center text-muted-foreground text-sm">
@@ -517,7 +574,25 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
               </div>
               <div className="w-28 hidden md:block"><Badge variant="outline" className="text-[10px] font-normal">{p.category}</Badge></div>
               <div className="w-24 hidden md:block text-sm text-foreground">{formatPKR(p.price)}</div>
+              <div className="w-32 hidden lg:block">
+                <span className={`text-[10px] px-2 py-1 rounded-full font-medium ${p.markaz_stock_status === "in_stock" ? "bg-green-400/10 text-green-400" : p.markaz_stock_status === "low" ? "bg-amber-400/10 text-amber-400" : p.markaz_stock_status === "out_of_stock" || p.markaz_stock_status === "unavailable" ? "bg-red-400/10 text-red-400" : "bg-muted text-muted-foreground"}`}>
+                  {stockLabel(p.markaz_stock_status)}
+                </span>
+                <p className="text-[9px] text-muted-foreground mt-0.5">
+                  {p.markaz_stock_checked_at ? `Checked ${new Date(p.markaz_stock_checked_at).toLocaleDateString()}` : "Never checked"}
+                  {p.markaz_stock_qty !== null && p.markaz_stock_qty !== undefined ? ` · ${p.markaz_stock_qty} left` : ""}
+                </p>
+              </div>
               <div className="w-28 flex items-center gap-0.5">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => openRecheck(p)}
+                  className="h-7 w-7"
+                  title="Re-check on Markaz — record what the listing shows right now"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </Button>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -772,6 +847,46 @@ bundle_3_discount_pct — Buy 3 % off (blank = store default 10%)`}
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Markaz stock re-check (manual — open the Markaz listing first) */}
+      <Dialog open={recheckProduct !== null} onOpenChange={() => setRecheckProduct(null)}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Re-check on Markaz</DialogTitle>
+            <DialogDescription>
+              {recheckProduct?.name} — open its Markaz listing and record exactly what it shows right now. No automated check exists; this is the admin's own verification.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div>
+              <label className="text-xs font-medium text-foreground mb-1.5 block">What does Markaz show?</label>
+              <Select value={recheckForm.status} onValueChange={(v) => setRecheckForm({ ...recheckForm, status: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="in_stock">In stock</SelectItem>
+                  <SelectItem value="low">Low stock</SelectItem>
+                  <SelectItem value="out_of_stock">Out of stock</SelectItem>
+                  <SelectItem value="unavailable">Listing gone / unavailable</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-medium text-foreground mb-1.5 block">Stock quantity on Markaz (if shown)</label>
+              <Input type="number" placeholder="e.g. 92" value={recheckForm.qty} onChange={(e) => setRecheckForm({ ...recheckForm, qty: e.target.value })} />
+            </div>
+            {(recheckForm.status === "out_of_stock" || recheckForm.status === "unavailable") && (
+              <div className="flex items-center gap-2">
+                <Checkbox checked={recheckForm.hideIfDead} onCheckedChange={(v) => setRecheckForm({ ...recheckForm, hideIfDead: v === true })} />
+                <label className="text-xs text-foreground">Hide from the store so it can't take orders</label>
+              </div>
+            )}
+            {recheckProduct?.markaz_url && (
+              <a href={recheckProduct.markaz_url} target="_blank" rel="noreferrer" className="text-xs text-teal-400 hover:underline block">Open the Markaz listing →</a>
+            )}
+            <Button onClick={saveRecheck} className="w-full">Save check</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
@@ -935,17 +1050,23 @@ const MediaUploadForm = ({
           const margin = marginPct(probe);
           const b2Safe = bundleIsMarginSafe(probe, 2);
           const b3Safe = bundleIsMarginSafe(probe, 3);
+          const m2 = bundleMarginPct(probe, 2);
+          const m3 = bundleMarginPct(probe, 3);
+          const violations = marginGuardViolations(probe);
           return (
             <div className="text-xs space-y-1 rounded-md bg-background/60 border border-border/50 p-2.5">
               <div className="flex justify-between"><span className="text-muted-foreground">Selling price</span><span className="font-medium">{form.price ? formatPKR(parsePriceToNumber(form.price)) : "—"}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Markaz cost</span><span className="font-medium">{cost !== null ? formatPKR(cost) : "Not entered"}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Delivery + COD (built in)</span><span className="font-medium">{formatPKR((form.delivery_fee_pkr ? parseInt(form.delivery_fee_pkr) : 165) + (form.cod_fee_pkr ? parseInt(form.cod_fee_pkr) : 50))}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Profit / margin</span><span className="font-semibold">{profit === null ? "Unknown — enter the Markaz cost" : `${formatPKR(profit)} (${margin}%)`}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Buy 2 unit price</span><span>{form.price ? formatPKR(bundleUnitPrice(probe, 2)) : "—"}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Buy 3 unit price</span><span>{form.price ? formatPKR(bundleUnitPrice(probe, 3)) : "—"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Profit / margin (Buy 1)</span><span className={`font-semibold ${margin !== null && margin < MIN_MARGIN_PCT ? "text-destructive" : ""}`}>{profit === null ? "Unknown — enter the Markaz cost" : `${formatPKR(profit)} (${margin}%)`}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Buy 2 unit price / margin</span><span className={m2 !== null && m2 < MIN_MARGIN_PCT ? "text-destructive font-medium" : ""}>{form.price ? `${formatPKR(bundleUnitPrice(probe, 2))}${m2 !== null ? ` (${m2}%)` : ""}` : "—"}</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Buy 3 unit price / margin</span><span className={m3 !== null && m3 < MIN_MARGIN_PCT ? "text-destructive font-medium" : ""}>{form.price ? `${formatPKR(bundleUnitPrice(probe, 3))}${m3 !== null ? ` (${m3}%)` : ""}` : "—"}</span></div>
               {cost !== null && profit !== null && profit <= 0 && (
                 <p className="text-destructive font-medium">Selling price is at or below Markaz cost — saving will be blocked.</p>
               )}
+              {violations.map((v) => (
+                <p key={v} className="text-destructive font-medium">Margin guard: {v}</p>
+              ))}
               {cost !== null && form.bundle_2_discount_pct && !b2Safe && (
                 <p className="text-destructive font-medium">Buy 2 bundle loses money at this discount — saving will be blocked.</p>
               )}
@@ -958,6 +1079,9 @@ const MediaUploadForm = ({
               {cost !== null && !form.bundle_3_discount_pct && !b3Safe && (
                 <p className="text-amber-400">Warning: the default Buy 3 discount (10%) would sell at/below cost for this product.</p>
               )}
+              {cost === null && (
+                <p className="text-muted-foreground">Enter the Markaz cost to see live profit and the 15% margin guard.</p>
+              )}
             </div>
           );
         })()}
@@ -966,6 +1090,17 @@ const MediaUploadForm = ({
           <Input placeholder="https://www.markaz.app/shop/product/..." value={form.markaz_url} onChange={(e) => setForm({ ...form, markaz_url: e.target.value })} />
         </div>
         <p className="text-[11px] text-muted-foreground">The serial is what identifies the product when placing the matching Markaz order; the URL is the reference link.</p>
+        <div className="grid grid-cols-2 gap-3 pt-1 border-t border-border/40">
+          <div className="flex items-center gap-2 pt-4">
+            <Checkbox checked={form.returnable} onCheckedChange={(v) => setForm({ ...form, returnable: v === true })} />
+            <label className="text-xs text-foreground">Returnable (as the Markaz listing promises)</label>
+          </div>
+          <div>
+            <label className="text-xs text-muted-foreground mb-1 block">Return window (days from delivery)</label>
+            <Input type="number" placeholder="7" value={form.return_window_days} onChange={(e) => setForm({ ...form, return_window_days: e.target.value })} />
+          </div>
+        </div>
+        <p className="text-[11px] text-muted-foreground">Our site must promise exactly what the Markaz listing promises — 7 days on all live products. If a listing is non-returnable, uncheck this or do not list the product.</p>
       </div>
 
       {/* Stock */}

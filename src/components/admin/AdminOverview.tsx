@@ -1,11 +1,16 @@
 import { useState, useEffect, useMemo } from "react";
-import { Package, Tag, TrendingUp, DollarSign, ShoppingCart, Users, BarChart3, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Package, Tag, TrendingUp, DollarSign, ShoppingCart, Users, BarChart3, ArrowUpRight, ArrowDownRight, Clock, CheckCircle, Truck, Wallet, RotateCcw, AlertTriangle } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Area, AreaChart } from "recharts";
 import { formatPKR, parsePriceToNumber, builtInFeesPkr, type Product } from "@/lib/productStore";
 import { supabase } from "@/integrations/supabase/client";
+import { hoursSince, isDeadListing } from "@/lib/adminWorkflow";
 
 interface AdminOverviewProps {
   products: Product[];
+  /** Jump to the Orders section with a status pre-selected. */
+  onGoToOrders?: (status: string) => void;
+  onGoToReturns?: () => void;
+  onGoToProducts?: () => void;
 }
 
 interface Order {
@@ -32,12 +37,16 @@ const CHART_COLORS = [
   "hsl(170, 50%, 45%)", "hsl(320, 50%, 55%)",
 ];
 
-const AdminOverview = ({ products }: AdminOverviewProps) => {
+const AdminOverview = ({ products, onGoToOrders, onGoToReturns, onGoToProducts }: AdminOverviewProps) => {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [openReturns, setOpenReturns] = useState(0);
 
   useEffect(() => {
     supabase.from("orders").select("*").order("created_at", { ascending: false }).then(({ data }) => {
       if (data) setOrders(data as Order[]);
+    });
+    (supabase as any).from("order_returns").select("id,outcome").then(({ data }: any) => {
+      if (Array.isArray(data)) setOpenReturns(data.filter((r: any) => !r.outcome || r.outcome === "pending").length);
     });
   }, []);
 
@@ -141,6 +150,31 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
     return [...m.values()].sort((a, b) => b.count - a.count).slice(0, 5);
   }, [orders]);
 
+  // Today's queues — the work surface, not just charts. One click jumps to
+  // the queue. Unconfirmed orders are the most urgent: a refused COD parcel
+  // costs us the return delivery, so nothing goes to Markaz unconfirmed.
+  const queues = useMemo(() => {
+    const unconfirmed = orders.filter(o => o.status === "pending");
+    const unconfirmedOld = unconfirmed.filter(o => hoursSince(o.created_at) >= 4).length;
+    const awaitingMarkaz = orders.filter(o => o.status === "confirmed");
+    const inTransit = orders.filter(o => o.status === "markaz_placed" || o.status === "shipped");
+    const inTransitOld = inTransit.filter(o => hoursSince(o.created_at) >= 5 * 24).length;
+    const payoutsDue = orders.filter(o => o.status === "delivered" && (o.payout_status ?? "pending") === "pending");
+    const stockProblems = products.filter(p =>
+      isDeadListing(p.markaz_stock_status, p.stock) ||
+      p.markaz_stock_status === "low" ||
+      (p.stock !== null && p.stock !== undefined && p.stock <= 5 && p.category !== "Digital Gifts")
+    );
+    return [
+      { id: "unconfirmed", label: "Unconfirmed orders", count: unconfirmed.length, sub: unconfirmedOld > 0 ? `${unconfirmedOld} waiting 4h+ — send a reminder` : "Confirm on WhatsApp before Markaz", icon: Clock, color: "text-orange-400", bg: "bg-orange-400/10", urgent: unconfirmedOld > 0, onClick: () => onGoToOrders?.("pending") },
+      { id: "awaiting", label: "Awaiting Markaz", count: awaitingMarkaz.length, sub: "Confirmed — place the matching Markaz order", icon: CheckCircle, color: "text-blue-400", bg: "bg-blue-400/10", urgent: false, onClick: () => onGoToOrders?.("confirmed") },
+      { id: "transit", label: "In transit", count: inTransit.length, sub: inTransitOld > 0 ? `${inTransitOld} in transit 5 days+ — check Markaz` : "Markaz placed / shipped", icon: Truck, color: "text-purple-400", bg: "bg-purple-400/10", urgent: inTransitOld > 0, onClick: () => onGoToOrders?.("shipped") },
+      { id: "payouts", label: "Payouts due", count: payoutsDue.length, sub: "Delivered, COD collected, profit not yet received", icon: Wallet, color: "text-teal-400", bg: "bg-teal-400/10", urgent: false, onClick: () => onGoToOrders?.("delivered") },
+      { id: "stock", label: "Stock problems", count: stockProblems.length, sub: "Low / out of stock / listing gone on Markaz", icon: AlertTriangle, color: "text-red-400", bg: "bg-red-400/10", urgent: stockProblems.some(p => isDeadListing(p.markaz_stock_status, p.stock)), onClick: () => onGoToProducts?.() },
+      { id: "returns", label: "Open returns", count: openReturns, sub: "7-day window from delivery — log every message", icon: RotateCcw, color: "text-amber-400", bg: "bg-amber-400/10", urgent: false, onClick: () => onGoToReturns?.() },
+    ];
+  }, [orders, products, openReturns, onGoToOrders, onGoToReturns, onGoToProducts]);
+
   // Money cards are teal (store primary). GMV is customer-paid cash — it is
   // NOT our revenue: Markaz keeps its base cost + delivery + COD out of the COD collection.
   const stats = [
@@ -157,7 +191,27 @@ const AdminOverview = ({ products }: AdminOverviewProps) => {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-display font-semibold text-foreground">Dashboard</h2>
-        <p className="text-sm text-muted-foreground mt-1">Analytics & store overview</p>
+        <p className="text-sm text-muted-foreground mt-1">Today's queues first — then the numbers</p>
+      </div>
+
+      {/* Today's queues — one-click actions */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        {queues.map((q) => (
+          <button
+            key={q.id}
+            onClick={q.onClick}
+            className={`glass-card p-4 flex items-center gap-3 text-left transition-all duration-200 hover:ring-1 hover:ring-gold ${q.urgent ? "ring-1 ring-amber-400/60" : ""}`}
+          >
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${q.bg} ${q.color}`}>
+              <q.icon className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xl font-semibold text-foreground">{q.count}</p>
+              <p className="text-[11px] text-muted-foreground">{q.label}</p>
+              <p className={`text-[10px] ${q.urgent ? "text-amber-400" : "text-muted-foreground/70"}`}>{q.sub}</p>
+            </div>
+          </button>
+        ))}
       </div>
 
       {/* Stats Grid */}
