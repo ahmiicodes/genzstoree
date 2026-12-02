@@ -6,9 +6,12 @@
 // method only (PayPal or Crypto BTC/USDT/ETH via Binance).
 //
 // Location lock-in: the visitor's country is auto-detected from their IP
-// (free geolocation, never blocks the page — detection failure falls back to
-// US), and a manual country selector in the header overrides it (persisted in
-// localStorage). Physical products are unaffected: they stay PKR / Pakistan-only.
+// (free geolocation, never blocks the page), then from their device
+// timezone, and finally falls back to US. A manual country selector on
+// digital product pages overrides it (persisted in localStorage). The
+// selector is NOT in the header — the region is locked by detection and
+// only shown as a small icon on digital product pages. Physical products
+// are unaffected: they stay PKR / Pakistan-only.
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { formatMoney, parsePriceToNumber, type Product } from "@/lib/productStore";
@@ -199,7 +202,36 @@ async function detectCountry(): Promise<string | null> {
     const code = await attempt();
     if (code) return code;
   }
-  return null;
+  // Last resort before the US default: the device timezone. This catches
+  // visitors whose IP lookup fails or is masked (VPNs, CGNAT) — the
+  // timezone is local, instant, and never leaves the device.
+  return countryCodeFromTimezone();
+}
+
+/** Map the device timezone to a country code, or null when it says nothing
+ *  useful. Unmapped timezones return null, so the US default (USD tier)
+ *  applies — the same tier the OTHER region sees. */
+function countryCodeFromTimezone(): string | null {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!tz) return null;
+    if (tz === "Asia/Karachi") return "PK";
+    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return "IN";
+    if (tz === "Europe/London") return "GB";
+    if (tz.startsWith("America/")) return "US";
+    const gulfByTimezone: Record<string, string> = {
+      "Asia/Dubai": "AE",
+      "Asia/Abu_Dhabi": "AE",
+      "Asia/Qatar": "QA",
+      "Asia/Riyadh": "SA",
+      "Asia/Kuwait": "KW",
+      "Asia/Bahrain": "BH",
+      "Asia/Muscat": "OM",
+    };
+    return gulfByTimezone[tz] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 interface RegionContextValue {

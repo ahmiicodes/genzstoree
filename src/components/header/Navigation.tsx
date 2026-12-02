@@ -6,7 +6,6 @@ import { categories } from "@/lib/productStore";
 import { categorySlug } from "@/lib/categoryMap";
 import ShoppingBag from "./ShoppingBag";
 import UserMenu from "./UserMenu";
-import CountrySelector from "../region/CountrySelector";
 
 const Navigation = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -127,9 +126,10 @@ const Navigation = () => {
 
           </div>
 
-          {/* Right icons */}
+          {/* Right icons — no country selector here by design: the region is
+              locked by auto-detection and only shown as a small icon on
+              digital product pages, so the header stays clean. */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <CountrySelector />
             <button className="p-2 text-foreground/60 hover:text-primary transition-colors duration-300" aria-label="Search" onClick={() => setIsSearchOpen(!isSearchOpen)}>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -195,10 +195,6 @@ const Navigation = () => {
         {isMobileMenuOpen && (
           <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 z-50 animate-fade-in">
             <div className="px-6 py-6">
-              <div className="mb-4">
-                <p className="text-xs text-muted-foreground mb-2 font-medium">Country &amp; currency — digital gift prices follow your country</p>
-                <CountrySelector />
-              </div>
               <Link to="/" className="block text-sm font-medium text-foreground py-2.5" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
               <p className="text-xs text-muted-foreground mb-2 mt-4 font-medium">Categories</p>
               <div className="space-y-1">

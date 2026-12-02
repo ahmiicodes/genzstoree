@@ -8,6 +8,7 @@ import { priceDisplayFor, useRegion } from "@/lib/region";
 import { ArrowLeft, Sparkles, Zap, Heart, Smartphone, Music, Play, Flame, Check, ExternalLink, MessageCircle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrderOptionDialog from "@/components/digital-gift/OrderOptionDialog";
+import CountrySelector from "@/components/region/CountrySelector";
 
 const getYouTubeId = (url: string): string | null => {
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([^&?#]+)/);
@@ -334,7 +335,17 @@ const DigitalGiftDetail = () => {
                     </div>
                   )}
                   {!isFree && (
-                    <p className="text-xs text-muted-foreground mt-2">Price shown for your country. Pay in your local currency on WhatsApp — PayPal or Crypto (BTC, USDT, ETH via Binance) worldwide, plus bank transfer, mobile wallets, UPI or Taptap Send where available.</p>
+                    <>
+                      {/* Region indicator — the ONLY place the visitor's region
+                          is shown on the site: a small Globe icon + region
+                          code that opens the country picker when tapped.
+                          Prices stay locked to auto-detection otherwise. */}
+                      <div className="mt-2 flex items-center gap-1.5">
+                        <span className="text-[11px] text-muted-foreground">Prices shown for</span>
+                        <CountrySelector compact />
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">Pay in your local currency on WhatsApp — PayPal or Crypto (BTC, USDT, ETH via Binance) worldwide, plus bank transfer, mobile wallets, UPI or Taptap Send where available.</p>
+                    </>
                   )}
                 </div>
 
