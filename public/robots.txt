@@ -1,46 +1,20 @@
 # Gen Z Storee — Pakistan Online Store
+# One group for every crawler: Google, Bing and the AI search/answer
+# engines (OAI-SearchBot / ChatGPT-User, Claude-SearchBot, PerplexityBot,
+# Applebot) are all welcome on public pages. Search citability is governed
+# by the search bots; training crawlers (GPTBot, ClaudeBot,
+# Google-Extended) are separate — allowing them here is a training-use
+# choice, not a search choice. All of them share the same rules below.
+#
+# NOTE on grouping: robots.txt rules belong to the most recent User-agent
+# group. An earlier version of this file listed the Disallow rules after a
+# "User-agent: Applebot" line, so they applied to Applebot ONLY and
+# Googlebot/Bingbot/AI bots were never blocked from /admin, /checkout,
+# /order or query-string URLs. Keep ALL rules in this single group.
 User-agent: *
 Allow: /
 
-# AI search and answer engines are welcome on public pages.
-# Search citability is governed by OAI-SearchBot (ChatGPT Search),
-# Claude-SearchBot (Claude search) and PerplexityBot (Perplexity).
-# Training crawlers (GPTBot, ClaudeBot, Google-Extended) are separate:
-# allowing them here is a training-use choice, not a search choice.
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# Private / non-indexable routes
+# Private / non-indexable routes (these pages also carry noindex meta)
 Disallow: /admin
 Disallow: /admin/
 Disallow: /account

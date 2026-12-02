@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: "How long does delivery take?",
-    answer: "Delivery takes 3-5 days across Pakistan. Major cities like Karachi, Lahore, and Islamabad usually receive orders within 2-3 days, while remote areas may take 5-7 days.",
+    answer: "Delivery takes 3-5 days across Pakistan. The price you see is the full price, including delivery and Cash on Delivery charges.",
   },
   {
     question: "What is your return policy?",
@@ -61,6 +61,7 @@ const FAQ = () => {
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
+          "@id": "https://www.genzstoree.site/faq#faq",
           "mainEntity": faqs.map(faq => ({
             "@type": "Question",
             "name": faq.question,

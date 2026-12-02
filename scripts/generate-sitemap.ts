@@ -42,35 +42,13 @@ interface SitemapEntry {
 
 const today = new Date().toISOString().slice(0, 10);
 
-// Static routes: every category page that exists in src/pages/Category.tsx
-// (both the store's own slugs and the catalogue slugs in productStore).
+// Static routes (non-category pages). Category pages are added dynamically
+// below from the live product data — only slugs that actually have products
+// are listed. Listing the ~18 empty category pages was telling Google to
+// crawl thin pages (several already showed as soft 404 / crawled-not-indexed
+// in Search Console), so they stay out of the sitemap until products exist.
 const staticEntries: SitemapEntry[] = [
   { path: "/" },
-  { path: "/category/shop" },
-  { path: "/category/trending-now" },
-  { path: "/category/trending-collection" },
-  { path: "/category/fashion-apparel" },
-  { path: "/category/womens-unstitched" },
-  { path: "/category/womens-stitched" },
-  { path: "/category/mens-clothing" },
-  { path: "/category/perfumes" },
-  { path: "/category/jewellery" },
-  { path: "/category/jewellery-watches" },
-  { path: "/category/electronics" },
-  { path: "/category/tech-gadgets" },
-  { path: "/category/beauty-skincare" },
-  { path: "/category/beauty-health" },
-  { path: "/category/mobile-accessories" },
-  { path: "/category/home-kitchen" },
-  { path: "/category/home-gifts" },
-  { path: "/category/bags-accessories" },
-  { path: "/category/bags-clutches" },
-  { path: "/category/kids-baby" },
-  { path: "/category/fitness-outdoors" },
-  { path: "/category/health-wellness" },
-  { path: "/category/toys-games" },
-  { path: "/category/pet-food-supplies" },
-  { path: "/category/digital-gifts" },
   { path: "/blog" },
   { path: "/faq" },
   { path: "/about/our-story" },
@@ -80,6 +58,26 @@ const staticEntries: SitemapEntry[] = [
   { path: "/privacy-policy" },
   { path: "/terms-of-service" },
 ];
+
+// Same slug rules as src/lib/categoryMap.ts categorySlug().
+// Paired slugs share both categories on purpose (see categoryMap.ts): the
+// shop has no products filed directly under "Electronics" (gadgets are
+// "Tech Gadgets") and none under "Bags & Clutches" (the tote is
+// "Bags & Accessories"), so those pages show the sibling category instead
+// of an empty page — and both slugs belong in the sitemap.
+const slugify = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/'/g, "")
+    .replace(/&/g, "-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+const pairedSlugs: Record<string, string[]> = {
+  "tech-gadgets": ["electronics"],
+  "electronics": ["tech-gadgets"],
+  "bags-accessories": ["bags-clutches"],
+  "bags-clutches": ["bags-accessories"],
+};
 
 async function fetchRows<T>(path: string): Promise<T[]> {
   if (!SUPABASE_ANON_KEY) {
@@ -137,8 +135,8 @@ async function main() {
   // Product URLs use the SEO slug (/product/<slug>). UUID is only a fallback
   // for products whose slug is missing (pre-migration rows) — those are
   // counted and logged so the owner can backfill slugs.
-  const products = await fetchRows<{ id: string; slug: string | null; name: string | null; updated_at: string }>(
-    "products?select=id,slug,name,updated_at&is_hidden=eq.false&order=updated_at.desc",
+  const products = await fetchRows<{ id: string; slug: string | null; name: string | null; category: string | null; updated_at: string }>(
+    "products?select=id,slug,name,category,updated_at&is_hidden=eq.false&order=updated_at.desc",
   );
   const posts = await fetchRows<{ slug: string; updated_at: string }>(
     "blog_posts?select=slug,updated_at&published=eq.true&order=updated_at.desc",
@@ -158,10 +156,30 @@ async function main() {
     lastmod: (p.updated_at || today).slice(0, 10),
   }));
 
-  const entries = [...staticEntries, ...productEntries, ...blogEntries];
+  // Category pages: only slugs with at least one visible product, plus
+  // /category/shop (all products). lastmod for a category is the newest
+  // updated_at of the products it shows — a real content-change date.
+  const categoryLastmod = new Map<string, string>();
+  for (const p of products) {
+    if (!p.category) continue;
+    const updated = (p.updated_at || today).slice(0, 10);
+    const slugs = [slugify(p.category), ...(pairedSlugs[slugify(p.category)] || [])];
+    for (const s of slugs) {
+      const prev = categoryLastmod.get(s);
+      if (!prev || updated > prev) categoryLastmod.set(s, updated);
+    }
+  }
+  const categoryEntries: SitemapEntry[] = [
+    { path: "/category/shop" },
+    ...[...categoryLastmod.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([slug, lastmod]) => ({ path: `/category/${slug}`, lastmod })),
+  ];
+
+  const entries = [...staticEntries, ...categoryEntries, ...productEntries, ...blogEntries];
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
   console.log(
-    `sitemap.xml written: ${entries.length} entries (${staticEntries.length} static, ${productEntries.length} products, ${blogEntries.length} blog posts)`,
+    `sitemap.xml written: ${entries.length} entries (${staticEntries.length} static, ${categoryEntries.length} categories, ${productEntries.length} products, ${blogEntries.length} blog posts)`,
   );
 }
 

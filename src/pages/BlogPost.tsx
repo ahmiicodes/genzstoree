@@ -56,9 +56,12 @@ const BlogPost = () => {
         {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
+          "@id": `https://www.genzstoree.site/blog/${post.slug}#article`,
           "headline": post.title,
           "description": post.meta_description || post.excerpt,
-          ...(post.cover_image ? { "image": post.cover_image } : {}),
+          // 8 of 9 posts have no cover image; fall back to the brand OG
+          // image so BlogPosting always carries a valid image.
+          "image": post.cover_image || "https://www.genzstoree.site/og-image.png",
           "datePublished": post.created_at,
           "dateModified": post.updated_at,
           "inLanguage": "en",

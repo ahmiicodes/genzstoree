@@ -119,6 +119,7 @@ const DigitalGiftDetail = () => {
     {
       "@context": "https://schema.org",
       "@type": "Product",
+      "@id": `https://www.genzstoree.site/product/${product.slug || productId}#product`,
       "name": product.name,
       "description": (product.description || `${product.name} — custom digital gift website, personalised and delivered as a live link.`).slice(0, 300),
       "image": thumbnailImage || undefined,
@@ -142,6 +143,18 @@ const DigitalGiftDetail = () => {
         { "@type": "ListItem", "position": 2, "name": "Digital Gifts", "item": "https://www.genzstoree.site/category/digital-gifts" },
         { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site/product/${product.slug || product.id}` }
       ]
+    },
+    {
+      // The FAQs shown on this page, as FAQPage schema — the price answer
+      // always uses the visitor's own regional price, matching the page.
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `https://www.genzstoree.site/product/${product.slug || productId}#faq`,
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a },
+      })),
     }
   ];
   return (

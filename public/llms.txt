@@ -1,51 +1,43 @@
 # Gen Z Storee
 
-> Gen Z Storee is a Pakistan online store for trending fashion, electronics, beauty, perfumes, jewellery, and custom digital gift websites. Prices in Pakistani Rupees (PKR / Rs.). Payment is Cash on Delivery (COD) only — no cards, no bank transfer, no online payment. Delivery in 3–5 days across Pakistan, with 7-day returns.
+> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion and bags, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 7 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
 
 ## Key facts
 
 - Physical products: delivered within Pakistan only. No international delivery.
 - Prices: Pakistani Rupees (PKR / Rs.).
 - Payment: Cash on Delivery (COD) only. Pay in cash when your order arrives.
-- Delivery: 3–5 days across Pakistan (2–3 days in major cities, 5–7 days in remote areas). Delivery across Pakistan in 3–5 days. The price you see is the full price, including delivery. Cash on Delivery only, pay in cash on arrival.
+- Delivery: 3–5 days across Pakistan. The price you see is the full price, including delivery.
 - Bundles: Buy 2 of the same item and save 5%, buy 3 and save 10% on eligible products.
 - Returns: 7-day return / exchange policy.
-- Support: WhatsApp 0326 3820112 (support only — orders are placed on the website) and email Supportgenz@gmail.com.
+- Support: WhatsApp 0326 3820112 (support only — orders are placed on the website) and email Supportgenz@gmail.com. Hours: Mon–Sat, 10AM–8PM PKT.
 - Full catalogue and policies in plain text: /llms-full.txt
+
+## Physical products (Pakistan only, COD)
+
+- [7-in-1 Smart Watch Bluetooth 5.3 Multicolor](/product/7-in-1-smart-watch-bluetooth-5-3): Rs 2,600.
+- [P9 Wireless Bluetooth Headphones](/product/p9-wireless-bluetooth-headphones): Rs 1,800.
+- [M10 Wireless Earbuds](/product/m10-wireless-earbuds): Rs 1,800.
+- [K8 Type-C Wireless Microphone](/product/k8-type-c-wireless-microphone): Rs 2,000.
+- [Mustard Dhanak 3-Piece Unstitched Suit for Women](/product/mustard-dhanak-3-piece-unstitched-suit): Rs 3,500.
+- [Men's Winter Wool Pashmina Shawl - 2.5 Yards](/product/mens-winter-wool-pashmina-shawl): Rs 2,200.
+- [Blue Rexine Tote Bag for Women Daily Use](/product/rexine-tote-bag-for-women-daily-use): Rs 2,500.
 
 ## Digital gifts (global, separate from physical products)
 
 - Custom birthday, anniversary, proposal and love websites, personalised with name, photos, letter and song.
-- Sold worldwide, ordered via WhatsApp on 0326 3820112. Regional pricing, for example Birthday from $12 / £10 / ₹249. Payment by PayPal, crypto, bank, mobile or UPI via WhatsApp screenshot.
+- Sold worldwide, ordered via WhatsApp on 0326 3820112. Regional pricing: from Rs 399 in Pakistan, $6.52 in the USA, £5 in the UK, ₹59 in India, $3 in the Gulf. Birthday templates from Rs 499 / $6.52 / £5 / ₹120. Three templates are free.
+- Payment by PayPal, crypto, bank, mobile or UPI via WhatsApp screenshot. Delivered as a live link, ready in a few hours.
 - Digital gifts are never shipped and never go through Cash on Delivery checkout.
 
 ## Pages
 
-- [Home](/): Featured drops, trending products, and new arrivals.
+- [Home](/): Featured products and best sellers.
 - [Shop](/category/shop): All products across every category.
-- [Trending Now](/category/trending-now): Most popular products this week.
-- [Trending Collection](/category/trending-collection): Latest trending fashion and styles.
-- [Fashion & Apparel](/category/fashion-apparel): Women's and men's clothing.
-- [Women's Unstitched](/category/womens-unstitched): Unstitched suits and lawn collection.
-- [Women's Stitched](/category/womens-stitched): Stitched dresses and ready to wear.
-- [Men's Clothing](/category/mens-clothing): T-shirts, hoodies, shalwar kameez and kurtas.
-- [Perfumes](/category/perfumes): Branded and long lasting fragrances.
-- [Jewellery](/category/jewellery): Earrings, necklaces, rings and more.
-- [Jewellery & Watches](/category/jewellery-watches): Fashion jewellery and watches.
-- [Electronics](/category/electronics): Smartwatches, earbuds, headphones and power banks.
-- [Tech Gadgets](/category/tech-gadgets): Smart devices and gear.
-- [Beauty & Skincare](/category/beauty-skincare): Skincare, makeup, and fragrance.
-- [Beauty & Health](/category/beauty-health): Beauty, skincare, makeup and health products.
-- [Mobile Accessories](/category/mobile-accessories): Cases, chargers, cables and power banks.
-- [Home & Kitchen](/category/home-kitchen): Decor and kitchen essentials.
-- [Home & Gifts](/category/home-gifts): Home decor, kitchen gadgets and gift items.
-- [Bags & Accessories](/category/bags-accessories): Bags, wallets, and accessories.
-- [Bags & Clutches](/category/bags-clutches): Handbags, clutches and tote bags.
-- [Kids & Baby](/category/kids-baby): Kids clothing, baby products and toys.
-- [Fitness & Outdoors](/category/fitness-outdoors): Workout and outdoor gear.
-- [Health & Wellness](/category/health-wellness): Supplements and self-care.
-- [Toys & Games](/category/toys-games): Toys, games, and collectibles.
-- [Pet Food & Supplies](/category/pet-food-supplies): Food, toys, and care.
+- [Tech Gadgets](/category/tech-gadgets): Smartwatches, earbuds, headphones and microphones.
+- [Electronics](/category/electronics): Smartwatches, earbuds and headphones.
+- [Fashion & Apparel](/category/fashion-apparel): Dhanak suits and pashmina shawls.
+- [Bags & Accessories](/category/bags-accessories): Tote bags for daily use.
 - [Digital Gifts](/category/digital-gifts): Custom birthday, love, and surprise websites.
 - [Blog](/blog): Style guides, gift ideas, and product spotlights.
 - [FAQ](/faq): Cash on Delivery, delivery, returns, and order tracking in Pakistan.
@@ -61,3 +53,4 @@
 
 - [Privacy Policy](/privacy-policy)
 - [Terms of Service](/terms-of-service)
+- [Sitemap](/sitemap.xml)

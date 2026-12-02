@@ -121,7 +121,11 @@ const ProductDetail = () => {
     "@type": "Offer",
     "price": salePrice,
     "priceCurrency": "PKR",
-    "availability": "https://schema.org/InStock",
+    // Availability follows real stock, not a hardcoded InStock: a sold-out
+    // product must not tell Google (or an AI answer engine) it is buyable.
+    "availability": product && product.stock !== null && product.stock <= 0
+      ? "https://schema.org/OutOfStock"
+      : "https://schema.org/InStock",
     "priceValidUntil": new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0],
     "seller": { "@type": "Organization", "name": "Gen Z Storee" },
     "areaServed": { "@type": "Country", "name": "Pakistan" },
@@ -150,6 +154,7 @@ const ProductDetail = () => {
     {
       "@context": "https://schema.org",
       "@type": "Product",
+      "@id": `https://www.genzstoree.site${canonicalPath}#product`,
       "name": product.name,
       "description": product.description || `Buy ${product.name} in Pakistan at Gen Z Storee. Cash on Delivery, delivery in 3–5 days across Pakistan.`,
       "image": allImages.length > 0 ? allImages : product.image,

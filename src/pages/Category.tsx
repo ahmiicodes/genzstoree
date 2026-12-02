@@ -40,8 +40,8 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
   },
   "fashion-apparel": {
     title: "Fashion & Apparel — Women & Men | Gen Z Storee",
-    description: "Shop fashion and apparel: Dhanak suits, hoodies, pashmina shawls and everyday wear. Cash on Delivery in Pakistan.",
-    keywords: "fashion apparel Pakistan, Dhanak suits, hoodies, shawls, women fashion, men fashion, Gen Z Storee fashion"
+    description: "Shop fashion and apparel: Dhanak suits, pashmina shawls and everyday wear. Cash on Delivery in Pakistan.",
+    keywords: "fashion apparel Pakistan, Dhanak suits, shawls, women fashion, men fashion, Gen Z Storee fashion"
   },
   "perfumes": {
     title: "Buy Perfumes — Branded & Long Lasting | Gen Z Storee",
@@ -60,13 +60,13 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
   },
   "electronics": {
     title: "Electronics — Earbuds, Smartwatches | Gen Z Storee",
-    description: "Buy electronics and gadgets: wireless earbuds, smartwatches, headphones and power banks. Cash on Delivery in Pakistan.",
-    keywords: "electronics, buy gadgets online, earbuds, smartwatch, headphones, power bank, speakers, wireless earphones, Gen Z Storee electronics, Bluetooth devices"
+    description: "Buy electronics and gadgets: wireless earbuds, smartwatches and headphones. Cash on Delivery in Pakistan.",
+    keywords: "electronics, buy gadgets online, earbuds, smartwatch, headphones, speakers, wireless earphones, Gen Z Storee electronics, Bluetooth devices"
   },
   "tech-gadgets": {
     title: "Tech Gadgets — Smartwatches & Audio | Gen Z Storee",
-    description: "Shop tech gadgets: smartwatches, earbuds, headphones and power banks. Cash on Delivery across Pakistan.",
-    keywords: "tech gadgets Pakistan, smartwatch, earbuds, headphones, power bank, Gen Z Storee gadgets"
+    description: "Shop tech gadgets: smartwatches, earbuds, headphones and wireless microphones. Cash on Delivery across Pakistan.",
+    keywords: "tech gadgets Pakistan, smartwatch, earbuds, headphones, wireless microphone, Gen Z Storee gadgets"
   },
   "beauty-health": {
     title: "Beauty & Skincare Products | Gen Z Storee",
@@ -95,13 +95,13 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
   },
   "bags-clutches": {
     title: "Bags & Clutches — Handbags & Purses | Gen Z Storee",
-    description: "Buy trendy bags, clutches, handbags and structured tote bags. Latest designs. Cash on Delivery in Pakistan.",
-    keywords: "bags, clutches, handbags online, buy bags, purses, women bags, Gen Z Storee bags, backpacks, crossbody bags, tote bags online"
+    description: "Buy everyday bags and structured tote bags. Latest designs. Cash on Delivery in Pakistan.",
+    keywords: "bags, buy bags, women bags, Gen Z Storee bags, tote bags online"
   },
   "bags-accessories": {
     title: "Bags & Accessories | Gen Z Storee",
-    description: "Shop bags and accessories: tote bags, wallets, sunglasses and more. Cash on Delivery across Pakistan.",
-    keywords: "bags accessories Pakistan, tote bag, wallets, sunglasses, Gen Z Storee bags"
+    description: "Shop bags and accessories: everyday tote bags for daily use. Cash on Delivery across Pakistan.",
+    keywords: "bags accessories Pakistan, tote bag, Gen Z Storee bags"
   },
   "kids-baby": {
     title: "Kids & Baby Products — Clothing & Toys | Gen Z Storee",
@@ -130,12 +130,12 @@ const categoryMeta: Record<string, { title: string; description: string; keyword
   },
   "digital-gifts": {
     title: "Digital Gift Websites — Birthday & Love | Gen Z Storee",
-    description: "Order custom digital gift websites for birthdays, anniversaries and proposals. Personalised, delivered in 24-48 hours.",
+    description: "Order custom digital gift websites for birthdays, anniversaries and proposals. Personalised, delivered as a live link in a few hours.",
     keywords: "digital gift website, custom birthday website, personalized love website, anniversary website template, surprise website, proposal website, Gen Z Storee digital gifts, custom website template, digital gifts online, birthday surprise website"
   },
   "shop": {
     title: "All Products — Online Shopping | Gen Z Storee",
-    description: "Browse all products at Gen Z Storee: fashion, electronics, beauty, perfumes and digital gifts. Cash on Delivery in Pakistan.",
+    description: "Browse all products at Gen Z Storee: fashion, tech gadgets and digital gifts. Cash on Delivery in Pakistan.",
     keywords: "all products, online shopping, buy products, Gen Z Storee products, shop, trending products, best deals"
   }
 };
@@ -185,6 +185,7 @@ const Category = () => {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
+      "@id": `https://www.genzstoree.site/category/${slug}#collection`,
       "name": meta.title,
       "description": meta.description,
       "url": `https://www.genzstoree.site/category/${slug}`,
