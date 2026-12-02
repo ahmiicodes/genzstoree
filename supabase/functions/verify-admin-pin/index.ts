@@ -51,19 +51,23 @@ Deno.serve(async (req) => {
       adminUser = created.user;
     }
 
-    // Generate magic link token
-    const { data: linkData, error: linkErr } =
-      await supabaseAdmin.auth.admin.generateLink({
-        type: "magiclink",
-        email: adminEmail,
-      });
+    // Rotate to a fresh one-time password for this login and return it
+    // to the PIN-verified client, which signs in with it immediately.
+    // NOTE: generateLink is NOT used here on purpose — this project's
+    // Auth schema is missing the expires_at column on
+    // auth.one_time_tokens (a GoTrue migration never ran), so magic-link
+    // generation fails server-side. Password sign-in does not touch
+    // that table, and the password is rotated on every login.
+    const oneTimePass = crypto.randomUUID() + crypto.randomUUID();
+    const { error: pwErr } = await supabaseAdmin.auth.admin.updateUserById(
+      adminUser.id,
+      { password: oneTimePass }
+    );
 
-    if (linkErr) throw linkErr;
-
-    const tokenHash = linkData.properties?.hashed_token;
+    if (pwErr) throw pwErr;
 
     return new Response(
-      JSON.stringify({ token_hash: tokenHash }),
+      JSON.stringify({ email: adminEmail, password: oneTimePass }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {

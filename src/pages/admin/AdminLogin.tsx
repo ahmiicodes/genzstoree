@@ -37,12 +37,12 @@ const AdminLogin = () => {
       if (error) throw new Error("Invalid PIN");
       if (data?.error) throw new Error(data.error);
 
-      const { error: otpError } = await supabase.auth.verifyOtp({
-        token_hash: data.token_hash,
-        type: "magiclink",
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password,
       });
 
-      if (otpError) throw otpError;
+      if (signInError) throw signInError;
 
       toast({ title: "Access granted", description: "Welcome to Admin Dashboard." });
       navigate("/admin/dashboard");
