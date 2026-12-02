@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getProducts, formatPrice, parsePriceToNumber, type Product } from "@/lib/productStore";
+import { getProducts, parsePriceToNumber, type Product } from "@/lib/productStore";
+import { priceDisplayFor, useRegion } from "@/lib/region";
 import { PRICE_RANGES, type SortOption } from "./FilterSortBar";
 
 // Product cards link to the SEO slug URL; the UUID still resolves as a fallback.
@@ -18,6 +19,7 @@ interface ProductGridProps {
 
 const ProductGrid = ({ sortBy = "featured", priceRangeId = null, onCountChange }: ProductGridProps) => {
   const { category } = useParams();
+  const { region } = useRegion();
   const [searchParams] = useSearchParams();
   const query = (searchParams.get("q") ?? "").trim().toLowerCase();
   const [products, setProducts] = useState<Product[]>([]);
@@ -87,7 +89,7 @@ const ProductGrid = ({ sortBy = "featured", priceRangeId = null, onCountChange }
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
-            {products.map((product) => (
+            {products.map((product) => { const pd = priceDisplayFor(product, region); return (
               <Link key={product.id} to={`/product/${product.slug || product.id}`} className="group block">
                 <div className="bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300">
                   <div className="aspect-square overflow-hidden relative">
@@ -97,6 +99,11 @@ const ProductGrid = ({ sortBy = "featured", priceRangeId = null, onCountChange }
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
+                    {pd.isFree && (
+                      <div className="absolute top-2 left-2 px-2 py-0.5 text-[11px] font-bold bg-green-500 text-white rounded-md">
+                        FREE
+                      </div>
+                    )}
                     {product.discount_percent && (
                       <div className="absolute top-2 left-2 px-2 py-0.5 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-md">
                         {product.discount_percent}% OFF
@@ -110,16 +117,23 @@ const ProductGrid = ({ sortBy = "featured", priceRangeId = null, onCountChange }
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-base font-bold text-primary">{formatPrice(product.price)}</span>
-                      {product.original_price && (
-                        <span className="text-xs text-muted-foreground line-through">{formatPrice(product.original_price)}</span>
+                      {pd.isFree ? (
+                        <span className="text-base font-bold text-green-500">FREE</span>
+                      ) : (
+                        <>
+                          <span className="text-base font-bold text-primary">{pd.saleText}</span>
+                          {pd.regularText && (
+                            <span className="text-xs text-muted-foreground line-through">{pd.regularText}</span>
+                          )}
+                        </>
                       )}
                     </div>
                     <h3 className="text-xs text-muted-foreground truncate">{product.name}</h3>
                   </div>
                 </div>
               </Link>
-            ))}
+            );
+            })}
           </div>
         </>
       )}

@@ -93,7 +93,9 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
 
   const handleOrderNow = () => {
     if (!product) return;
-    const orderPath = isDigital ? "/order/digital" : "/order";
+    // Digital products are ordered from their own page (DigitalGiftDetail
+    // renders the WhatsApp funnel); /order/digital no longer exists.
+    const orderPath = isDigital ? `/product/${product.slug || product.id}` : "/order";
     const params = new URLSearchParams({ product: product.id });
     if (selectedSize) params.set("size", selectedSize);
     if (selectedColor) params.set("color", selectedColor);

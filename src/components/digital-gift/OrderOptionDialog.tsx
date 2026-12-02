@@ -1,14 +1,28 @@
-import { useState } from "react";
+// Step 1 of the digital order funnel (adapted from Ahmii Codes, in the Gen Z
+// Storee theme): Your Name*, Email*, Country* (defaults to the visitor's
+// detected/selected country), Phone (optional), Coupon code. Then two paths:
+//   No Customization -> WhatsApp with a prefilled order message.
+//   With Customization -> /order/customize (Step 2 of 3), draft auto-saved.
+// Digital orders go via WhatsApp on the Gen Z Storee business number
+// 03263820112 — never Ahmii's number. Prices are the visitor's regional
+// price, exactly as listed (never recomputed).
+
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { X, Check, Sparkles, ArrowLeft, Send } from "lucide-react";
+import { X, Check, Sparkles, Copy, MessageCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { type Product, formatPrice } from "@/lib/productStore";
-import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
+import { type Product } from "@/lib/productStore";
+import {
+  COUNTRIES,
+  countryName,
+  digitalWhatsAppUrl,
+  priceDisplayFor,
+  saveDigitalOrderDraft,
+  useRegion,
+} from "@/lib/region";
 
 interface OrderOptionDialogProps {
   open: boolean;
@@ -18,55 +32,170 @@ interface OrderOptionDialogProps {
 
 const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogProps) => {
   const navigate = useNavigate();
-  const { toast } = useToast();
-  const [step, setStep] = useState<"choose" | "customize">("choose");
-  const isFree = Number(product.price.replace(/[^0-9.]/g, "")) === 0;
+  const { countryCode, region } = useRegion();
+  const price = priceDisplayFor(product, region);
 
   const [form, setForm] = useState({
-    yourName: "",
-    partnerName: "",
-    song: "",
-    letter: "",
-    colorTheme: "",
-    specialRequest: "",
-    imageCount: "1",
+    name: "",
+    email: "",
+    country: countryCode,
+    phone: "",
+    coupon: "",
   });
+  const [couponNote, setCouponNote] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [openingWhatsApp, setOpeningWhatsApp] = useState(false);
+
+  // Keep the country in step with the visitor's region while the dialog is open.
+  useEffect(() => {
+    if (open) setForm((prev) => ({ ...prev, country: countryCode }));
+  }, [open, countryCode]);
 
   const handleChange = (field: string, value: string) => {
-    setForm(prev => ({ ...prev, [field]: value }));
+    setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const goToOrderPage = () => {
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+  const canContinue = form.name.trim().length > 0 && emailOk && form.country.length > 0;
+  const country = countryName(form.country);
+
+  const orderSummary = [
+    `Product: ${product.name}`,
+    `Price: ${price.saleText} (50% OFF, regular ${price.regularText})`,
+    `Customer Name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Country: ${country}`,
+    form.phone ? `Phone: ${form.phone}` : "",
+    form.coupon ? `Coupon: ${form.coupon}` : "",
+  ].filter(Boolean).join("\n");
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(orderSummary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable — the details are visible above to copy by hand.
+    }
+  };
+
+  const handleApplyCoupon = () => {
+    setCouponNote("No active coupon codes right now — message us on WhatsApp for today's offer.");
+  };
+
+  const buildWhatsAppMessage = (customized: boolean) => {
+    const lines = [
+      `Hi! I want to order "${product.name}"${customized ? " with customization" : " with no customization (as-is from the preview)"}.`,
+      `*Customer Name:* ${form.name}`,
+      `*Email:* ${form.email}`,
+      `*Country:* ${country}`,
+      `*Price:* ${price.saleText}`,
+    ];
+    if (form.phone.trim()) lines.push(`*Phone:* ${form.phone.trim()}`);
+    return lines.join("\n");
+  };
+
+  const handleNoCustomization = () => {
+    setOpeningWhatsApp(true);
+    window.open(digitalWhatsAppUrl(buildWhatsAppMessage(false)), "_blank", "noopener,noreferrer");
+    setTimeout(() => {
+      setOpeningWhatsApp(false);
+      onOpenChange(false);
+    }, 800);
+  };
+
+  const handleCustomize = () => {
+    saveDigitalOrderDraft({
+      productId: product.id,
+      productName: product.name,
+      customerName: form.name.trim(),
+      email: form.email.trim(),
+      countryCode: form.country,
+      country,
+      phone: form.phone.trim() || undefined,
+      coupon: form.coupon.trim() || undefined,
+    });
     onOpenChange(false);
-    navigate(`/order/digital?product=${product.id}`);
-  };
-
-  const handleNoCustomization = () => goToOrderPage();
-  const handleCustomizeOrder = goToOrderPage;
-
-  const handleBack = () => setStep("choose");
-
-  const handleOpenChange = (val: boolean) => {
-    if (!val) setStep("choose");
-    onOpenChange(val);
+    navigate("/order/customize");
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md p-0 gap-0 rounded-2xl border-border bg-card overflow-hidden max-h-[90vh] overflow-y-auto">
-        {step === "choose" ? (
-          <div className="p-6">
-            <DialogTitle className="text-center text-xl font-black text-foreground mb-1">
-              How would you like your website?
-            </DialogTitle>
-            <p className="text-center text-sm text-muted-foreground mb-6">
-              Choose an option for <span className="font-bold text-foreground">{product.name}</span>
-            </p>
+        <div className="p-6">
+          <DialogTitle className="text-xl font-black text-foreground mb-1">
+            Order {product.name}
+          </DialogTitle>
+          <p className="text-sm text-muted-foreground mb-5">
+            One-time payment — your personalised website, delivered as a live link on WhatsApp.
+          </p>
 
-            {/* No Customization */}
+          {/* Price — the visitor's regional price */}
+          <div className="flex items-baseline justify-between rounded-xl bg-muted/40 border border-border/50 px-4 py-3 mb-5">
+            <span className="text-sm font-semibold text-foreground">Template price</span>
+            <span className="flex items-baseline gap-2">
+              {price.regularText && (
+                <span className="text-sm text-muted-foreground line-through">{price.regularText}</span>
+              )}
+              <span className="text-xl font-black text-primary">{price.saleText}</span>
+              <span className="text-[11px] font-bold text-destructive bg-destructive/10 px-1.5 py-0.5 rounded">50% OFF</span>
+            </span>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="dg-name" className="text-sm text-foreground/80">Your Name *</Label>
+              <Input id="dg-name" value={form.name} onChange={e => handleChange("name", e.target.value)} placeholder="Your name" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
+            </div>
+            <div>
+              <Label htmlFor="dg-email" className="text-sm text-foreground/80">Email Address *</Label>
+              <Input id="dg-email" type="email" value={form.email} onChange={e => handleChange("email", e.target.value)} placeholder="your@email.com" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
+              <p className="text-[11px] text-muted-foreground mt-1">Required for order tracking &amp; updates.</p>
+            </div>
+            <div>
+              <Label htmlFor="dg-country" className="text-sm text-foreground/80">Country *</Label>
+              <select
+                id="dg-country"
+                value={form.country}
+                onChange={e => handleChange("country", e.target.value)}
+                className="mt-1.5 flex h-11 w-full rounded-xl border border-border/50 bg-muted/30 px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+              >
+                {COUNTRIES.map(([code, name]) => (
+                  <option key={code} value={code}>{name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <Label htmlFor="dg-phone" className="text-sm text-foreground/80">Phone (optional)</Label>
+              <Input id="dg-phone" type="tel" value={form.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
+            </div>
+            <div>
+              <Label htmlFor="dg-coupon" className="text-sm text-foreground/80">Coupon code</Label>
+              <div className="flex gap-2 mt-1.5">
+                <Input id="dg-coupon" value={form.coupon} onChange={e => handleChange("coupon", e.target.value)} placeholder="Enter code" className="rounded-xl bg-muted/30 border-border/50 h-11" />
+                <Button variant="outline" disabled={!form.coupon.trim()} onClick={handleApplyCoupon} className="rounded-xl h-11 shrink-0">
+                  Apply
+                </Button>
+              </div>
+              {couponNote && <p className="text-[11px] text-muted-foreground mt-1.5">{couponNote}</p>}
+            </div>
+          </div>
+
+          {/* Copy details */}
+          <button
+            onClick={handleCopy}
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            <Copy size={12} />
+            {copied ? "Copied!" : "Copy all my order details"}
+          </button>
+
+          {/* Options — disabled until Name, Email and Country are filled */}
+          <div className="mt-5 space-y-3">
             <button
               onClick={handleNoCustomization}
-              className="w-full text-left p-4 rounded-xl border-2 border-border hover:border-green-500/50 bg-card hover:bg-muted/30 transition-all duration-200 mb-3 group"
+              disabled={!canContinue}
+              className="w-full text-left p-4 rounded-xl border-2 border-border hover:border-green-500/50 bg-card hover:bg-muted/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
             >
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500/25 transition-colors">
@@ -75,16 +204,16 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
                 <div>
                   <h3 className="font-bold text-foreground text-base">No Customization</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Get the exact same website as shown in the video — same design, colors, music & layout.
+                    Get it exactly as shown in the preview — same design, colors, music &amp; layout. Opens WhatsApp to confirm.
                   </p>
                 </div>
               </div>
             </button>
 
-            {/* With Customization */}
             <button
-              onClick={() => setStep("customize")}
-              className="w-full text-left p-4 rounded-xl border-2 border-border hover:border-primary/50 bg-card hover:bg-muted/30 transition-all duration-200 mb-6 group"
+              onClick={handleCustomize}
+              disabled={!canContinue}
+              className="w-full text-left p-4 rounded-xl border-2 border-border hover:border-primary/50 bg-card hover:bg-muted/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
             >
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/25 transition-colors">
@@ -93,115 +222,25 @@ const OrderOptionDialog = ({ open, onOpenChange, product }: OrderOptionDialogPro
                 <div>
                   <h3 className="font-bold text-foreground text-base">With Customization</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Personalize the website with your own names, photos, message, song, colors & more.
+                    Personalize it with your names, photos, and message. The add-on is discussed and quoted with you on WhatsApp before we start.
                   </p>
                 </div>
               </div>
             </button>
-
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex-1 h-px bg-border" />
-              <span className="text-xs text-muted-foreground">or</span>
-              <div className="flex-1 h-px bg-border" />
-            </div>
-
-            <a
-              href="mailto:Supportgenz@gmail.com"
-              className="block text-center text-sm text-primary hover:underline font-medium"
-            >
-              Not sure? Email us at Supportgenz@gmail.com →
-            </a>
           </div>
-        ) : (
-          <div className="p-6">
-            <DialogTitle className="text-center text-lg font-black text-foreground mb-1">
-              ✨ Customize Your Website
-            </DialogTitle>
-            <p className="text-center text-xs text-muted-foreground mb-5">
-              Fill in what you need — cross out anything you don't want.
+
+          {openingWhatsApp && (
+            <p className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-primary">
+              <MessageCircle size={14} />
+              Opening WhatsApp…
             </p>
+          )}
 
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="yourName" className="text-sm text-foreground/80">Your Name</Label>
-                <Input id="yourName" value={form.yourName} onChange={e => handleChange("yourName", e.target.value)} placeholder="Enter your name" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
-              </div>
-              <div>
-                <Label htmlFor="partnerName" className="text-sm text-foreground/80">Partner Name</Label>
-                <Input id="partnerName" value={form.partnerName} onChange={e => handleChange("partnerName", e.target.value)} placeholder="Enter partner's name" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
-              </div>
-              <div>
-                <Label htmlFor="song" className="text-sm text-foreground/80">Song for the Background</Label>
-                <Input id="song" value={form.song} onChange={e => handleChange("song", e.target.value)} placeholder="Song name or YouTube link" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
-              </div>
-              <div>
-                <Label htmlFor="letter" className="text-sm text-foreground/80">Letter / Message in Your Wording</Label>
-                <Textarea id="letter" value={form.letter} onChange={e => handleChange("letter", e.target.value)} placeholder="Write your personalized message or love letter..." className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[80px]" />
-              </div>
-              <div>
-                <Label htmlFor="colorTheme" className="text-sm text-foreground/80">Colour Theme</Label>
-                <Input id="colorTheme" value={form.colorTheme} onChange={e => handleChange("colorTheme", e.target.value)} placeholder="e.g., Pink & Gold, Red & Black" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-11" />
-              </div>
-              <div>
-                <Label htmlFor="specialRequest" className="text-sm text-foreground/80">Special Request</Label>
-                <Textarea id="specialRequest" value={form.specialRequest} onChange={e => handleChange("specialRequest", e.target.value)} placeholder="Any additional details or requests..." className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[60px]" />
-              </div>
-
-              {/* Image Count */}
-              <div>
-                <Label className="text-sm text-foreground/80 flex items-center gap-2">
-                  🖼️ Images <span className="text-xs text-muted-foreground">(send via email)</span>
-                </Label>
-                <p className="text-xs text-muted-foreground mt-1 mb-2">Select how many images you'll send (max 8)</p>
-                <div className="flex gap-2">
-                  {["1","2","3","4","5","6","7","8"].map(n => (
-                    <button
-                      key={n}
-                      onClick={() => handleChange("imageCount", n)}
-                      className={`w-9 h-9 rounded-lg text-sm font-bold transition-colors ${
-                        form.imageCount === n
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted/50 text-foreground hover:bg-muted border border-border/50"
-                      }`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Submit */}
-            <Button
-              onClick={handleCustomizeOrder}
-              className="w-full h-13 rounded-2xl font-black text-sm mt-6 bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
-              <Send size={16} className="mr-2" />
-              Continue to order
-            </Button>
-
-            <div className="flex items-center gap-3 my-4">
-              <div className="flex-1 h-px bg-border" />
-              <span className="text-xs text-muted-foreground">or</span>
-              <div className="flex-1 h-px bg-border" />
-            </div>
-
-            <a
-              href="mailto:Supportgenz@gmail.com"
-              className="block text-center text-sm text-primary hover:underline font-medium mb-2"
-            >
-              Too many options? Email Supportgenz@gmail.com →
-            </a>
-
-            <button
-              onClick={handleBack}
-              className="flex items-center justify-center gap-2 w-full text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft size={14} />
-              Back to options
-            </button>
-          </div>
-        )}
+          <p className="text-center text-xs text-muted-foreground mt-5">
+            Price at the bottom is the same as above: <span className="font-bold text-foreground">{price.saleText}</span> — 50% OFF.
+            Payment happens on WhatsApp after we confirm your order.
+          </p>
+        </div>
       </DialogContent>
     </Dialog>
   );

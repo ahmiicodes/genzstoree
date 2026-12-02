@@ -3,7 +3,8 @@ import {
   Carousel, CarouselContent, CarouselItem,
 } from "@/components/ui/carousel";
 import { Link } from "react-router-dom";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, type Product } from "@/lib/productStore";
+import { priceDisplayFor, useRegion } from "@/lib/region";
 import { TrendingUp } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
@@ -17,6 +18,7 @@ interface ProductCarouselProps {
 
 const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For You", viewAllLink = "/category/shop", filterCategory, excludeProductId }: ProductCarouselProps) => {
   const [products, setProducts] = useState<Product[]>([]);
+  const { region } = useRegion();
 
   useEffect(() => {
     getProducts().then((data) => {
@@ -44,7 +46,7 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
       </div>
       <Carousel opts={{ align: "start", loop: false }} className="w-full">
         <CarouselContent>
-          {products.map((product) => (
+          {products.map((product) => { const pd = priceDisplayFor(product, region); return (
             <CarouselItem key={product.id} className="basis-[45%] md:basis-1/3 lg:basis-1/5 pr-3">
               <Link to={`/product/${product.slug || product.id}`} className="group block">
                 <div className="bold-card overflow-hidden">
@@ -55,6 +57,11 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
+                    {pd.isFree && (
+                      <div className="absolute top-2 left-2 px-2 py-0.5 text-[11px] font-bold bg-green-500 text-white rounded-md">
+                        FREE
+                      </div>
+                    )}
                     {product.discount_percent && (
                       <div className="absolute top-2 left-2 sale-tag">
                         {product.discount_percent}% OFF
@@ -68,22 +75,23 @@ const ProductCarousel = ({ title = "Trending Products", subtitle = "Curated For 
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-foreground">{formatPrice(product.price)}</p>
+                      <p className={`text-sm font-bold ${pd.isFree ? "text-green-500" : "text-foreground"}`}>{pd.saleText}</p>
                       {product.discount_percent && (
                         <span className="text-[10px] font-bold text-destructive bg-destructive/10 px-1.5 py-0.5 rounded">
                           -{product.discount_percent}%
                         </span>
                       )}
                     </div>
-                    {product.original_price && (
-                      <span className="text-xs text-muted-foreground line-through block">{formatPrice(product.original_price)}</span>
+                    {pd.regularText && (
+                      <span className="text-xs text-muted-foreground line-through block">{pd.regularText}</span>
                     )}
                     <h3 className="text-xs text-muted-foreground truncate">{product.name}</h3>
                   </div>
                 </div>
               </Link>
             </CarouselItem>
-          ))}
+          );
+          })}
         </CarouselContent>
       </Carousel>
     </section>

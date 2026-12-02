@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, type Product } from "@/lib/productStore";
+import { priceDisplayFor, useRegion } from "@/lib/region";
 import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
 const BestSellers = () => {
   const [products, setProducts] = useState<Product[]>([]);
+  const { region } = useRegion();
 
   useEffect(() => {
     getProducts().then(all => {
@@ -56,7 +58,7 @@ const BestSellers = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-          {products.map((product, i) => (
+          {products.map((product, i) => { const pd = priceDisplayFor(product, region); return (
             <Link
               key={product.id}
               to={`/product/${product.slug || product.id}`}
@@ -69,6 +71,11 @@ const BestSellers = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
+                {pd.isFree && (
+                  <div className="absolute top-2 left-2 px-2.5 py-1 text-[11px] font-bold bg-green-500 text-white rounded-lg">
+                    FREE
+                  </div>
+                )}
                 {product.discount_percent && (
                   <div className="absolute top-2 left-2 px-2.5 py-1 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-lg">
                     {product.discount_percent}% OFF
@@ -83,14 +90,21 @@ const BestSellers = () => {
                   {product.name}
                 </h3>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-primary font-bold text-base">{formatPrice(product.price)}</span>
-                  {product.original_price && (
-                    <span className="text-muted-foreground text-xs line-through">{formatPrice(product.original_price)}</span>
+                  {pd.isFree ? (
+                    <span className="text-green-500 font-bold text-base">FREE</span>
+                  ) : (
+                    <>
+                      <span className="text-primary font-bold text-base">{pd.saleText}</span>
+                      {pd.regularText && (
+                        <span className="text-muted-foreground text-xs line-through">{pd.regularText}</span>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
             </Link>
-          ))}
+          );
+          })}
         </div>
 
         <div className="text-center mt-8 md:hidden">

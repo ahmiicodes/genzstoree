@@ -64,7 +64,9 @@ const MobileStickyBar = ({ bundleTier = 1 }: { bundleTier?: 1 | 2 | 3 }) => {
           onClick={() => {
             const params = new URLSearchParams({ product: product.id });
             if (!isDigital && tier > 1) params.set("bundle", String(tier));
-            navigate(`${isDigital ? "/order/digital" : "/order"}?${params.toString()}`);
+            // Digital products are ordered from their own page (DigitalGiftDetail
+            // renders the WhatsApp funnel); /order/digital no longer exists.
+            navigate(isDigital ? `/product/${product.slug || product.id}` : `/order?${params.toString()}`);
           }}
           className="flex-1 h-12 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] transition-all duration-300"
         >

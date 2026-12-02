@@ -158,6 +158,17 @@ export interface SizeVariant {
   stock: number;
 }
 
+/** Exact Ahmii regional prices (regular/sale) per region — never computed
+ *  from another region. Gulf has its own LOWER dollar tier; USDT is never
+ *  a displayed price (payment method only). */
+export interface RegionalPrices {
+  GBP: { regular: number; sale: number };
+  USD: { regular: number; sale: number };
+  PKR: { regular: number; sale: number };
+  INR: { regular: number; sale: number };
+  GULF_USD: { regular: number; sale: number };
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -186,6 +197,12 @@ export interface Product {
   sizes: SizeVariant[];
   /** Colours available for this product (empty = single colour / not applicable). */
   colors: string[];
+  /** Digital Gifts only: exact regional prices (see RegionalPrices). Null for physical products and free templates. */
+  regional_prices?: RegionalPrices | null;
+  /** Digital Gifts only: live-preview link (paid) or free-generator link (free). Null where Ahmii has none (Love Proposal 3.0). */
+  demo_url?: string | null;
+  /** Digital Gifts only: template occasion (Birthday, Romantic, Proposal, ...). */
+  digital_occasion?: string | null;
   stock: number | null;
   is_hidden?: boolean;
   created_at: string;
@@ -227,6 +244,9 @@ const mapRow = (d: any): Product => ({
   discount_percent: d.discount_percent || null,
   sizes: d.sizes || [],
   colors: d.colors || [],
+  regional_prices: d.regional_prices ?? null,
+  demo_url: d.demo_url ?? null,
+  digital_occasion: d.digital_occasion ?? null,
   stock: d.stock ?? null,
   is_hidden: d.is_hidden ?? false,
 });

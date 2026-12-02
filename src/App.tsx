@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { CartProvider } from "./lib/cartStore";
+import { RegionProvider } from "./lib/region";
 import { AuthProvider } from "./hooks/useAuth";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatBot from "./components/ChatBot";
@@ -35,7 +36,7 @@ const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
-const DigitalGiftOrder = lazy(() => import("./pages/DigitalGiftOrder"));
+const DigitalGiftCustomize = lazy(() => import("./pages/DigitalGiftCustomize"));
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
     <ThemeProvider>
       <AuthProvider>
       <CartProvider>
+      <RegionProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -69,7 +71,7 @@ const App = () => (
             <Route path="/product/:productId" element={<ProductDetail />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order" element={<OrderForm />} />
-            <Route path="/order/digital" element={<DigitalGiftOrder />} />
+            <Route path="/order/customize" element={<DigitalGiftCustomize />} />
             <Route path="/about/our-story" element={<OurStory />} />
             <Route path="/about/customer-care" element={<CustomerCare />} />
             {/* /contact is the address customers expect; it lives on the Customer Care page. */}
@@ -94,6 +96,7 @@ const App = () => (
           <ChatBot />
         </BrowserRouter>
       </TooltipProvider>
+      </RegionProvider>
       </CartProvider>
       </AuthProvider>
     </ThemeProvider>

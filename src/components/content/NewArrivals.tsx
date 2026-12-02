@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getProducts, formatPrice, type Product } from "@/lib/productStore";
+import { getProducts, type Product } from "@/lib/productStore";
+import { priceDisplayFor, useRegion } from "@/lib/region";
 import { Sparkles } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
 
 const NewArrivals = () => {
   const [products, setProducts] = useState<Product[]>([]);
+  const { region } = useRegion();
 
   useEffect(() => {
     getProducts().then(all => {
@@ -39,6 +41,7 @@ const NewArrivals = () => {
         {products.map((product, i) => {
           // Make first and fifth items span 2 rows for masonry effect
           const isLarge = i === 0 || i === 4;
+          const pd = priceDisplayFor(product, region);
           return (
             <Link
               key={product.id}
@@ -59,7 +62,7 @@ const NewArrivals = () => {
                     <span className="sale-tag text-[10px]">NEW</span>
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <p className="text-sm font-bold text-white">{formatPrice(product.price)}</p>
+                    <p className="text-sm font-bold text-white">{pd.isFree ? "FREE" : pd.saleText}</p>
                     <h3 className="text-xs text-white/80 truncate">{product.name}</h3>
                   </div>
                 </div>
