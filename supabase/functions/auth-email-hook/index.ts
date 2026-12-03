@@ -37,9 +37,9 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 
 // Configuration
 const SITE_NAME = "genzstoree"
-const SENDER_DOMAIN = "notify.www.genzstoree.site"
+const SENDER_DOMAIN = "notify.genzstoree.site"
 const ROOT_DOMAIN = "www.genzstoree.site"
-const FROM_DOMAIN = "notify.www.genzstoree.site" // Domain shown in From address (may be root or sender subdomain)
+const FROM_DOMAIN = "notify.genzstoree.site" // Domain shown in From address (may be root or sender subdomain)
 
 // Sample data for preview mode ONLY (not used in actual email sending).
 // URLs are baked in at scaffold time from the project's real data.
