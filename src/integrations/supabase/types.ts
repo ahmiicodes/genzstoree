@@ -156,6 +156,39 @@ export type Database = {
         }
         Relationships: []
       }
+      order_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          note: string | null
+          order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          note?: string | null
+          order_id: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          note?: string | null
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           bundle_tier: number | null
@@ -235,16 +268,94 @@ export type Database = {
           },
         ]
       }
+      order_returns: {
+        Row: {
+          created_at: string
+          customer_name: string | null
+          customer_phone: string | null
+          id: string
+          markaz_return_reference: string | null
+          markaz_return_status: string
+          message_at: string | null
+          message_text: string | null
+          order_id: string
+          outcome: string | null
+          pickup_date: string | null
+          pickup_status: string
+          product_name: string | null
+          profit_reversed_pkr: number | null
+          reason: string | null
+          return_delivery_cost_pkr: number | null
+          return_delivery_paid_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          id?: string
+          markaz_return_reference?: string | null
+          markaz_return_status?: string
+          message_at?: string | null
+          message_text?: string | null
+          order_id: string
+          outcome?: string | null
+          pickup_date?: string | null
+          pickup_status?: string
+          product_name?: string | null
+          profit_reversed_pkr?: number | null
+          reason?: string | null
+          return_delivery_cost_pkr?: number | null
+          return_delivery_paid_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          id?: string
+          markaz_return_reference?: string | null
+          markaz_return_status?: string
+          message_at?: string | null
+          message_text?: string | null
+          order_id?: string
+          outcome?: string | null
+          pickup_date?: string | null
+          pickup_status?: string
+          product_name?: string | null
+          profit_reversed_pkr?: number | null
+          reason?: string | null
+          return_delivery_cost_pkr?: number | null
+          return_delivery_paid_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_returns_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
+          cancel_reason: string | null
           cod_collected_at: string | null
           cod_status: string | null
+          confirmation_last_call_at: string | null
+          confirmation_reminder_at: string | null
+          confirmation_sent_at: string | null
           country: string | null
           created_at: string
           currency: string | null
           customer_email: string | null
           customer_name: string | null
           customer_phone: string | null
+          delivered_at: string | null
+          expected_delivery_date: string | null
           fulfillment_status: string | null
           id: string
           markaz_order_id: string | null
@@ -272,14 +383,20 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          cancel_reason?: string | null
           cod_collected_at?: string | null
           cod_status?: string | null
+          confirmation_last_call_at?: string | null
+          confirmation_reminder_at?: string | null
+          confirmation_sent_at?: string | null
           country?: string | null
           created_at?: string
           currency?: string | null
           customer_email?: string | null
           customer_name?: string | null
           customer_phone?: string | null
+          delivered_at?: string | null
+          expected_delivery_date?: string | null
           fulfillment_status?: string | null
           id?: string
           markaz_order_id?: string | null
@@ -306,14 +423,20 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          cancel_reason?: string | null
           cod_collected_at?: string | null
           cod_status?: string | null
+          confirmation_last_call_at?: string | null
+          confirmation_reminder_at?: string | null
+          confirmation_sent_at?: string | null
           country?: string | null
           created_at?: string
           currency?: string | null
           customer_email?: string | null
           customer_name?: string | null
           customer_phone?: string | null
+          delivered_at?: string | null
+          expected_delivery_date?: string | null
           fulfillment_status?: string | null
           id?: string
           markaz_order_id?: string | null
@@ -355,9 +478,12 @@ export type Database = {
           bundle_3_discount_pct: number | null
           category: string
           cod_fee_pkr: number
+          colors: NonNullable<Json>
           created_at: string
           delivery_fee_pkr: number
+          demo_url: string | null
           description: string | null
+          digital_occasion: string | null
           discount_percent: number | null
           id: string
           image: string | null
@@ -366,10 +492,16 @@ export type Database = {
           is_new: boolean | null
           markaz_cost_pkr: number | null
           markaz_serial: string | null
+          markaz_stock_checked_at: string | null
+          markaz_stock_qty: number | null
+          markaz_stock_status: string
           markaz_url: string | null
           name: string
           original_price: string | null
           price: string
+          regional_prices: Json | null
+          return_window_days: number
+          returnable: boolean
           sizes: Json | null
           slug: string | null
           stock: number | null
@@ -382,9 +514,12 @@ export type Database = {
           bundle_3_discount_pct?: number | null
           category?: string
           cod_fee_pkr?: number
+          colors?: NonNullable<Json>
           created_at?: string
           delivery_fee_pkr?: number
+          demo_url?: string | null
           description?: string | null
+          digital_occasion?: string | null
           discount_percent?: number | null
           id?: string
           image?: string | null
@@ -393,10 +528,16 @@ export type Database = {
           is_new?: boolean | null
           markaz_cost_pkr?: number | null
           markaz_serial?: string | null
+          markaz_stock_checked_at?: string | null
+          markaz_stock_qty?: number | null
+          markaz_stock_status?: string
           markaz_url?: string | null
           name: string
           original_price?: string | null
           price?: string
+          regional_prices?: Json | null
+          return_window_days?: number
+          returnable?: boolean
           sizes?: Json | null
           slug?: string | null
           stock?: number | null
@@ -408,9 +549,12 @@ export type Database = {
           bundle_3_discount_pct?: number | null
           category?: string
           cod_fee_pkr?: number
+          colors?: NonNullable<Json>
           created_at?: string
           delivery_fee_pkr?: number
+          demo_url?: string | null
           description?: string | null
+          digital_occasion?: string | null
           discount_percent?: number | null
           id?: string
           image?: string | null
@@ -419,10 +563,16 @@ export type Database = {
           is_new?: boolean | null
           markaz_cost_pkr?: number | null
           markaz_serial?: string | null
+          markaz_stock_checked_at?: string | null
+          markaz_stock_qty?: number | null
+          markaz_stock_status?: string
           markaz_url?: string | null
           name?: string
           original_price?: string | null
           price?: string
+          regional_prices?: Json | null
+          return_window_days?: number
+          returnable?: boolean
           sizes?: Json | null
           slug?: string | null
           stock?: number | null
