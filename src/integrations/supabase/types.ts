@@ -68,6 +68,8 @@ export type Database = {
       }
       email_send_log: {
         Row: {
+          body_html: string | null
+          body_text: string | null
           created_at: string
           error_message: string | null
           id: string
@@ -75,10 +77,13 @@ export type Database = {
           metadata: Json | null
           recipient_email: string
           status: string
+          subject: string | null
           template_name: string
         }
         ComputedFields: never
         Insert: {
+          body_html?: string | null
+          body_text?: string | null
           created_at?: string
           error_message?: string | null
           id?: string
@@ -86,9 +91,12 @@ export type Database = {
           metadata?: Json | null
           recipient_email: string
           status: string
+          subject?: string | null
           template_name: string
         }
         Update: {
+          body_html?: string | null
+          body_text?: string | null
           created_at?: string
           error_message?: string | null
           id?: string
@@ -96,6 +104,7 @@ export type Database = {
           metadata?: Json | null
           recipient_email?: string
           status?: string
+          subject?: string | null
           template_name?: string
         }
         Relationships: []
@@ -706,6 +715,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_email_queue_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -721,6 +734,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      html_escape: { Args: { v: string }; Returns: string }
       move_to_dlq: {
         Args: {
           dlq_name: string
