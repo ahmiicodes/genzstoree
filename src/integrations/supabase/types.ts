@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_login_attempts: {
+        Row: {
+          attempts: number
+          first_attempt_at: string
+          id: string
+          ip: string
+          locked_until: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          first_attempt_at?: string
+          id?: string
+          ip: string
+          locked_until?: string | null
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          first_attempt_at?: string
+          id?: string
+          ip?: string
+          locked_until?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           category: string | null
@@ -63,6 +91,25 @@ export type Database = {
           tags?: string[] | null
           title?: string
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      chat_support_usage: {
+        Row: {
+          request_count: number
+          user_id: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          request_count?: number
+          user_id: string
+          window_start: string
+        }
+        Update: {
+          request_count?: number
+          user_id?: string
+          window_start?: string
         }
         Relationships: []
       }
@@ -137,6 +184,31 @@ export type Database = {
           send_delay_ms?: number
           transactional_email_ttl_minutes?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      email_trigger_failures: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          id: string
+          order_id: string | null
+          order_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          order_id?: string | null
+          order_number?: string | null
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          order_id?: string | null
+          order_number?: string | null
         }
         Relationships: []
       }
@@ -632,26 +704,32 @@ export type Database = {
           comment: string | null
           created_at: string
           id: string
+          is_approved: boolean
           product_id: string
           rating: number
           reviewer_name: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
           id?: string
+          is_approved?: boolean
           product_id: string
           rating?: number
           reviewer_name?: string
+          user_id?: string | null
         }
         Update: {
           comment?: string | null
           created_at?: string
           id?: string
+          is_approved?: boolean
           product_id?: string
           rating?: number
           reviewer_name?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -719,9 +797,21 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      anonymise_customer: {
+        Args: { p_email?: string; p_phone?: string }
+        Returns: Json
+      }
+      check_chat_rate_limit: {
+        Args: { p_limit?: number; p_user_id: string }
+        Returns: boolean
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
+      }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
@@ -745,6 +835,7 @@ export type Database = {
         Returns: number
       }
       place_order: { Args: { items?: Json; order_data: Json }; Returns: Json }
+      purge_expired_data: { Args: Record<PropertyKey, never>; Returns: Json }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
