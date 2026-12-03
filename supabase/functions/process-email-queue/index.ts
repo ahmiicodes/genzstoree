@@ -251,6 +251,11 @@ Deno.serve(async (req) => {
             run_id: payload.run_id,
             to: payload.to,
             from: payload.from,
+            // reply_to is supported by @lovable.dev/email-js: customer
+            // replies go to the support inbox, not the noreply sender.
+            // (Takes effect when this function is redeployed; the queue
+            // payload already carries reply_to from the order trigger.)
+            reply_to: payload.reply_to,
             sender_domain: payload.sender_domain,
             subject: payload.subject,
             html: payload.html,

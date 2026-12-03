@@ -128,18 +128,24 @@ BEGIN
       '</div></div>';
 
     -- Audit row first (same pattern as the auth hook), then enqueue.
-    INSERT INTO public.email_send_log (message_id, template_name, recipient_email, status)
-    VALUES (v_msg_id, 'order_confirmation', v_email, 'pending');
+    -- The audit row carries the exact subject + content the customer
+    -- receives, so the admin Emails panel can show it (the processor's
+    -- sent/failed/dlq rows do not carry the body).
+    INSERT INTO public.email_send_log (message_id, template_name, recipient_email, status, subject, body_html, body_text)
+    VALUES (v_msg_id, 'order_confirmation', v_email, 'pending', v_subject, v_html, v_text);
 
     -- idempotency_key is REQUIRED by the Lovable email API for app
     -- emails (purpose=transactional): without it the send fails with
     -- "Missing run_id or idempotency_key". The deterministic message_id
     -- doubles as the key, so a re-fire can never double-send.
+    -- reply_to is supported by @lovable.dev/email-js: customer replies
+    -- go to the support inbox instead of the noreply sender.
     PERFORM public.enqueue_email('transactional_emails', jsonb_build_object(
       'message_id', v_msg_id,
       'idempotency_key', v_msg_id,
       'to', v_email,
       'from', 'Gen Z Storee <noreply@notify.www.genzstoree.site>',
+      'reply_to', 'Supportgenz@gmail.com',
       'sender_domain', 'notify.www.genzstoree.site',
       'subject', v_subject,
       'html', v_html,

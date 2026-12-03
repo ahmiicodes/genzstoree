@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, Settings, LogOut, Store,
   Tag, ChevronLeft, ChevronRight, ShoppingCart, Menu, X,
-  ClipboardList, Wallet, Users, RotateCcw
+  ClipboardList, Wallet, Users, RotateCcw, Mail
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useState, useEffect } from "react";
@@ -17,6 +17,7 @@ const menuItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "orders", label: "Orders", icon: ShoppingCart },
   { id: "returns", label: "Returns", icon: RotateCcw },
+  { id: "emails", label: "Emails", icon: Mail },
   { id: "products", label: "Products", icon: Package },
   { id: "categories", label: "Categories", icon: Tag },
   { id: "records", label: "Records", icon: ClipboardList },
