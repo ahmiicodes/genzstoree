@@ -836,6 +836,7 @@ export type Database = {
       }
       place_order: { Args: { items?: Json; order_data: Json }; Returns: Json }
       purge_expired_data: { Args: Record<PropertyKey, never>; Returns: Json }
+      queue_token_is_valid: { Args: { p_token: string }; Returns: boolean }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
