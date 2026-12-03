@@ -110,6 +110,8 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get('Authorization')
   const token = authHeader?.startsWith('Bearer ') ? authHeader.slice('Bearer '.length).trim() : ''
 
+  const supabase = createClient(supabaseUrl, supabaseServiceKey)
+
   // verify_jwt=true also lets the new API keys through the gateway. Accept only the service role
   // key as the Bearer (Cloud Proxy puts its own secret key in apikey) or a service_role JWT.
   // A JWT is verified against the Auth API — never trusted from its decoded payload alone.
@@ -120,24 +122,40 @@ Deno.serve(async (req) => {
         { status: 401, headers: { 'Content-Type': 'application/json' } }
       )
     }
-    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
-    if (!anonKey) {
-      console.error('Missing SUPABASE_ANON_KEY for JWT verification')
-      return new Response(
-        JSON.stringify({ error: 'Server configuration error' }),
-        { status: 500, headers: { 'Content-Type': 'application/json' } }
-      )
+    // The pg_cron dispatcher authenticates with the vault-stored queue key
+    // ('email_queue_service_role_key'), minted before the current JWT secret —
+    // getClaims rejects it even though it is the queue's own credential
+    // (the pre-audit function trusted the unverified payload, which is why
+    // the queue drained before the Dec 2026 security redeploy). Accept it via
+    // a DB check that compares against the stored secret without ever
+    // returning it (queue_token_is_valid is EXECUTE-restricted to
+    // service_role). This does NOT trust an unverified JWT payload: exact
+    // equality against the stored secret is the check.
+    let queueTokenOk = false
+    try {
+      const { data } = await supabase.rpc('queue_token_is_valid', { p_token: token })
+      queueTokenOk = data === true
+    } catch {
+      queueTokenOk = false
     }
-    const verifiedRole = await getVerifiedRole(supabaseUrl, anonKey, token)
-    if (verifiedRole !== 'service_role') {
-      return new Response(
-        JSON.stringify({ error: 'Forbidden' }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } }
-      )
+    if (!queueTokenOk) {
+      const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
+      if (!anonKey) {
+        console.error('Missing SUPABASE_ANON_KEY for JWT verification')
+        return new Response(
+          JSON.stringify({ error: 'Server configuration error' }),
+          { status: 500, headers: { 'Content-Type': 'application/json' } }
+        )
+      }
+      const verifiedRole = await getVerifiedRole(supabaseUrl, anonKey, token)
+      if (verifiedRole !== 'service_role') {
+        return new Response(
+          JSON.stringify({ error: 'Forbidden' }),
+          { status: 403, headers: { 'Content-Type': 'application/json' } }
+        )
+      }
     }
   }
-
-  const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
   // 1. Check rate-limit cooldown and read queue config
   const { data: state } = await supabase
