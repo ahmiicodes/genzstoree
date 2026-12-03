@@ -19,8 +19,8 @@ const DEFAULT_OG_IMAGE = "https://www.genzstoree.site/og-image.png";
 
 const SEOHead = ({
   title = "Gen Z Storee — Trending Fashion, Tech & Digital Gifts in Pakistan",
-  description = "Shop trending fashion, electronics, beauty, jewellery and custom digital gift websites at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days.",
-  keywords = "Gen Z Storee, GenZ Storee, Pakistan online shopping, Cash on Delivery Pakistan, trending products, fashion online, electronics, perfumes, jewellery, digital gift websites, custom love website, surprise website",
+  description = "Shop trending tech gadgets, mobile accessories, fashion, bags and custom digital gift websites at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days.",
+  keywords = "Gen Z Storee, GenZ Storee, Pakistan online shopping, Cash on Delivery Pakistan, trending products, fashion online, electronics, smartwatch, headphones, earbuds, digital gift websites, custom love website, surprise website",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
