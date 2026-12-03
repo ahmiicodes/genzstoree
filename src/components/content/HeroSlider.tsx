@@ -2,13 +2,15 @@ import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Truck, Banknote, RotateCcw } from "lucide-react";
 
-// Hero covers are REAL photos of the products each slide names — no stock or
-// AI images. They are the same Markaz CDN / Ahmii images the product pages
-// use, so the cover always matches the text. Remote URLs (not local files)
-// because snapshot pushes cannot carry binary assets.
+// Hero covers are HD professional stock photos (Pexels, free licence),
+// chosen per slide theme — text-free, logo-free and watermark-free, so the
+// site's own overlay text reads cleanly. NOT supplier/product photos: the
+// user rejected Markaz product shots on the big banner as low-quality.
+// Remote URLs (not local files) because snapshot pushes cannot carry
+// binary assets. All URLs verified 200 + >=1920px wide (2026-12-03).
 const slides = [
   {
-    image: "https://static.markaz.app/pakistan/products/2134-87-708098-product-1.webp",
+    image: "https://images.pexels.com/photos/18662969/pexels-photo-18662969.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Tech & Smart Gadgets",
     subtitle: "Smartwatches, earbuds, headphones and a wireless mic — priced in PKR with delivery included.",
     badge: "Cash on Delivery",
@@ -17,7 +19,7 @@ const slides = [
     objectPosition: "center",
   },
   {
-    image: "https://static.markaz.app/pakistan/products/890-2-305307-product-1.jpeg",
+    image: "https://images.pexels.com/photos/27078164/pexels-photo-27078164.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Winter Fashion — Dhanak Suits & Shawls",
     subtitle: "Mustard Dhanak 3-piece suits and warm wool pashmina shawls for men and women.",
     badge: "Winter collection",
@@ -26,7 +28,7 @@ const slides = [
     objectPosition: "center 30%",
   },
   {
-    image: "https://static.markaz.app/pakistan/products/1459-39-675299-product-1.webp",
+    image: "https://images.pexels.com/photos/35270330/pexels-photo-35270330.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Bags for Everyday",
     subtitle: "Structured rexine tote bags in five colours, made for daily use.",
     badge: "New in",
@@ -35,7 +37,7 @@ const slides = [
     objectPosition: "center 25%",
   },
   {
-    image: "https://static.markaz.app/pakistan/products/221-16278-96636-product-2.jpeg",
+    image: "https://images.pexels.com/photos/10028673/pexels-photo-10028673.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Grooming Essentials",
     subtitle: "Mini hair straightener and Kemei 3-in-1 trimmer — salon results at home.",
     badge: "New in",
@@ -44,7 +46,7 @@ const slides = [
     objectPosition: "center",
   },
   {
-    image: "https://static.markaz.app/pakistan/products/133-27535-148166-product-1.jpg",
+    image: "https://images.pexels.com/photos/6580406/pexels-photo-6580406.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Home Organisers",
     subtitle: "Foldable shoe storage bags — a tidier home, delivered flat-pack.",
     badge: "New in",
@@ -53,7 +55,7 @@ const slides = [
     objectPosition: "center",
   },
   {
-    image: "https://ahmiicodes.site/images/happy-birthday-2-thumbnail.png",
+    image: "https://images.pexels.com/photos/6631417/pexels-photo-6631417.jpeg?auto=compress&cs=tinysrgb&w=1920",
     title: "Digital Gifts, Made Personal",
     subtitle: "Personalised birthday, anniversary and proposal websites — delivered worldwide.",
     badge: "Delivered worldwide",
