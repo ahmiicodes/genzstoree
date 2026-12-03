@@ -250,11 +250,40 @@ async function handleWebhook(req: Request): Promise<Response> {
     status: 'pending',
   })
 
+  // The email API requires an unsubscribe_token on transactional sends
+  // (order confirmations failed with 400 missing_unsubscribe on
+  // 2026-12-03 until the trigger minted one). One token per recipient,
+  // stored in email_unsubscribe_tokens and reused.
+  let unsubscribeToken: string | undefined
+  const { data: existingToken } = await supabase
+    .from('email_unsubscribe_tokens')
+    .select('token')
+    .eq('email', payload.data.email)
+    .maybeSingle()
+  unsubscribeToken = existingToken?.token ?? undefined
+  if (!unsubscribeToken) {
+    unsubscribeToken = crypto.randomUUID()
+    const { error: tokenError } = await supabase
+      .from('email_unsubscribe_tokens')
+      .insert({ token: unsubscribeToken, email: payload.data.email })
+    if (tokenError) {
+      // Race: another send minted the token first — re-read it.
+      const { data: racedToken } = await supabase
+        .from('email_unsubscribe_tokens')
+        .select('token')
+        .eq('email', payload.data.email)
+        .maybeSingle()
+      unsubscribeToken = racedToken?.token ?? unsubscribeToken
+    }
+  }
+
   const { error: enqueueError } = await supabase.rpc('enqueue_email', {
     queue_name: 'auth_emails',
     payload: {
       run_id,
       message_id: messageId,
+      idempotency_key: messageId,
+      unsubscribe_token: unsubscribeToken,
       to: payload.data.email,
       from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
       sender_domain: SENDER_DOMAIN,
