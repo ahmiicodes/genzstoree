@@ -221,6 +221,7 @@ const DigitalGiftDetail = () => {
                     <img
                       src={thumbnailImage}
                       alt={product.name}
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
                   )}
@@ -476,7 +477,7 @@ const DigitalGiftDetail = () => {
                     <Link key={p.id} to={`/product/${p.slug || p.id}`} className="group block">
                       <div className="bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300">
                         <div className="aspect-square overflow-hidden relative">
-                          <img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <img src={p.image} alt={p.name} referrerPolicy="no-referrer" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                           {!rp.isFree && (
                             <div className="absolute top-2 left-2 px-2 py-0.5 text-[11px] font-bold bg-destructive text-destructive-foreground rounded-md">
                               50% OFF

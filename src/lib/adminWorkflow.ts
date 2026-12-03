@@ -10,11 +10,24 @@
 // Diversions at any point: cancelled / returned / refused (with a reason).
 // Archived orders are hidden, never deleted.
 //
-// WhatsApp: there is NO WhatsApp connection yet, so the confirmation
-// "send" in this file is a deliberate stub — it prepares the message text
-// and returns sent: false. Nothing is sent anywhere until a real
-// connection exists. The admin copies the text and sends it by hand from
-// the business number, then marks it sent in the panel.
+// WhatsApp: the business WhatsApp (03263820112) is logged in via
+// WhatsApp Web in the device browser. The confirmation message is
+// prepared here (prepareWhatsAppConfirmation is the single source of the
+// text), sent from WhatsApp Web — a browser task to wa.me/<customer number>
+// with the prepared text — and then marked sent in the panel. This file
+// itself sends nothing: there is NO WhatsApp API integration, and the
+// function returns sent: false because sending happens in the browser.
+//
+// NO AUTO-PLACEMENT (Gen, 2026-12-03 — waiting period 12 hours): a
+// Markaz order is placed ONLY when the customer explicitly confirms
+// (reply 1). There is no timer, no auto-confirm and no auto-place
+// anywhere in this workflow. If the customer does not reply within 12
+// hours, the order is NOT placed — a reminder is sent instead, using the
+// manual confirmation reminder / last-call flow below
+// (confirmation_reminder_at / confirmation_last_call_at are manual
+// follow-up logs only). An order whose customer never replies stays
+// unconfirmed; the admin follows up and eventually cancels it with a
+// reason. It is never sent to Markaz — the customer might just be busy.
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -379,10 +392,10 @@ export interface OrderEvent {
 
 export const EVENT_LABELS: Record<string, string> = {
   placed: "Order placed on the website",
-  confirmation_prepared: "Confirmation message prepared (WhatsApp not connected — nothing sent)",
+  confirmation_prepared: "Confirmation message prepared — send it via WhatsApp Web, then mark it sent",
   confirmation_sent: "Confirmation sent to the customer",
   confirmation_reminder: "Confirmation reminder sent",
-  confirmation_last_call: "Last call before dispatch cut-off",
+  confirmation_last_call: "Last call — still waiting for the customer's confirmation",
   customer_confirmed: "Customer confirmed the order",
   address_changed: "Delivery address changed",
   markaz_placed: "Markaz order placed",
@@ -463,11 +476,12 @@ export async function runWorkflowStep(
 }
 
 // ------------------------------------------------------------------
-// WhatsApp confirmation (STUB — no connection exists yet)
+// WhatsApp confirmation (sent via WhatsApp Web — see prepareWhatsAppConfirmation)
 // ------------------------------------------------------------------
 
 export interface ConfirmationDraft {
-  /** Always false until a real WhatsApp connection exists. */
+  /** Always false — this function only prepares the text. Sending happens
+   *  via WhatsApp Web in the browser; the panel then marks it sent. */
   sent: boolean;
   message: string;
   notice: string;
@@ -487,32 +501,34 @@ export function buildConfirmationMessage(order: WorkflowOrder): string {
     `• Total: ${total} — Cash on Delivery`,
     order.shipping_address?.city ? `• Delivery to: ${order.shipping_address.city}` : ``,
     ``,
-    `Please reply:`,
+    `Please reply within 12 hours:`,
     `1 — to CONFIRM this order`,
     `2 — to CHANGE the delivery address`,
     `3 — to CANCEL the order`,
     ``,
-    `We only dispatch confirmed orders, so your parcel reaches you without delay. Delivery across Pakistan in 3–5 days.`,
+    `If we don't hear from you, we will NOT dispatch your order — we will send you a reminder. Your order is only placed once you confirm.`,
+    `Delivery across Pakistan in 3–5 days.`,
     `Gen Z Storee — ${BUSINESS_WHATSAPP_NUMBER}`,
   ];
   return lines.filter((l) => l !== "").join("\n");
 }
 
 /**
- * STUB. There is no WhatsApp connection yet, so this prepares the message
- * and deliberately sends nothing. The panel shows the text with a Copy
- * button; the admin sends it by hand from the business number and then
- * marks it sent in the panel. Do NOT wire an API here until Gen connects
- * WhatsApp — inventing an integration would silently pretend messages
- * were sent when they were not.
+ * Prepares the confirmation message text — the single source of the
+ * message. It sends nothing itself: the message is sent from the
+ * business WhatsApp (03263820112) via WhatsApp Web in the browser
+ * (open wa.me/<customer number>, paste the text, send), and then marked
+ * sent in the panel. Do NOT wire an API here — there is no WhatsApp API
+ * integration; the route is WhatsApp Web. Returns sent: false because
+ * sending happens outside this function.
  */
 export function prepareWhatsAppConfirmation(order: WorkflowOrder): ConfirmationDraft {
   return {
     sent: false,
     message: buildConfirmationMessage(order),
     notice:
-      "WhatsApp is NOT connected yet — nothing was sent. Copy the message, send it from the business number " +
-      `${BUSINESS_WHATSAPP_NUMBER} on WhatsApp, then mark it sent in the panel.`,
+      `Send this to ${order.customer_phone || "the customer"} from the business WhatsApp ` +
+      `${BUSINESS_WHATSAPP_NUMBER} via WhatsApp Web — open wa.me/<customer number> in the browser, paste the message and send — then mark it sent in the panel.`,
   };
 }
 

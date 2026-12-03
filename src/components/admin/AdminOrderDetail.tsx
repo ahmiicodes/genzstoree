@@ -129,7 +129,7 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
     toast({ title: "Note added to the timeline" });
   };
 
-  // --- Confirmation (WhatsApp stub + email fallback) -----------------
+  // --- Confirmation (WhatsApp Web + email fallback) -----------------
   const draft = prepareWhatsAppConfirmation(order);
   const mailto = confirmationMailto(order);
 
@@ -150,7 +150,7 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
     const ev = kind === "sent" ? "confirmation_sent" : kind === "reminder" ? "confirmation_reminder" : "confirmation_last_call";
     const ok = await patchOrder({ [col]: now });
     if (ok) {
-      await logOrderEvent(order.id, ev, kind === "sent" ? "Sent by hand from the business WhatsApp (no auto-send exists yet)" : undefined);
+      await logOrderEvent(order.id, ev, kind === "sent" ? "Sent from the business WhatsApp via WhatsApp Web" : undefined);
       await loadEvents();
       toast({ title: kind === "sent" ? "Marked as sent" : kind === "reminder" ? "Reminder logged" : "Last call logged" });
     }

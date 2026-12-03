@@ -37,7 +37,7 @@ const Checkout = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState<{ orderNumber: string } | null>(null);
+  const [done, setDone] = useState<{ orderNumber: string; email: string | null } | null>(null);
 
   const [form, setForm] = useState({
     fullName: "", email: "", phone: "",
@@ -146,7 +146,7 @@ const Checkout = () => {
     }
 
     clearCart();
-    setDone({ orderNumber: placed.order_number || placed.id.slice(0, 8) });
+    setDone({ orderNumber: placed.order_number || placed.id.slice(0, 8), email: parsed.data.email || null });
     setSubmitting(false);
   };
 
@@ -160,8 +160,17 @@ const Checkout = () => {
             <Check className="h-8 w-8 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground mb-2">Order received</h1>
-          <p className="text-muted-foreground mb-1">Your order <span className="font-semibold text-foreground">#{done.orderNumber}</span> is confirmed.</p>
-          <p className="text-sm text-muted-foreground mb-6">Pay in cash when your order arrives — no advance payment needed. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order.</p>
+          <p className="text-muted-foreground mb-1">Your order <span className="font-semibold text-foreground">#{done.orderNumber}</span> is received — it is not confirmed yet.</p>
+          {done.email ? (
+            <p className="text-sm text-muted-foreground mb-3">A confirmation email is on its way to <span className="font-semibold text-foreground">{done.email}</span> — please reply to it: 1 to confirm, 2 to change the delivery address, 3 to cancel.</p>
+          ) : (
+            <p className="text-sm text-muted-foreground mb-3">We&apos;ll send you a confirmation message on WhatsApp — please reply 1 to confirm, 2 to change the delivery address, 3 to cancel.</p>
+          )}
+          <p className="text-sm text-muted-foreground mb-3">Pay in cash when your order arrives — no advance payment needed. Delivery in 3–5 days across Pakistan. We only place your order with our supplier after you confirm it — please confirm within 12 hours. If we don&apos;t hear from you, we will NOT dispatch your order; we will send you a reminder.</p>
+          <div className="text-left rounded-xl border border-border bg-card p-4 mb-6 text-sm">
+            <p className="font-semibold text-foreground mb-1">Need to change or cancel?</p>
+            <p className="text-muted-foreground">Message us on WhatsApp 0326 3820112 or email Supportgenz@gmail.com with your order number. Changes and cancellations are free before you confirm your order.</p>
+          </div>
           <div className="flex gap-3 justify-center">
             <Button asChild variant="outline" className="rounded-xl"><Link to="/">Continue shopping</Link></Button>
             {user && <Button asChild className="rounded-xl"><Link to="/account">View order</Link></Button>}
@@ -279,7 +288,7 @@ const Checkout = () => {
                   {items.map(item => (
                     <div key={cartItemKey(item)} className="flex gap-3">
                       <div className="w-14 h-14 rounded-lg bg-muted overflow-hidden flex-shrink-0">
-                        {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover"/> : null}
+                        {item.image ? <img src={item.image} alt={item.name} referrerPolicy="no-referrer" className="w-full h-full object-cover"/> : null}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium text-foreground truncate">{item.name}</p>

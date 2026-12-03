@@ -39,9 +39,13 @@ const ProductImage = ({ src, alt, className, wrapperClassName, ...rest }: Produc
     );
   }
 
+  // Hotlinked product photos (Markaz CDN) must not send our Referer:
+  // Markaz returns 403 for the original .jpeg/.jpg photos when the
+  // request carries Referer: genzstoree.site. no-referrer fixes that.
   return (
     <img
       {...rest}
+      referrerPolicy="no-referrer"
       src={src}
       alt={alt}
       className={className}

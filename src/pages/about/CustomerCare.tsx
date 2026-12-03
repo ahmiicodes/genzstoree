@@ -50,6 +50,24 @@ const CustomerCare = () => {
           </div>
         </ContentSection>
 
+        <ContentSection title="Cancel or Change Your Order">
+          <div className="space-y-3 text-muted-foreground">
+            <p className="text-sm">
+              Changed your mind? Message us on WhatsApp{" "}
+              <a href="https://wa.me/923263820112" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">0326 3820112</a>{" "}
+              or email Supportgenz@gmail.com with your order number (it looks like GZ-...) and tell us what to change or cancel.
+            </p>
+            <ul className="text-sm space-y-2 list-disc pl-5">
+              <li><span className="font-semibold text-foreground">Before you confirm your order:</span> changes and cancellations are free — just message us.</li>
+              <li><span className="font-semibold text-foreground">After confirmation but before dispatch:</span> message us and we will try to stop or change it.</li>
+              <li><span className="font-semibold text-foreground">After dispatch:</span> the 7-day return policy applies — see our Return Policy.</li>
+            </ul>
+            <p className="text-sm">
+              Please confirm within 12 hours — if we don&apos;t hear from you, we will NOT dispatch your order; we will send you a reminder, and your order is only placed once you confirm. If you never reply, your order stays unconfirmed and is never sent to our supplier.
+            </p>
+          </div>
+        </ContentSection>
+
         <ContentSection title="Frequently Asked Questions">
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="cod" className="border border-border rounded-lg px-6">
@@ -85,6 +103,15 @@ const CustomerCare = () => {
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
                 Browse our products, add what you like to your cart, and place your order on our website with your name, address, and phone number. We'll confirm your order, and you pay in cash on delivery.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="cancel-change" className="border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-left hover:no-underline">
+                How do I cancel or change my order?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Message us on WhatsApp 0326 3820112 or email Supportgenz@gmail.com with your order number and what you&apos;d like to change or cancel. Changes and cancellations are free before you confirm your order. After confirmation but before dispatch, message us and we&apos;ll try to stop or change it. After dispatch, our 7-day return policy applies. Please confirm within 12 hours — if we don&apos;t hear from you, we will NOT dispatch your order; we will send you a reminder, and your order is only placed once you confirm.
               </AccordionContent>
             </AccordionItem>
 

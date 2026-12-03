@@ -1,34 +1,65 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Truck, Banknote, RotateCcw } from "lucide-react";
-import heroSlide1 from "@/assets/hero-slide-1.jpg";
-import heroSlide2 from "@/assets/hero-slide-2.jpg";
-import heroSlide3 from "@/assets/hero-slide-3.jpg";
 
+// Hero covers are REAL photos of the products each slide names — no stock or
+// AI images. They are the same Markaz CDN / Ahmii images the product pages
+// use, so the cover always matches the text. Remote URLs (not local files)
+// because snapshot pushes cannot carry binary assets.
 const slides = [
   {
-    image: heroSlide1,
+    image: "https://static.markaz.app/pakistan/products/2134-87-708098-product-1.webp",
     title: "Tech & Smart Gadgets",
     subtitle: "Smartwatches, earbuds, headphones and a wireless mic — priced in PKR with delivery included.",
     badge: "Cash on Delivery",
     link: "/category/tech-gadgets",
     cta: "Shop gadgets",
+    objectPosition: "center",
   },
   {
-    image: heroSlide2,
+    image: "https://static.markaz.app/pakistan/products/890-2-305307-product-1.jpeg",
     title: "Winter Fashion — Dhanak Suits & Shawls",
     subtitle: "Mustard Dhanak 3-piece suits and warm wool pashmina shawls for men and women.",
     badge: "Winter collection",
     link: "/category/fashion-apparel",
     cta: "Shop fashion",
+    objectPosition: "center 30%",
   },
   {
-    image: heroSlide3,
+    image: "https://static.markaz.app/pakistan/products/1459-39-675299-product-1.webp",
     title: "Bags for Everyday",
     subtitle: "Structured rexine tote bags in five colours, made for daily use.",
     badge: "New in",
     link: "/category/bags-accessories",
     cta: "Shop bags",
+    objectPosition: "center 25%",
+  },
+  {
+    image: "https://static.markaz.app/pakistan/products/221-16278-96636-product-2.jpeg",
+    title: "Grooming Essentials",
+    subtitle: "Mini hair straightener and Kemei 3-in-1 trimmer — salon results at home.",
+    badge: "New in",
+    link: "/product/mini-hair-straightener-pink-tourmaline-ceramic",
+    cta: "Shop grooming",
+    objectPosition: "center",
+  },
+  {
+    image: "https://static.markaz.app/pakistan/products/133-27535-148166-product-1.jpg",
+    title: "Home Organisers",
+    subtitle: "Foldable shoe storage bags — a tidier home, delivered flat-pack.",
+    badge: "New in",
+    link: "/product/grey-foldable-shoe-storage-bags",
+    cta: "Shop home",
+    objectPosition: "center",
+  },
+  {
+    image: "https://ahmiicodes.site/images/happy-birthday-2-thumbnail.png",
+    title: "Digital Gifts, Made Personal",
+    subtitle: "Personalised birthday, anniversary and proposal websites — delivered worldwide.",
+    badge: "Delivered worldwide",
+    link: "/category/digital-gifts",
+    cta: "Browse digital gifts",
+    objectPosition: "center",
   },
 ];
 
@@ -75,7 +106,9 @@ const HeroSlider = () => {
             alt={slide.title}
             width={1920}
             height={1080}
-            className="w-full h-full object-cover object-center"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: slide.objectPosition }}
             loading={i === 0 ? "eager" : "lazy"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />

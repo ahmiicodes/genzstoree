@@ -95,6 +95,7 @@ const ProductImageGallery = () => {
         <img
           src={currentItem.src}
           alt={`Product view ${currentIndex + 1}`}
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover cursor-pointer"
           onClick={handleMainClick}
         />
@@ -126,7 +127,7 @@ const ProductImageGallery = () => {
     if (item.type === "image") {
       return (
         <button key={index} onClick={() => goTo(index)} className={baseClass}>
-          <img src={item.src} alt={`Thumb ${index + 1}`} className="w-full h-full object-cover" />
+          <img src={item.src} alt={`Thumb ${index + 1}`} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
         </button>
       );
     }

@@ -160,7 +160,7 @@ const OrderForm = () => {
                 <div className="flex gap-4 items-start">
                   {product.image && (
                     <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 border border-border">
-                      <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                      <img src={product.image} alt={product.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
@@ -356,7 +356,17 @@ const OrderForm = () => {
               {orderNumber && (
                 <p className="text-sm font-bold text-foreground mb-1">Order number: {orderNumber}</p>
               )}
-              <p className="text-sm text-muted-foreground mb-6">Total {formatPKR(total)} — pay in cash on delivery. Delivery in 3–5 days across Pakistan. Our team may call to confirm your order. Please keep your order number for any questions about your order.</p>
+              <p className="text-sm text-muted-foreground mb-3">Total {formatPKR(total)} — pay in cash on delivery. Delivery in 3–5 days across Pakistan. Please keep your order number for any questions about your order.</p>
+              {form.email.trim() ? (
+                <p className="text-sm text-muted-foreground mb-3">A confirmation email is on its way to <span className="font-semibold text-foreground">{form.email}</span> — please reply to it: 1 to confirm, 2 to change the delivery address, 3 to cancel.</p>
+              ) : (
+                <p className="text-sm text-muted-foreground mb-3">We&apos;ll send you a confirmation message on WhatsApp — please reply 1 to confirm, 2 to change the delivery address, 3 to cancel.</p>
+              )}
+              <p className="text-sm text-muted-foreground mb-4">We only place your order with our supplier after you confirm it — please confirm within 12 hours. If we don&apos;t hear from you, we will NOT dispatch your order; we will send you a reminder.</p>
+              <div className="text-left rounded-xl border border-border bg-card p-4 mb-6 text-sm">
+                <p className="font-semibold text-foreground mb-1">Need to change or cancel?</p>
+                <p className="text-muted-foreground">Message us on WhatsApp 0326 3820112 or email Supportgenz@gmail.com with your order number. Changes and cancellations are free before you confirm your order.</p>
+              </div>
               <Button asChild variant="outline" className="rounded-xl">
                 <Link to="/">Continue Shopping</Link>
               </Button>

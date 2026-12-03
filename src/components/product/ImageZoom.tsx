@@ -68,6 +68,7 @@ const ImageZoom = ({ images, initialIndex, isOpen, onClose }: ImageZoomProps) =>
               <img
                 src={image}
                 alt={`Product view ${index + 1}`}
+                referrerPolicy="no-referrer"
                 className="w-full max-w-none object-cover animate-scale-in"
               />
             </div>
