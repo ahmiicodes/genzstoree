@@ -234,7 +234,7 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       await updateProduct(editingId, payload);
       toast({ title: "Product updated" });
     } else {
-      await addProduct(payload);
+      await addProduct({ ...payload, colors: [] });
       toast({ title: "Product added" });
     }
     await onRefresh();

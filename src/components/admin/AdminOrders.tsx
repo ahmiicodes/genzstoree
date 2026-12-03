@@ -20,6 +20,7 @@ import { ORDER_STATUS_META, statusLabel, hoursSince } from "@/lib/adminWorkflow"
 //   -> payout_received -> closed, plus cancelled / returned / refused.
 
 interface Order extends DetailOrder {
+  product_id: string | null;
   payment_status: string | null;
   fulfillment_status: string | null;
   shipping_total: number | null;

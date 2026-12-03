@@ -113,6 +113,7 @@ export function parseProductsCsv(csv: string): ParseResult {
       markaz_url: get("markaz_url"),
       sizes: parseSizes(get("sizes")),
       stock: parseInteger(get("stock")),
+      colors: [],
     };
 
     valid.push(product);
