@@ -35,21 +35,27 @@ function getRetryAfterSeconds(error: unknown): number {
   return 60
 }
 
-function parseJwtClaims(token: string): Record<string, unknown> | null {
-  const parts = token.split('.')
-  if (parts.length < 2) {
-    return null
-  }
-
+// Verify the caller's JWT against the Auth API and return its role.
+// The gateway's verify_jwt=true is the first line of defence; this is
+// the second — without it, anyone could forge a service_role JWT with a
+// hand-rolled base64 payload if verify_jwt were ever switched off.
+// (Dec 2026 audit, M5.) Only used for the JWT path: the raw service-role
+// key path above is checked with a timing-safe compare instead.
+async function getVerifiedRole(
+  supabaseUrl: string,
+  anonKey: string,
+  token: string
+): Promise<string | null> {
   try {
-    const payload = parts[1]
-      .replaceAll('-', '+')
-      .replaceAll('_', '/')
-      .padEnd(Math.ceil(parts[1].length / 4) * 4, '=')
-
-    return JSON.parse(atob(payload)) as Record<string, unknown>
+    const authClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+    });
+    const { data, error } = await authClient.auth.getClaims(token);
+    if (error || !data?.claims) return null;
+    const role = (data.claims as Record<string, unknown>).role;
+    return typeof role === "string" ? role : null;
   } catch {
-    return null
+    return null;
   }
 }
 
@@ -106,6 +112,7 @@ Deno.serve(async (req) => {
 
   // verify_jwt=true also lets the new API keys through the gateway. Accept only the service role
   // key as the Bearer (Cloud Proxy puts its own secret key in apikey) or a service_role JWT.
+  // A JWT is verified against the Auth API — never trusted from its decoded payload alone.
   if (!keyMatches(token, supabaseServiceKey)) {
     if (!token) {
       return new Response(
@@ -113,8 +120,16 @@ Deno.serve(async (req) => {
         { status: 401, headers: { 'Content-Type': 'application/json' } }
       )
     }
-    const claims = parseJwtClaims(token)
-    if (claims?.role !== 'service_role') {
+    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
+    if (!anonKey) {
+      console.error('Missing SUPABASE_ANON_KEY for JWT verification')
+      return new Response(
+        JSON.stringify({ error: 'Server configuration error' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
+      )
+    }
+    const verifiedRole = await getVerifiedRole(supabaseUrl, anonKey, token)
+    if (verifiedRole !== 'service_role') {
       return new Response(
         JSON.stringify({ error: 'Forbidden' }),
         { status: 403, headers: { 'Content-Type': 'application/json' } }

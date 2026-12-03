@@ -64,6 +64,7 @@ const ProductReviews = ({ productId }: ProductReviewsProps) => {
       .from("reviews")
       .select("*")
       .eq("product_id", productId)
+      .eq("is_approved", true)
       .order("created_at", { ascending: false });
     setReviews((data as Review[]) || []);
     setLoading(false);
@@ -99,12 +100,14 @@ const ProductReviews = ({ productId }: ProductReviewsProps) => {
     if (error) {
       toast({ title: "Error", description: "Could not submit review.", variant: "destructive" });
     } else {
-      toast({ title: "Thank you!", description: "Your review has been posted." });
+      // New reviews are held for admin approval before they appear
+      // (Dec 2026 audit, M1) — the genuine Markaz reviews already on
+      // the page stay visible; this one shows up once approved.
+      toast({ title: "Thank you!", description: "Your review was submitted and will appear once approved." });
       setName("");
       setRating(5);
       setComment("");
       setShowForm(false);
-      fetchReviews();
     }
     setSubmitting(false);
   };

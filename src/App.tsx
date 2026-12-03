@@ -10,13 +10,19 @@ import { RegionProvider } from "./lib/region";
 import { AuthProvider } from "./hooks/useAuth";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatBot from "./components/ChatBot";
+import CookieConsentBanner from "./components/CookieConsentBanner";
 
 // Route code-splitting: every page was eagerly imported, so the first load
 // shipped one 1,587 kB JS bundle. Pages now load on demand; the homepage
 // chunk stays small and admin/auth/checkout code is only fetched when used.
 const Index = lazy(() => import("./pages/Index"));
 const Login = lazy(() => import("./pages/auth/Login"));
-const Signup = lazy(() => import("./pages/auth/Signup"));
+// Signup route REMOVED (Dec 2026 audit, H4 — public signup disabled by
+// Gen 2026-12-03): checkout is guest-only and only the 3 existing
+// accounts remain. The Signup.tsx file is left unreferenced (snapshot
+// pushes cannot delete files); the Supabase Auth dashboard switch
+// "Allow new users to sign up" must also be turned off by the owner as
+// belt-and-braces — the Auth API would otherwise still accept signUp.
 const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
 const Account = lazy(() => import("./pages/Account"));
@@ -31,6 +37,7 @@ const DeliveryInfo = lazy(() => import("./pages/about/DeliveryInfo"));
 const ReturnPolicy = lazy(() => import("./pages/about/ReturnPolicy"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const FAQ = lazy(() => import("./pages/FAQ"));
@@ -80,8 +87,9 @@ const App = () => (
             <Route path="/about/return-policy" element={<ReturnPolicy />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/cookie-policy" element={<CookiePolicy />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
+            {/* No /signup route: public signup is disabled (Dec 2026). */}
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/account" element={<Account />} />
@@ -94,6 +102,7 @@ const App = () => (
           </Routes>
           </Suspense>
           <ChatBot />
+          <CookieConsentBanner />
         </BrowserRouter>
       </TooltipProvider>
       </RegionProvider>

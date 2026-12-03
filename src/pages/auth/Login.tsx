@@ -139,12 +139,9 @@ const Login = () => {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-muted-foreground">
-          New customer?{" "}
-          <Link to="/signup" className="text-primary hover:underline font-medium">
-            Create an account
-          </Link>
-        </p>
+        {/* No signup link: public signup is disabled (Dec 2026). Checkout
+            is guest-only; sign-in is for the store admin and the existing
+            accounts only. */}
         <Link to="/" className="block text-center text-xs text-muted-foreground hover:text-foreground">
           ← Back to Store
         </Link>

@@ -57,6 +57,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/about/return-policy" },
   { path: "/privacy-policy" },
   { path: "/terms-of-service" },
+  { path: "/cookie-policy" },
 ];
 
 // Same slug rules as src/lib/categoryMap.ts categorySlug().

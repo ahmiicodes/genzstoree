@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Store, MessageCircle, Truck, Shield } from "lucide-react";
+import { Store, MessageCircle, Truck, Shield, ShieldCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 // Contact settings are editable here. They are kept in local state for now:
 // there is no settings table in the database yet, so values reset on reload
@@ -18,6 +19,7 @@ const AdminSettings = () => {
   const [whatsappLink, setWhatsappLink] = useState(DEFAULT_WHATSAPP_LINK);
   const [email, setEmail] = useState(DEFAULT_EMAIL);
   const [storeName, setStoreName] = useState("Gen Z Storee");
+  const [purging, setPurging] = useState(false);
 
   const saveContact = () => {
     // TODO: persist to a settings table / site config once one exists.
@@ -124,7 +126,7 @@ const AdminSettings = () => {
           </div>
           <div className="flex items-center justify-between py-2 border-b border-border/30">
             <span className="text-muted-foreground">Couriers</span>
-            <span className="text-foreground font-medium">TCS · Leopards · M&amp;P · PostEx</span>
+            <span className="text-foreground font-medium">PostEx · EasyShip · Dex (via Markaz)</span>
           </div>
           <div className="flex items-center justify-between py-2">
             <span className="text-muted-foreground">Delivery fee (customer)</span>
@@ -155,6 +157,60 @@ const AdminSettings = () => {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Data retention (Dec 2026 audit, M6): orders are anonymised after
+          2 years, email bodies are wiped after 90 days (message id and
+          status stay for audit), profiles only on a deletion request.
+          The purge runs on demand from here; if a scheduled job is added
+          later it calls the same function. */}
+      <div className="glass-card p-6 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-muted/50 flex items-center justify-center text-gold">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-medium text-foreground">Data retention</h3>
+            <p className="text-xs text-muted-foreground">
+              Orders are anonymised after 2 years. Email message bodies are wiped after 90 days
+              (the message id and delivery status stay for audit). Customer profiles are kept until
+              a deletion request comes in — use Anonymise on the Customers page for that.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={purging}
+            onClick={async () => {
+              if (
+                !window.confirm(
+                  "Run the data retention purge now? Orders older than 2 years will be anonymised and email bodies older than 90 days will be wiped. This cannot be undone."
+                )
+              ) {
+                return;
+              }
+              setPurging(true);
+              const { data, error } = await supabase.rpc("purge_expired_data");
+              setPurging(false);
+              if (error) {
+                toast({ title: "Purge failed", description: error.message, variant: "destructive" });
+                return;
+              }
+              const r = data as { orders_anonymised?: number; order_returns_anonymised?: number; email_bodies_wiped?: number } | null;
+              toast({
+                title: "Retention purge done",
+                description: `${r?.orders_anonymised ?? 0} order(s) anonymised, ${r?.email_bodies_wiped ?? 0} email bodies wiped, ${r?.order_returns_anonymised ?? 0} return(s) anonymised.`,
+              });
+            }}
+          >
+            {purging ? "Purging…" : "Run data retention purge"}
+          </Button>
+          <span className="text-[11px] text-muted-foreground">
+            Safe to run any time — it only touches data past its retention period.
+          </span>
+        </div>
       </div>
     </div>
   );

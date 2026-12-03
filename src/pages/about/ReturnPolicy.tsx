@@ -25,7 +25,7 @@ const ReturnPolicy = () => {
           <ContentSection title="Return Policy">
             <div className="space-y-8">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                At Gen Z Store, we want you to be completely happy with your purchase. If something isn't right, we're here to help.
+                At Gen Z Storee, we want you to be completely happy with your purchase. If something isn't right, we're here to help. Our return window matches the one our fulfilment partner Markaz offers on every product: 7 days from delivery.
               </p>
               
               <div className="grid md:grid-cols-2 gap-8">
@@ -42,6 +42,17 @@ const ReturnPolicy = () => {
                   </p>
                 </div>
               </div>
+            </div>
+          </ContentSection>
+
+          <ContentSection title="Refunds — How You Get Your Money Back">
+            <div className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                Once a return is approved and we have received and checked the item, your refund is sent to your JazzCash, Easypaisa or bank account within 3–5 business days. Because physical orders are Cash on Delivery, there is no card payment to reverse — the refund is a direct transfer to the account you give us. If you refused a Cash on Delivery parcel at the door, no cash was collected from you, so there is nothing to refund; the return delivery cost in that case is ours, not yours.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Digital gifts cannot be returned once development has started, because each one is built for one person. If we have not started your digital gift yet, message us on WhatsApp and we will discuss it with you.
+              </p>
             </div>
           </ContentSection>
 

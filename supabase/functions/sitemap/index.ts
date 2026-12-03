@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://www.genzstoree.site",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
@@ -43,6 +43,7 @@ const STATIC_ROUTES = [
   { path: "/faq" },
   { path: "/privacy-policy" },
   { path: "/terms-of-service" },
+  { path: "/cookie-policy" },
 ];
 // NOTE: no crawl-frequency or priority hints (Google ignores both) and no
 // lastmod on static routes (no real per-page change date; stamping the

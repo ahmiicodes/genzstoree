@@ -1,11 +1,28 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+const ALLOWED_ORIGINS = ["https://www.genzstoree.site"];
+
+function corsHeadersFor(req: Request): Record<string, string> {
+  const origin = req.headers.get("Origin") ?? "";
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+  };
+  if (ALLOWED_ORIGINS.includes(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
+
+// Per-user rate limit (Dec 2026 audit, H4): 30 chat calls per hour per
+// signed-in user, enforced atomically in the database
+// (public.check_chat_rate_limit). Signup is disabled, but the three
+// existing accounts can still call this endpoint, so the limit stays
+// as defence in depth against AI-credit abuse.
+const CHAT_CALLS_PER_HOUR = 30;
 
 Deno.serve(async (req) => {
+  const corsHeaders = corsHeadersFor(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -27,6 +44,28 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+    const userId = claimsData.claims.sub as string;
+
+    // Per-user rate limit (30 calls/hour). The check is atomic in the
+    // database; on any DB error we fail open (the AI gateway still
+    // enforces its own 429) rather than blocking support chat.
+    try {
+      const rateClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+      );
+      const { data: allowed, error: rateError } = await rateClient.rpc(
+        "check_chat_rate_limit",
+        { p_user_id: userId, p_limit: CHAT_CALLS_PER_HOUR }
+      );
+      if (!rateError && allowed === false) {
+        return new Response(JSON.stringify({ error: "Too many chat requests — please try again in an hour." }), {
+          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    } catch (e) {
+      console.error("chat rate-limit check failed (failing open):", e);
     }
 
     const { messages: rawMessages } = await req.json();

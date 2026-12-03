@@ -13,6 +13,7 @@ import AdminRecords from "@/components/admin/AdminRecords";
 import AdminCustomers from "@/components/admin/AdminCustomers";
 import AdminReturns from "@/components/admin/AdminReturns";
 import AdminEmails from "@/components/admin/AdminEmails";
+import AdminReviews from "@/components/admin/AdminReviews";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -73,6 +74,7 @@ const AdminDashboard = () => {
           )}
           {activeSection === "returns" && <AdminReturns products={products} />}
           {activeSection === "emails" && <AdminEmails />}
+          {activeSection === "reviews" && <AdminReviews />}
           {activeSection === "records" && <AdminRecords products={products} />}
           {activeSection === "payouts" && <AdminRecords products={products} mode="payouts" />}
           {activeSection === "customers" && <AdminCustomers products={products} />}

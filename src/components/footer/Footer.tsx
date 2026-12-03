@@ -114,6 +114,7 @@ const Footer = () => {
           <div className="flex space-x-6">
             <Link to="/privacy-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Privacy Policy</Link>
             <Link to="/terms-of-service" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Terms of Service</Link>
+            <Link to="/cookie-policy" className="text-xs font-light text-muted-foreground hover:text-gold transition-colors duration-300">Cookie Policy</Link>
           </div>
         </div>
       </div>

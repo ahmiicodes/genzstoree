@@ -2,13 +2,30 @@
 <html lang="en" dir="ltr">
   <head>
     <!-- Google Analytics 4 — Gen Z Storee (property G-8WH388E803, created 2026-12-02) -->
+    <!-- Consent mode (Dec 2026 audit, H2): analytics_storage is denied by
+         default. It is only granted when the visitor chooses "Accept" in
+         the cookie banner (CookieConsentBanner), which calls
+         gtag('consent','update'). Until then GA4 loads but must not store
+         or use analytics cookies. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WH388E803"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied' });
       gtag('js', new Date());
       gtag('config', 'G-8WH388E803');
     </script>
+
+    <!-- Content Security Policy (Dec 2026 audit, M3) — best effort via
+         meta tag. Trade-off: 'unsafe-inline' is required for script-src
+         because the inline gtag snippet and the JSON-LD blocks below are
+         inline; without it the page would break. A server-sent CSP header
+         (with nonces) from the host would be stronger — Lovable does not
+         currently offer one, so this meta policy is the defence in depth
+         we can ship: it still blocks scripts/styles/images from
+         unexpected origins. frame-ancestors cannot be set in a meta tag;
+         add X-Frame-Options / frame-ancestors at the host level if offered. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://ipapi.co https://ip-api.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';" />
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />

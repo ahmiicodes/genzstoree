@@ -513,6 +513,7 @@ async function main() {
     { path: "about/return-policy", route: "/about/return-policy", file: "src/pages/about/ReturnPolicy.tsx", fallbackTitle: "Return Policy | Gen Z Storee", fallbackDesc: "7-day easy returns at Gen Z Storee Pakistan." },
     { path: "privacy-policy", route: "/privacy-policy", file: "src/pages/PrivacyPolicy.tsx", fallbackTitle: "Privacy Policy | Gen Z Storee", fallbackDesc: "How Gen Z Storee handles your information." },
     { path: "terms-of-service", route: "/terms-of-service", file: "src/pages/TermsOfService.tsx", fallbackTitle: "Terms of Service | Gen Z Storee", fallbackDesc: "Terms of service for shopping at Gen Z Storee Pakistan." },
+    { path: "cookie-policy", route: "/cookie-policy", file: "src/pages/CookiePolicy.tsx", fallbackTitle: "Cookie Policy | Gen Z Storee", fallbackDesc: "How Gen Z Storee uses cookies and Google Analytics." },
   ];
   for (const page of staticPages) {
     const meta = parsePageMeta(page.file);

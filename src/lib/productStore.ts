@@ -291,11 +291,22 @@ const mapRow = (d: any): Product => ({
   is_hidden: d.is_hidden ?? false,
 });
 
+// Storefront-facing columns ONLY. Cost, serial, stock-quantity and fee
+// columns must never reach the browser: the anon key is in the client
+// bundle, and the products table is world-readable at the row level.
+// Bundle discount %s ARE storefront data (shown as "Buy 2 −5%") and are
+// needed to price bundles correctly — without them the 7-in-1 (0/0,
+// bundles OFF) would wrongly show the 5%/10% defaults. The admin panel
+// uses getAllProductsAdmin() (full columns, admin session).
+// Security: Dec 2026 audit H1.
+export const STOREFRONT_PRODUCT_COLUMNS =
+  "id, name, category, price, original_price, discount_percent, image, images, videos, description, is_new, slug, bundle_2_discount_pct, bundle_3_discount_pct, sizes, colors, stock, regional_prices, demo_url, digital_occasion, returnable, return_window_days";
+
 // Storefront-facing: hides products marked as hidden
 export async function getProducts(): Promise<Product[]> {
   const { data, error } = await (supabase
     .from('products') as any)
-    .select('*')
+    .select(STOREFRONT_PRODUCT_COLUMNS)
     .eq('is_hidden', false)
     .order('created_at', { ascending: false });
 
@@ -323,7 +334,7 @@ export async function getAllProductsAdmin(): Promise<Product[]> {
 export async function getProductById(id: string): Promise<Product | null> {
   const { data, error } = await supabase
     .from('products')
-    .select('*')
+    .select(STOREFRONT_PRODUCT_COLUMNS)
     .eq('id', id)
     .single();
 
@@ -339,7 +350,7 @@ export async function getProductById(id: string): Promise<Product | null> {
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   const { data, error } = await supabase
     .from('products')
-    .select('*')
+    .select(STOREFRONT_PRODUCT_COLUMNS)
     .filter('slug', 'eq', slug)
     .maybeSingle();
 
@@ -382,7 +393,8 @@ export async function getProductReviewStats(productId: string): Promise<ProductR
   const { data, error } = await supabase
     .from("reviews")
     .select("rating")
-    .eq("product_id", productId);
+    .eq("product_id", productId)
+    .eq("is_approved", true);
 
   if (error) {
     console.error("Error fetching product review stats:", error);

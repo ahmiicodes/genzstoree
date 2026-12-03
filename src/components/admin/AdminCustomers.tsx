@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Users, ChevronDown, ChevronRight } from "lucide-react";
+import { Search, Users, ChevronDown, ChevronRight, UserX } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 import { formatPKR, parsePriceToNumber, type Product } from "@/lib/productStore";
 
 // Customers, grouped by phone (the COD identity — phone is what the courier
@@ -34,6 +35,34 @@ const AdminCustomers = ({ products }: AdminCustomersProps) => {
   const [itemsByOrder, setItemsByOrder] = useState<Record<string, { unit_profit_pkr?: number | null; quantity: number }[]>>({});
   const [search, setSearch] = useState("");
   const [expandedPhone, setExpandedPhone] = useState<string | null>(null);
+  const { toast } = useToast();
+
+  // Data-protection (Dec 2026 audit, M6): when a customer asks for their
+  // data to be deleted, anonymise them in place — name, phone, email and
+  // address are replaced, order totals/profit stay for the books. The
+  // financial record is kept; the person is not.
+  const anonymiseCustomer = async (phone: string, email: string | null) => {
+    if (
+      !window.confirm(
+        "Anonymise this customer? Their name, phone, email and address will be permanently replaced on all orders and returns. Totals and profit are kept for the accounts. This cannot be undone."
+      )
+    ) {
+      return;
+    }
+    const { data, error } = await supabase.rpc("anonymise_customer", {
+      p_phone: phone,
+      p_email: email,
+    });
+    if (error) {
+      toast({ title: "Error", description: "Could not anonymise this customer.", variant: "destructive" });
+      return;
+    }
+    const count = (data as { anonymised_orders?: number } | null)?.anonymised_orders ?? 0;
+    toast({ title: "Customer anonymised", description: `${count} order(s) anonymised. The financial record is kept.` });
+    const { data: refreshed } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
+    if (refreshed) setOrders(refreshed as CustomerOrder[]);
+    setExpandedPhone(null);
+  };
 
   useEffect(() => {
     const load = async () => {
@@ -188,6 +217,19 @@ const AdminCustomers = ({ products }: AdminCustomersProps) => {
                         </div>
                       );
                     })}
+                  </div>
+                  <div className="flex items-center justify-between gap-3 pt-3">
+                    <p className="text-[11px] text-muted-foreground">
+                      Deletion request? Anonymising replaces this customer's name, phone, email and address on all
+                      orders and returns. Totals and profit stay for the accounts.
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => anonymiseCustomer(c.phone, c.orders.find((o) => o.customer_email)?.customer_email ?? null)}
+                    >
+                      <UserX className="h-4 w-4 mr-1" /> Anonymise
+                    </Button>
                   </div>
                 </div>
               )}
