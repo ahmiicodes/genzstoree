@@ -401,6 +401,7 @@ export const EVENT_LABELS: Record<string, string> = {
   markaz_placed: "Markaz order placed",
   shipped: "Shipped by Markaz",
   delivered: "Delivered — COD collected",
+  review_requested: "Review requested from the customer",
   cod_collected: "COD cash collected",
   payout_received: "Payout received from Markaz",
   closed: "Order closed",
@@ -538,6 +539,42 @@ export function confirmationMailto(order: WorkflowOrder): string | null {
   const subject = `Please confirm your Gen Z Storee order ${order.order_number || ""}`;
   const body = buildConfirmationMessage(order);
   return `mailto:${order.customer_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// ------------------------------------------------------------------
+// Review request (sent after delivery, by hand via WhatsApp Web)
+// ------------------------------------------------------------------
+
+/** The exact review-request text, in the store's voice. Sent after the
+ *  order is delivered, asking the customer to share their experience.
+ *  No incentive is offered — real reviews only, never bought. */
+export function buildReviewRequestMessage(order: WorkflowOrder): string {
+  const lines = [
+    `Assalam-o-Alaikum ${order.customer_name || "customer"}, this is Gen Z Storee.`,
+    ``,
+    `Your order ${order.order_number || ""} (${order.product_name}) was delivered — we hope you love it.`,
+    ``,
+    `Could you share a quick review? Just reply here with a few words about the product — it helps other shoppers in Pakistan choose with confidence.`,
+    ``,
+    `Thank you for shopping with Gen Z Storee — ${BUSINESS_WHATSAPP_NUMBER}`,
+  ];
+  return lines.filter((l) => l !== "").join("\n");
+}
+
+/**
+ * Prepares the review-request message — same shape as the confirmation
+ * draft; sends nothing itself. The admin sends it from the business
+ * WhatsApp via WhatsApp Web after delivery, then logs it in the panel.
+ * Do NOT wire an API here — there is no WhatsApp API integration.
+ */
+export function prepareReviewRequest(order: WorkflowOrder): ConfirmationDraft {
+  return {
+    sent: false,
+    message: buildReviewRequestMessage(order),
+    notice:
+      `Send this to ${order.customer_phone || "the customer"} from the business WhatsApp ` +
+      `${BUSINESS_WHATSAPP_NUMBER} via WhatsApp Web after the order is delivered — then log it in the panel.`,
+  };
 }
 
 // ------------------------------------------------------------------

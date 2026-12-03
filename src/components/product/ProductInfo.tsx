@@ -74,6 +74,11 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
     ? Math.max(0, sellingPrice * bundleTier - bundleTotalPrice)
     : 0;
 
+  // Stock — the verified Markaz quantity when we have it, else the stored stock.
+  // A low-stock note shows only when stock is genuinely low (< 100 units).
+  const stockQty = product ? (product.markaz_stock_qty ?? product.stock) : null;
+  const isLowStock = stockQty !== null && stockQty !== undefined && stockQty > 0 && stockQty < 100;
+
   const handleAddToCart = () => {
     if (!product) return;
     addItem({
@@ -280,13 +285,16 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
         </div>
       )}
 
-      {/* Stock indicator for non-sized products */}
-      {product?.stock !== null && product?.stock !== undefined && (!product?.sizes || product.sizes.length === 0) && (
+      {/* Stock — a low-stock note only when stock is genuinely low.
+          Otherwise a plain In Stock. Never invent scarcity. */}
+      {product && (!product.sizes || product.sizes.length === 0) && stockQty !== null && stockQty !== undefined && (
         <div className="flex items-center gap-2">
-          {product.stock > 0 ? (
-            <span className="text-xs font-semibold text-primary">✓ In Stock ({product.stock} available)</span>
-          ) : (
+          {stockQty <= 0 ? (
             <span className="text-xs font-semibold text-destructive">✕ Out of Stock</span>
+          ) : isLowStock ? (
+            <span className="text-xs font-semibold text-destructive">Only {stockQty} left in stock — order soon</span>
+          ) : (
+            <span className="text-xs font-semibold text-primary">✓ In Stock</span>
           )}
         </div>
       )}
@@ -311,13 +319,28 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
         </div>
       )}
 
-      {/* Action Buttons */}
+      {/* Action Buttons — Order Now is the primary action. This is a COD
+          store, so the CTA says so and carries the total for the chosen tier. */}
       <div className="space-y-3 pt-2">
+        <Button
+          onClick={handleOrderNow}
+          className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300"
+        >
+          <Flame size={18} />
+          {isDigital ? "Order Now" : `Order Now — Cash on Delivery · ${formatPKR(bundleTotalPrice)}`}
+        </Button>
+
+        {!isDigital && bundleTier > 1 && bundleSaving > 0 && (
+          <p className="text-xs text-center font-semibold text-green-600 dark:text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-2">
+            You save {formatPKR(bundleSaving)} with Buy {bundleTier} — total {formatPKR(bundleTotalPrice)}, pay in cash on delivery.
+          </p>
+        )}
+
         <Button
           onClick={handleAddToCart}
           disabled={justAdded}
           className="w-full h-13 rounded-xl font-bold text-base transition-all duration-300"
-          variant={justAdded ? "outline" : "default"}
+          variant="outline"
         >
           {justAdded ? (
             <span className="flex items-center gap-2 text-primary">
@@ -332,17 +355,11 @@ const ProductInfo = ({ bundleTier: controlledTier, onBundleTierChange }: Product
           )}
         </Button>
 
-        <Button
-          onClick={handleOrderNow}
-          className="w-full h-13 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-base shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] hover:shadow-[0_8px_30px_hsl(142_70%_45%/0.5)] hover:-translate-y-0.5 transition-all duration-300 mt-3"
-        >
-          <Flame size={18} />
-          Order Now
-        </Button>
-
-        <p className="text-xs text-center text-muted-foreground">
-          🛒 Add to bag and check out with Cash on Delivery • Delivery across Pakistan in 3–5 days
-        </p>
+        {!isDigital && (
+          <p className="text-xs text-center text-muted-foreground">
+            Pay in cash when your order arrives • Delivery across Pakistan in 3–5 days • 7-day easy returns
+          </p>
+        )}
         <p className="text-xs text-center text-muted-foreground">
           Questions?{" "}
           <a

@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   CheckCircle2, Truck, Package, Clock, XCircle, RotateCcw, MessageCircle,
-  Mail, Copy, MapPin, Wallet, ClipboardList, Plus, AlertTriangle, Send,
+  Mail, Copy, MapPin, Wallet, ClipboardList, Plus, AlertTriangle, Send, Star,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPKR, parsePriceToNumber } from "@/lib/productStore";
@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   ORDER_PIPELINE, ORDER_STATUS_META, statusLabel, nextActionsFor, pipelineIndex,
   fetchOrderEvents, logOrderEvent, runWorkflowStep, prepareWhatsAppConfirmation,
-  confirmationMailto, returnWindowFor, formatDateTime, formatDate, hoursSince, eventLabel,
+  confirmationMailto, buildReviewRequestMessage, returnWindowFor, formatDateTime, formatDate, hoursSince, eventLabel,
   type WorkflowOrder, type WorkflowAction, type OrderEvent,
 } from "@/lib/adminWorkflow";
 
@@ -72,6 +72,7 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
   const [editingAddress, setEditingAddress] = useState(false);
   const [addressDraft, setAddressDraft] = useState({ line1: "", line2: "", city: "" });
   const [copied, setCopied] = useState(false);
+  const [copiedReview, setCopiedReview] = useState(false);
   const [trackingDraft, setTrackingDraft] = useState({ number: "", carrier: "" });
   const [markazDraft, setMarkazDraft] = useState({ id: "", status: "", expected: "" });
   const [payoutDraft, setPayoutDraft] = useState({ method: "", reference: "" });
@@ -154,6 +155,26 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
       await loadEvents();
       toast({ title: kind === "sent" ? "Marked as sent" : kind === "reminder" ? "Reminder logged" : "Last call logged" });
     }
+  };
+
+  // --- Review request (after delivery, by hand via WhatsApp Web) ---
+  const reviewMessage = buildReviewRequestMessage(order);
+
+  const copyReviewMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(reviewMessage);
+      setCopiedReview(true);
+      setTimeout(() => setCopiedReview(false), 2000);
+      toast({ title: "Review request copied — send it from the business WhatsApp" });
+    } catch {
+      toast({ title: "Copy failed — select the text manually", variant: "destructive" });
+    }
+  };
+
+  const logReviewAsked = async () => {
+    await logOrderEvent(order.id, "review_requested", "Asked on WhatsApp via WhatsApp Web after delivery");
+    await loadEvents();
+    toast({ title: "Review request logged" });
   };
 
   const saveAddress = async () => {
@@ -266,7 +287,7 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
                 <p className="text-xs text-muted-foreground">
                   Move to <span className="font-semibold text-foreground">“{statusLabel(activeAction.to)}”</span>.
                   {activeAction.id === "markaz" && " The Markaz order must already be placed — paste its ID here."}
-                  {activeAction.id === "deliver" && " Only do this when the courier actually delivered and the cash was collected."}
+                  {activeAction.id === "deliver" && " Only do this when the courier actually delivered and the cash was collected. After marking delivered, ask the customer for a review — see the review card below."}
                 </p>
                 {activeAction.requires.map((f) => (
                   <div key={f.key}>
@@ -348,6 +369,32 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
             No Markaz order until the customer replies 1 (confirm). Reply 2 = change the address below, reply 3 = cancel with a reason.
           </p>
         </div>
+
+        {/* Ask for a review — only after delivery. Real customer reviews
+            are what build trust for the next buyer. Sent by hand via
+            WhatsApp Web, never auto-sent. */}
+        {["delivered", "payout_received", "closed"].includes(order.status) && (
+          <div className="glass-card p-4 space-y-3">
+            <p className="text-[11px] uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
+              <Star className="w-3 h-3" /> Ask for a review — WhatsApp
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Delivered — now ask the customer for a quick review of the product. Send it from the business WhatsApp, then log it here.
+            </p>
+            <div className="rounded-md bg-background/60 border border-border/50 p-3">
+              <p className="text-[11px] text-muted-foreground mb-2">Message to send to {order.customer_phone || "the customer"}:</p>
+              <p className="text-xs text-foreground whitespace-pre-wrap">{reviewMessage}</p>
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              <Button size="sm" variant="outline" onClick={copyReviewMessage} className="gap-1.5">
+                <Copy className="w-3.5 h-3.5" /> {copiedReview ? "Copied" : "Copy review request"}
+              </Button>
+              <Button size="sm" variant="outline" onClick={logReviewAsked} className="gap-1.5">
+                <Send className="w-3.5 h-3.5" /> Log review asked
+              </Button>
+            </div>
+          </div>
+        )}
 
         {/* Customer + address */}
         <div className="grid sm:grid-cols-2 gap-4 text-sm">
