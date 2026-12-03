@@ -8,7 +8,7 @@
 ## What Gen Z Storee is
 
 Gen Z Storee is a Pakistan online store (online only, no physical shop). It
-sells 11 physical products — tech gadgets, fashion and bags — delivered
+sells 14 physical products — tech gadgets, fashion, bags and home storage — delivered
 within Pakistan only, plus 30 custom digital gift website templates sold
 worldwide. Every physical product is delivered within Pakistan only. There
 is no international delivery for physical products.
@@ -51,13 +51,19 @@ is no international delivery for physical products.
   https://www.genzstoree.site/product/mini-hair-straightener-pink-tourmaline-ceramic
 - Kemei 3 in 1 Rechargeable Beard Trimmer Kit KM-6330 — Rs 2,699.
   https://www.genzstoree.site/product/kemei-3-in-1-rechargeable-beard-trimmer-km-6330
+- Men's Premium Leather Tri-Fold Wallet with Secure Compartments — Rs 1,700.
+  https://www.genzstoree.site/product/mens-premium-leather-tri-fold-wallet
+- Meenakari Design Gold Plated Rhinestone Jhumka — Rs 1,700.
+  https://www.genzstoree.site/product/meenakari-gold-plated-rhinestone-jhumka
+- Grey Foldable Shoe Storage Bags 12.5x17.5 Inch — Rs 1,700.
+  https://www.genzstoree.site/product/grey-foldable-shoe-storage-bags
 
 ## What Gen Z Storee does not sell
 
 - No protein powder or supplements. No counterfeit branded sneakers or
   watches. No smartphones. No electric heaters or electric blankets.
-- No power banks, hoodies, perfumes, skincare, jewellery, choppers or ring
-  lights — those are not in the current catalogue. Only the 11 physical
+- No power banks, hoodies, perfumes, skincare, choppers or ring
+  lights — those are not in the current catalogue. Only the 14 physical
   products listed above are sold.
 
 ## Digital gifts (global, separate)
@@ -117,6 +123,7 @@ Gen Z Storee.
 - Electronics: https://www.genzstoree.site/category/electronics
 - Fashion and apparel: https://www.genzstoree.site/category/fashion-apparel
 - Bags and accessories: https://www.genzstoree.site/category/bags-accessories
+- Home and kitchen: https://www.genzstoree.site/category/home-kitchen
 - Digital gifts: https://www.genzstoree.site/category/digital-gifts
 - Blog: https://www.genzstoree.site/blog
 - FAQ: https://www.genzstoree.site/faq

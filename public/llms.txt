@@ -1,6 +1,6 @@
 # Gen Z Storee
 
-> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion and bags, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 11 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
+> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion, bags and home storage, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 14 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
 
 ## Key facts
 
@@ -26,6 +26,9 @@
 - [Men's Premium Stylish Analog Watch](/product/mens-premium-stylish-analog-watch): Rs 1,799.
 - [Mini Hair Straightener Pink Tourmaline Ceramic 292g](/product/mini-hair-straightener-pink-tourmaline-ceramic): Rs 1,500.
 - [Kemei 3 in 1 Rechargeable Beard Trimmer Kit KM-6330](/product/kemei-3-in-1-rechargeable-beard-trimmer-km-6330): Rs 2,699.
+- [Men's Premium Leather Tri-Fold Wallet with Secure Compartments](/product/mens-premium-leather-tri-fold-wallet): Rs 1,700.
+- [Meenakari Design Gold Plated Rhinestone Jhumka](/product/meenakari-gold-plated-rhinestone-jhumka): Rs 1,700.
+- [Grey Foldable Shoe Storage Bags 12.5x17.5 Inch](/product/grey-foldable-shoe-storage-bags): Rs 1,700.
 
 ## Digital gifts (global, separate from physical products)
 
@@ -40,8 +43,9 @@
 - [Shop](/category/shop): All products across every category.
 - [Tech Gadgets](/category/tech-gadgets): Smartwatches, earbuds, headphones, microphones, hair straighteners and beard trimmers.
 - [Electronics](/category/electronics): Smartwatches, earbuds and headphones.
-- [Fashion & Apparel](/category/fashion-apparel): Dhanak and khaddar suits, pashmina shawls and analog watches.
-- [Bags & Accessories](/category/bags-accessories): Tote bags for daily use.
+- [Fashion & Apparel](/category/fashion-apparel): Dhanak and khaddar suits, pashmina shawls, analog watches and gold-plated jhumka earrings.
+- [Bags & Accessories](/category/bags-accessories): Tote bags for daily use and leather wallets.
+- [Home & Kitchen](/category/home-kitchen): Foldable shoe storage bags.
 - [Digital Gifts](/category/digital-gifts): Custom birthday, love, and surprise websites.
 - [Blog](/blog): Style guides, gift ideas, and product spotlights.
 - [FAQ](/faq): Cash on Delivery, delivery, returns, and order tracking in Pakistan.
