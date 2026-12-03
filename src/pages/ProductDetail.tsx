@@ -75,6 +75,21 @@ const ProductDetail = () => {
     return <DigitalGiftDetail />;
   }
 
+  // While the product is still loading, show a neutral loading state — never
+  // the physical layout. (A digital gift used to flash the physical
+  // "Order Now — Cash on Delivery" format for a second before swapping.)
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="flex items-center justify-center h-[60vh]">
+          <div className="animate-pulse text-muted-foreground">Loading...</div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
   // A missing product is a real 404, not a fake generic page.
   if (!isLoading && !product) {
     return (

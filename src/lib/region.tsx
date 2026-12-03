@@ -253,7 +253,11 @@ const RegionContext = createContext<RegionContextValue>({
 });
 
 export function RegionProvider({ children }: { children: ReactNode }) {
-  const [countryCode, setCountryCode] = useState<string>(() => readStoredCountry() || "US");
+  // Start from the device timezone when there is no stored choice — it is
+  // instant and local, so a visitor in Pakistan sees PKR from the first
+  // paint instead of the US dollar tier while IP detection runs. The IP
+  // detection below still refines this (it is authoritative when it succeeds).
+  const [countryCode, setCountryCode] = useState<string>(() => readStoredCountry() || countryCodeFromTimezone() || "US");
   const [detecting, setDetecting] = useState(false);
 
   useEffect(() => {

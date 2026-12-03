@@ -348,10 +348,17 @@ async function main() {
     ];
     const body = staticBlock(
       h1(p.name) +
-        para(`${priceText(p)}${digital ? "" : " — Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns."}`) +
+        // Digital products: no price in the static text — the visitor's
+        // local price is rendered by the app once it loads (the JSON-LD
+        // above still carries the USD tier for crawlers). Showing the USD
+        // price here made every visitor see $ first, then a flicker to
+        // their own currency.
+        (digital
+          ? para("Price shown in your local currency once the page loads.")
+          : para(`${priceText(p)} — Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns.`)) +
         para(p.description || "") +
         (digital
-          ? para("Custom digital gift website, personalised and delivered as a live link on WhatsApp, ready in a few hours. Prices are shown in USD here; the site shows your local price (PKR in Pakistan, INR in India, GBP in the UK, USD in the Gulf).")
+          ? para("Custom digital gift website, personalised and delivered as a live link on WhatsApp, ready in a few hours. The price is shown in your local currency (PKR in Pakistan, INR in India, GBP in the UK, USD in the US and Gulf).")
           : para("Order on the website. Pay in cash when your order arrives — no online payment.")) +
         linkList([
           [p.category, `/category/${slugify(p.category)}`],
