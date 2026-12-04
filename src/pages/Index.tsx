@@ -2,6 +2,11 @@ import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import HeroSlider from "../components/content/HeroSlider";
 import FeaturedProducts from "../components/content/FeaturedProducts";
+import ShopByCategory from "../components/content/ShopByCategory";
+import WinterCollection from "../components/content/WinterCollection";
+import WhyShopWithUs from "../components/content/WhyShopWithUs";
+import Testimonials from "../components/content/Testimonials";
+import FollowUs from "../components/content/FollowUs";
 
 import BestSellers from "../components/content/BestSellers";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
@@ -46,7 +51,23 @@ const Index = () => {
         <HeroSlider />
 
         <RevealOnScroll>
+          <ShopByCategory />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
           <FeaturedProducts />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <WinterCollection />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <WhyShopWithUs />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <Testimonials />
         </RevealOnScroll>
 
         <RevealOnScroll>
@@ -55,6 +76,10 @@ const Index = () => {
 
         <RevealOnScroll direction="scale">
           <FlashSaleCTA />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <FollowUs />
         </RevealOnScroll>
       </main>
 

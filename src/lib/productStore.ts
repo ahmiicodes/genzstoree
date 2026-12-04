@@ -422,6 +422,78 @@ export async function getProductReviewStats(productId: string): Promise<ProductR
   };
 }
 
+export interface HomepageReview {
+  id: string;
+  reviewer_name: string;
+  rating: number;
+  comment: string;
+  created_at: string;
+  product_name: string;
+  product_slug: string | null;
+  product_image: string | null;
+}
+
+export interface HomepageReviewsData {
+  reviews: HomepageReview[];
+  totalCount: number;
+  averageRating: number;
+}
+
+// Homepage reviews (Dec 2026): the 6 genuine, clean, approved buyer
+// reviews chosen for the homepage. Every other approved review still shows
+// on its own product page. Never invent a review: add a new ID here only
+// after a real customer review is approved in the admin panel.
+const HOMEPAGE_REVIEW_IDS = [
+  "a25f75a5-357c-4cda-8ead-efd65a190e6c", // Fashion Hub — Mini Hair Straightener
+  "cc1bd574-4c45-406a-a060-c8afd7ea6d09", // Mehak — Mini Hair Straightener
+  "cf125960-cd63-4eb3-bc6f-f444044839d7", // Laiba Mustafa — Rexine Tote Bag
+  "d3a13c74-e06b-477a-b732-422f60d3d108", // STYLE STORE HUB — Leather Wallet
+  "472ba4d8-ea8b-42ca-889b-a43a73188829", // YM Shopping Centre — Leather Wallet
+  "5c79705e-3614-49f0-8005-9588a7e68020", // Ziba and Zouq closet — Leather Wallet
+];
+
+export async function getHomepageReviews(): Promise<HomepageReviewsData> {
+  const { data: all, error: allError } = await supabase
+    .from("reviews")
+    .select("rating")
+    .eq("is_approved", true);
+  if (allError) return { reviews: [], totalCount: 0, averageRating: 0 };
+  const ratings = (all ?? [])
+    .map((r: any) => r.rating)
+    .filter((r: any) => typeof r === "number");
+  const totalCount = ratings.length;
+  const averageRating = totalCount
+    ? Number((ratings.reduce((a: number, b: number) => a + b, 0) / totalCount).toFixed(1))
+    : 0;
+
+  const { data, error } = await supabase
+    .from("reviews")
+    .select("id, reviewer_name, rating, comment, created_at, product_id")
+    .in("id", HOMEPAGE_REVIEW_IDS)
+    .eq("is_approved", true);
+  if (error || !data) return { reviews: [], totalCount, averageRating };
+
+  const products = await getProducts();
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const reviews = HOMEPAGE_REVIEW_IDS
+    .map((id) => (data as any[]).find((r) => r.id === id))
+    .filter((r: any) => !!r && !!r.comment)
+    .map((r: any) => {
+      const p = byId.get(r.product_id);
+      return {
+        id: r.id,
+        reviewer_name: r.reviewer_name,
+        rating: r.rating,
+        comment: r.comment as string,
+        created_at: r.created_at,
+        product_name: p?.name ?? "Gen Z Storee",
+        product_slug: p?.slug ?? null,
+        product_image: p?.image ?? null,
+      } satisfies HomepageReview;
+    });
+  return { reviews, totalCount, averageRating };
+}
+
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
   const { videos, ...rest } = product;
   const insertData = { ...rest, videos: videos || [], slug: rest.slug || productSlug(rest.name) };
