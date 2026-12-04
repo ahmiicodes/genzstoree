@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { CartProvider } from "./lib/cartStore";
 import { RegionProvider } from "./lib/region";
@@ -46,6 +46,14 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const DigitalGiftCustomize = lazy(() => import("./pages/DigitalGiftCustomize"));
 
 const queryClient = new QueryClient();
+
+// The chat button is for shoppers only: on /admin and /admin/dashboard it
+// floated over the admin panel's own buttons, so it stays hidden there.
+const StorefrontChatBot = () => {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return null;
+  return <ChatBot />;
+};
 
 const PageFallback = () => (
   <div className="min-h-screen bg-background flex items-center justify-center">
@@ -101,7 +109,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
-          <ChatBot />
+          <StorefrontChatBot />
           <CookieConsentBanner />
         </BrowserRouter>
       </TooltipProvider>
