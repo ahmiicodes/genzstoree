@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
+import { pickRandomForSection, getShuffleBucket } from "@/lib/homepageShuffle";
 import { priceDisplayFor, useRegion } from "@/lib/region";
 import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
@@ -10,26 +11,24 @@ const FeaturedProducts = () => {
   const { region } = useRegion();
 
   useEffect(() => {
-    getProducts().then(all => {
-      const withImages = all.filter(p => p.image);
-      // Mix products from different categories
-      const byCategory: Record<string, Product[]> = {};
-      withImages.forEach(p => {
-        if (!byCategory[p.category]) byCategory[p.category] = [];
-        byCategory[p.category].push(p);
+    // Random 8, reshuffled every 10 minutes (same set for all visitors
+    // in the same 10-minute window — see homepageShuffle.ts). Re-checks
+    // on a timer so an open page rolls to the new set without a reload.
+    let bucket = getShuffleBucket();
+    const load = () =>
+      getProducts().then((all) => {
+        const withImages = all.filter((p) => p.image);
+        setProducts(pickRandomForSection(withImages, "featured", 8));
       });
-      const categories = Object.keys(byCategory);
-      const mixed: Product[] = [];
-      let idx = 0;
-      while (mixed.length < 8 && idx < withImages.length) {
-        for (const cat of categories) {
-          if (mixed.length >= 8) break;
-          if (byCategory[cat][idx]) mixed.push(byCategory[cat][idx]);
-        }
-        idx++;
+    load();
+    const timer = setInterval(() => {
+      const next = getShuffleBucket();
+      if (next !== bucket) {
+        bucket = next;
+        load();
       }
-      setProducts(mixed);
-    });
+    }, 30000);
+    return () => clearInterval(timer);
   }, []);
 
   if (products.length === 0) return null;

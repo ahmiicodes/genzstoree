@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
+import { pickRandomForSection, getShuffleBucket } from "@/lib/homepageShuffle";
 import { priceDisplayFor, useRegion } from "@/lib/region";
 import { ArrowRight, Snowflake } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
@@ -15,12 +16,25 @@ const WinterCollection = () => {
   const { region } = useRegion();
 
   useEffect(() => {
-    getProducts().then((all) => {
-      const winter = all.filter((p) =>
-        WINTER_KEYWORDS.some((keyword) => p.name.toLowerCase().includes(keyword))
-      );
-      setProducts(winter.slice(0, 8));
-    });
+    // Random winter picks, reshuffled every 10 minutes (same set for
+    // all visitors in the same 10-minute window — see homepageShuffle.ts).
+    let bucket = getShuffleBucket();
+    const load = () =>
+      getProducts().then((all) => {
+        const winter = all.filter((p) =>
+          WINTER_KEYWORDS.some((keyword) => p.name.toLowerCase().includes(keyword))
+        );
+        setProducts(pickRandomForSection(winter, "winter", 8));
+      });
+    load();
+    const timer = setInterval(() => {
+      const next = getShuffleBucket();
+      if (next !== bucket) {
+        bucket = next;
+        load();
+      }
+    }, 30000);
+    return () => clearInterval(timer);
   }, []);
 
   if (products.length === 0) return null;

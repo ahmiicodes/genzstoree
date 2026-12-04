@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProducts, type Product } from "@/lib/productStore";
+import { pickRandomForSection, getShuffleBucket } from "@/lib/homepageShuffle";
 import { priceDisplayFor, useRegion } from "@/lib/region";
 import { ArrowRight } from "lucide-react";
 import ProductImage from "@/components/product/ProductImage";
@@ -10,30 +11,30 @@ const BestSellers = () => {
   const { region } = useRegion();
 
   useEffect(() => {
-    getProducts().then(all => {
-      // Physical products only — digital gifts have their own section and
-      // would otherwise dominate this list (all 27 paid ones are 50% off).
-      const withImages = all.filter(p => p.image && p.category !== "Digital Gifts");
-      const discounted = withImages.filter(p => p.discount_percent && p.discount_percent > 0);
-      const pool = discounted.length > 0 ? discounted : withImages;
-      // Mix products from different categories
-      const byCategory: Record<string, Product[]> = {};
-      pool.forEach(p => {
-        if (!byCategory[p.category]) byCategory[p.category] = [];
-        byCategory[p.category].push(p);
+    // Random 6, reshuffled every 10 minutes (same set for all visitors
+    // in the same 10-minute window — see homepageShuffle.ts). Note: this
+    // section is labelled "Best Sellers" but there is no sales data
+    // behind it yet — it picks from the same discounted physical pool
+    // as before, just in random order now.
+    let bucket = getShuffleBucket();
+    const load = () =>
+      getProducts().then((all) => {
+        // Physical products only — digital gifts have their own section and
+        // would otherwise dominate this list (all 27 paid ones are 50% off).
+        const withImages = all.filter((p) => p.image && p.category !== "Digital Gifts");
+        const discounted = withImages.filter((p) => p.discount_percent && p.discount_percent > 0);
+        const pool = discounted.length > 0 ? discounted : withImages;
+        setProducts(pickRandomForSection(pool, "bestsellers", 6));
       });
-      const categories = Object.keys(byCategory);
-      const mixed: Product[] = [];
-      let idx = 0;
-      while (mixed.length < 6 && idx < pool.length) {
-        for (const cat of categories) {
-          if (mixed.length >= 6) break;
-          if (byCategory[cat][idx]) mixed.push(byCategory[cat][idx]);
-        }
-        idx++;
+    load();
+    const timer = setInterval(() => {
+      const next = getShuffleBucket();
+      if (next !== bucket) {
+        bucket = next;
+        load();
       }
-      setProducts(mixed);
-    });
+    }, 30000);
+    return () => clearInterval(timer);
   }, []);
 
   if (products.length === 0) return null;
