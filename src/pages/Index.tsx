@@ -8,7 +8,6 @@ import WhyShopWithUs from "../components/content/WhyShopWithUs";
 import Testimonials from "../components/content/Testimonials";
 import FollowUs from "../components/content/FollowUs";
 
-import BestSellers from "../components/content/BestSellers";
 import FlashSaleCTA from "../components/content/FlashSaleCTA";
 import RevealOnScroll from "../components/RevealOnScroll";
 import SEOHead from "../components/SEOHead";
@@ -70,10 +69,7 @@ const Index = () => {
           <Testimonials />
         </RevealOnScroll>
 
-        <RevealOnScroll>
-          <BestSellers />
-        </RevealOnScroll>
-
+        
         <RevealOnScroll direction="scale">
           <FlashSaleCTA />
         </RevealOnScroll>
