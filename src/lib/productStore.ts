@@ -494,15 +494,34 @@ export async function getHomepageReviews(): Promise<HomepageReviewsData> {
   return { reviews, totalCount, averageRating };
 }
 
+/**
+ * Fee columns are NOT NULL with a DB default (migration
+ * 20261201000000_pakistan_fields: delivery_fee_pkr numeric NOT NULL
+ * DEFAULT 165, cod_fee_pkr numeric NOT NULL DEFAULT 50), and the admin
+ * form labels them "blank = 165" / "blank = 50" — but the form sends an
+ * explicit null when they are left blank, and Postgres treats an explicit
+ * NULL as a value, not as "use the default": the insert is rejected with
+ * "null value in column violates not-null constraint" while the UI still
+ * showed "Product added". Dropping a null fee key lets the DB default
+ * apply on insert and preserves the stored fee on update. This is the
+ * single chokepoint for every product write (form add, CSV batch, edit).
+ */
+export function sanitizeProductWrite<T extends { delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null }>(row: T): T {
+  const out = { ...row };
+  if (out.delivery_fee_pkr === null || out.delivery_fee_pkr === undefined) delete out.delivery_fee_pkr;
+  if (out.cod_fee_pkr === null || out.cod_fee_pkr === undefined) delete out.cod_fee_pkr;
+  return out;
+}
+
 export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'updated_at'>): Promise<Product | null> {
   const { videos, ...rest } = product;
-  const insertData = { ...rest, videos: videos || [], slug: rest.slug || productSlug(rest.name) };
+  const insertData = sanitizeProductWrite({ ...rest, videos: videos || [], slug: rest.slug || productSlug(rest.name) });
   const { data, error } = await supabase
     .from('products')
     .insert(insertData as any)
     .select()
     .single();
-  
+
   if (error) {
     console.error('Error adding product:', error);
     return null;
@@ -513,7 +532,7 @@ export async function addProduct(product: Omit<Product, 'id' | 'created_at' | 'u
 export async function addProductsBatch(products: Omit<Product, 'id' | 'created_at' | 'updated_at'>[]): Promise<number> {
   let inserted = 0;
   const batchSize = 50;
-  const mapped = products.map(p => ({ ...p, videos: p.videos || [] }));
+  const mapped = products.map(p => sanitizeProductWrite({ ...p, videos: p.videos || [] }));
   for (let i = 0; i < mapped.length; i += batchSize) {
     const batch = mapped.slice(i, i + batchSize);
     const { error } = await supabase.from('products').insert(batch as any);
@@ -526,7 +545,7 @@ export async function addProductsBatch(products: Omit<Product, 'id' | 'created_a
 export async function updateProduct(id: string, updates: Partial<Product>): Promise<boolean> {
   const { error } = await supabase
     .from('products')
-    .update({ ...updates, updated_at: new Date().toISOString() } as any)
+    .update({ ...sanitizeProductWrite(updates as { delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null }), updated_at: new Date().toISOString() } as any)
     .eq('id', id);
   
   if (error) {
