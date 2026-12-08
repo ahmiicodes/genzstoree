@@ -231,10 +231,20 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     };
 
     if (editingId) {
-      await updateProduct(editingId, payload);
+      const ok = await updateProduct(editingId, payload);
+      if (!ok) {
+        // Do not close the dialog: the form entries must not be lost.
+        toast({ title: "Could not save product", description: "The product was not saved — the database rejected the save. See the browser console for the error.", variant: "destructive" });
+        return;
+      }
       toast({ title: "Product updated" });
     } else {
-      await addProduct({ ...payload, colors: [] });
+      const saved = await addProduct({ ...payload, colors: [] });
+      if (!saved) {
+        // Do not close the dialog: the form entries must not be lost.
+        toast({ title: "Could not save product", description: "The product was not saved — the database rejected the save. See the browser console for the error.", variant: "destructive" });
+        return;
+      }
       toast({ title: "Product added" });
     }
     await onRefresh();
@@ -311,6 +321,11 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
         return;
       }
       const count = await addProductsBatch(result.valid);
+      if (count === 0) {
+        toast({ title: "Nothing imported", description: "The database rejected every row — see the browser console for the error. Nothing was saved.", variant: "destructive" });
+        setBulkLoading(false);
+        return;
+      }
       toast({ title: `${count} products imported!` });
       setBulkImportOpen(false);
       setBulkCsv("");
