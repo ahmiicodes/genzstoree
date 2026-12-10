@@ -1,6 +1,6 @@
 # Gen Z Storee
 
-> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion, bags and home storage, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 14 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
+> Gen Z Storee is a Pakistan online store. Physical products: tech gadgets, fashion, beauty and skincare, perfumes, bags and home storage, delivered in Pakistan only, Cash on Delivery (COD) only, delivery in 3–5 days. Digital gifts: custom birthday, anniversary, proposal and love websites, sold worldwide and ordered via WhatsApp. The catalogue is small and exact — 25 physical products and 30 digital gift templates (see /llms-full.txt for the full list with prices).
 
 ## Key facts
 
@@ -19,16 +19,27 @@
 - [P9 Wireless Bluetooth Headphones](/product/p9-wireless-bluetooth-headphones): Rs 1,800.
 - [M10 Wireless Earbuds](/product/m10-wireless-earbuds): Rs 1,800.
 - [K8 Type-C Wireless Microphone](/product/k8-type-c-wireless-microphone): Rs 2,000.
-- [Mustard Dhanak 3-Piece Unstitched Suit for Women](/product/mustard-dhanak-3-piece-unstitched-suit): Rs 3,500.
-- [Men's Winter Wool Pashmina Shawl - 2.5 Yards](/product/mens-winter-wool-pashmina-shawl): Rs 2,200.
-- [Blue Rexine Tote Bag for Women Daily Use](/product/rexine-tote-bag-for-women-daily-use): Rs 2,500.
-- [Elegant 3 Pcs Women's Unstitched Khaddar Digital Print Suit](/product/womens-khaddar-3-piece-unstitched-suit): Rs 3,500.
-- [Men's Premium Stylish Analog Watch](/product/mens-premium-stylish-analog-watch): Rs 1,799.
 - [Mini Hair Straightener Pink Tourmaline Ceramic 292g](/product/mini-hair-straightener-pink-tourmaline-ceramic): Rs 1,500.
 - [Kemei 3 in 1 Rechargeable Beard Trimmer Kit KM-6330](/product/kemei-3-in-1-rechargeable-beard-trimmer-km-6330): Rs 2,699.
-- [Men's Premium Leather Tri-Fold Wallet with Secure Compartments](/product/mens-premium-leather-tri-fold-wallet): Rs 1,700.
+- [Mustard Dhanak 3-Piece Unstitched Suit for Women](/product/mustard-dhanak-3-piece-unstitched-suit): Rs 3,500.
+- [Elegant 3 Pcs Women's Unstitched Khaddar Digital Print Suit](/product/womens-khaddar-3-piece-unstitched-suit): Rs 3,500.
+- [Men's Winter Wool Pashmina Shawl - 2.5 Yards](/product/mens-winter-wool-pashmina-shawl): Rs 2,200.
+- [Women's Pashmina Wool Zari Tilla Shawl](/product/womens-pashmina-wool-zari-tilla-shawl): Rs 2,100.
+- [Ninja Black Fleece Zipper Hoodie for Men](/product/ninja-black-fleece-zipper-hoodie-for-men-pakistan): Rs 1,599.
+- [Men's Wool Thermal Suit — Black](/product/men-wool-thermal-suit-black): Rs 2,000.
+- [Women's Embroidered PU Khussa, Black Gold](/product/women-s-embroidered-pu-khussa-black-gold-pakistan): Rs 1,199.
+- [Men's Premium Stylish Analog Watch](/product/mens-premium-stylish-analog-watch): Rs 1,799.
 - [Meenakari Design Gold Plated Rhinestone Jhumka](/product/meenakari-gold-plated-rhinestone-jhumka): Rs 1,700.
+- [Men's Premium Leather Tri-Fold Wallet with Secure Compartments](/product/mens-premium-leather-tri-fold-wallet): Rs 1,700.
+- [Blue Rexine Tote Bag for Women Daily Use](/product/rexine-tote-bag-for-women-daily-use): Rs 2,500.
+- [Blue Quilted PU Leather Crossbody Bag for Girls](/product/blue-quilted-pu-leather-crossbody-bag): Rs 1,800.
 - [Grey Foldable Shoe Storage Bags 12.5x17.5 Inch](/product/grey-foldable-shoe-storage-bags): Rs 1,700.
+- [Fleece Printed Double Bed Blanket — Navy White, Winter Warm](/product/fleece-printed-double-bed-blanket): Rs 3,000.
+- [Dirham Original Long-Lasting Attar Oil — 6 ml](/product/dirham-original-long-lasting-attar-6ml): Rs 1,899.
+- [Teashell 5% Niacinamide Serum](/product/teashell-5-niacinamide-serum-pakistan): Rs 1,099.
+- [Hyaluronic Acid 2% + B5 Face Serum](/product/hyaluronic-acid-2-b5-face-serum-pakistan): Rs 899.
+- [Vitamin C Brightening Serum — Dr Rashel-style, 50ml](/product/vitamin-c-brightening-serum-dr-rashel-style-50ml-pakistan): Rs 1,199.
+- [12-in-1 Makeup Kit for Women](/product/12-in-1-makeup-kit-for-women-pakistan): Rs 2,099.
 
 ## Digital gifts (global, separate from physical products)
 
@@ -43,9 +54,11 @@
 - [Shop](/category/shop): All products across every category.
 - [Tech Gadgets](/category/tech-gadgets): Smartwatches, earbuds, headphones, microphones, hair straighteners and beard trimmers.
 - [Electronics](/category/electronics): Smartwatches, earbuds and headphones.
-- [Fashion & Apparel](/category/fashion-apparel): Dhanak and khaddar suits, pashmina shawls, analog watches and gold-plated jhumka earrings.
-- [Bags & Accessories](/category/bags-accessories): Tote bags for daily use and leather wallets.
-- [Home & Kitchen](/category/home-kitchen): Foldable shoe storage bags.
+- [Fashion & Apparel](/category/fashion-apparel): Dhanak and khaddar suits, pashmina shawls, hoodies, thermal suits, khussa, analog watches and gold-plated jhumka earrings.
+- [Beauty & Skincare](/category/beauty-skincare): Face serums and makeup kits.
+- [Perfumes](/category/perfumes): Attar oils.
+- [Bags & Accessories](/category/bags-accessories): Tote bags, crossbody bags and leather wallets.
+- [Home & Kitchen](/category/home-kitchen): Foldable shoe storage bags and fleece blankets.
 - [Digital Gifts](/category/digital-gifts): Custom birthday, love, and surprise websites.
 - [Blog](/blog): Style guides, gift ideas, and product spotlights.
 - [FAQ](/faq): Cash on Delivery, delivery, returns, and order tracking in Pakistan.

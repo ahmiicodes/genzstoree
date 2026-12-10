@@ -566,8 +566,10 @@ export type Database = {
           description: string | null
           digital_occasion: string | null
           discount_percent: number | null
+          faq: Json | null
           id: string
           image: string | null
+          image_alt: string | null
           images: string[] | null
           is_hidden: boolean
           is_new: boolean | null
@@ -577,6 +579,8 @@ export type Database = {
           markaz_stock_qty: number | null
           markaz_stock_status: string
           markaz_url: string | null
+          meta_description: string | null
+          meta_title: string | null
           name: string
           original_price: string | null
           price: string
@@ -602,8 +606,10 @@ export type Database = {
           description?: string | null
           digital_occasion?: string | null
           discount_percent?: number | null
+          faq?: Json | null
           id?: string
           image?: string | null
+          image_alt?: string | null
           images?: string[] | null
           is_hidden?: boolean
           is_new?: boolean | null
@@ -613,6 +619,8 @@ export type Database = {
           markaz_stock_qty?: number | null
           markaz_stock_status?: string
           markaz_url?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
           name: string
           original_price?: string | null
           price?: string
@@ -637,8 +645,10 @@ export type Database = {
           description?: string | null
           digital_occasion?: string | null
           discount_percent?: number | null
+          faq?: Json | null
           id?: string
           image?: string | null
+          image_alt?: string | null
           images?: string[] | null
           is_hidden?: boolean
           is_new?: boolean | null
@@ -648,6 +658,8 @@ export type Database = {
           markaz_stock_qty?: number | null
           markaz_stock_status?: string
           markaz_url?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
           name?: string
           original_price?: string | null
           price?: string

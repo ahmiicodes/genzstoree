@@ -28,6 +28,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const ProductDetail = () => {
   const { productId } = useParams();
@@ -118,10 +124,19 @@ const ProductDetail = () => {
 
   const productName = product?.name || "Product";
   const productPrice = product ? formatPKR(product.price) : "";
+  // Meta title/description: per-product SEO fields when set (Phase 2A,
+  // seeded from the keyword map), otherwise the existing templates.
+  const productTitle = product?.meta_title?.trim()
+    ? product.meta_title.trim()
+    : `${productName} — Buy Online in Pakistan | Gen Z Storee`;
   // Meta description: one line, under 155 characters so Google does not truncate it.
-  const productDescription = product
-    ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155)
-    : "Shop online at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns.";
+  const productDescription = product?.meta_description?.trim()
+    ? product.meta_description.trim().slice(0, 155)
+    : product
+      ? `Buy ${productName} in Pakistan at ${productPrice}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155)
+      : "Shop online at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns.";
+  // FAQ pairs: only well-formed ones (mapRow normalises them already).
+  const productFaq = product?.faq && product.faq.length > 0 ? product.faq : null;
   const productCategory = product?.category || "Shop";
   const productImage = product?.image || "";
   const productCategorySlug = categorySlug(productCategory);
@@ -195,18 +210,48 @@ const ProductDetail = () => {
         { "@type": "ListItem", "position": 2, "name": productCategory, "item": `https://www.genzstoree.site/category/${productCategorySlug}` },
         { "@type": "ListItem", "position": 3, "name": product.name, "item": `https://www.genzstoree.site${canonicalPath}` }
       ]
-    }
+    },
+    // FAQPage — only when the product has real FAQ pairs (Phase 2A). The
+    // same questions are shown visibly on the page below, as Google requires
+    // FAQ schema content to be visible to the user.
+    ...(productFaq ? [{
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `https://www.genzstoree.site${canonicalPath}#faq`,
+      "mainEntity": productFaq.map((f) => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+      })),
+    }] : []),
+    // HowTo — how to order this product. Same steps for every physical
+    // product (add to cart, check out, pay cash on delivery); the wording
+    // matches the store's own checkout copy, nothing is invented.
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "@id": `https://www.genzstoree.site${canonicalPath}#how-to-order`,
+      "name": `How to order ${product.name} at Gen Z Storee`,
+      "description": `Order ${product.name} online in Pakistan with Cash on Delivery. Delivery in 3–5 days, 7-day returns.`,
+      "totalTime": "PT5M",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Add to cart", "text": `Add ${product.name} to your cart on the Gen Z Storee website.` },
+        { "@type": "HowToStep", "position": 2, "name": "Check out", "text": "Check out with your name, delivery address and phone number. No online payment is needed." },
+        { "@type": "HowToStep", "position": 3, "name": "Pay on delivery", "text": "Pay in cash when your order arrives. Delivery takes 3–5 days across Pakistan." },
+      ],
+    },
   ] : undefined;
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={product ? `${productName} — Buy Online in Pakistan | Gen Z Storee` : "Gen Z Storee — Shop Online in Pakistan | Cash on Delivery"}
+        title={product ? productTitle : "Gen Z Storee — Shop Online in Pakistan | Cash on Delivery"}
         description={productDescription}
         keywords={product ? `buy ${productName} in Pakistan, ${productName} price in Pakistan, ${productCategory} Pakistan, ${productName} Gen Z Storee, Cash on Delivery` : ""}
         canonical={canonicalPath}
         ogType="product"
         ogImage={productImage || undefined}
+        ogImageAlt={product?.image_alt?.trim() || undefined}
         productPrice={product ? salePrice : undefined}
         productCurrency="PKR"
         jsonLd={productJsonLd}
@@ -256,6 +301,23 @@ const ProductDetail = () => {
         {product?.id && (
           <section className="w-full mt-12 lg:mt-20 px-4 md:px-8 lg:px-12">
             <ProductReviews productId={product.id} />
+          </section>
+        )}
+
+        {/* Product FAQ — shown only when the product has FAQ pairs (Phase 2A).
+            The same questions feed the FAQPage JSON-LD above. */}
+        {productFaq && (
+          <section className="w-full mt-12 lg:mt-20 px-4 md:px-8 lg:px-12">
+            <h2 className="text-lg font-bold text-foreground">Frequently asked questions</h2>
+            <p className="text-sm text-muted-foreground mt-1">About the {productName}</p>
+            <Accordion type="single" collapsible className="mt-4 max-w-3xl">
+              {productFaq.map((f, i) => (
+                <AccordionItem key={i} value={`faq-${i}`}>
+                  <AccordionTrigger className="text-left text-sm font-medium">{f.question}</AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">{f.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </section>
         )}
 

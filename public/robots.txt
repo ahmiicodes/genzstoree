@@ -27,6 +27,13 @@ Disallow: /reset-password
 Disallow: /forgot-password
 
 # Block crawl of search/filter query strings (avoid duplicate content)
+# Exception: the homepage SearchAction (index.html JSON-LD) points at
+# /category/shop?q={search_term_string}, so that exact pattern must stay
+# crawlable — otherwise the SearchAction target is blocked and the
+# sitelinks search box cannot work. Robots.txt matching is longest-match:
+# this Allow (24 chars) beats the Disallow below (5 chars) for
+# /category/shop?q=... only; every other query string stays blocked.
+Allow: /category/shop?q=*
 Disallow: /*?*
 
 Sitemap: https://www.genzstoree.site/sitemap.xml

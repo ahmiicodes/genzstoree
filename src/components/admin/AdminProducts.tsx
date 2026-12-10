@@ -36,6 +36,11 @@ const emptyForm = {
   markaz_serial: "", markaz_cost_pkr: "", delivery_fee_pkr: "", cod_fee_pkr: "", bundle_2_discount_pct: "", bundle_3_discount_pct: "",
   returnable: true, return_window_days: "7",
   sizes: [] as { size: string; stock: number }[], stock: "",
+  // Per-product SEO (Phase 2A). All optional — blank means "not set" and the
+  // product page falls back to the templated title/meta. Values come from
+  // the keyword map; never invent a title, description or FAQ here.
+  meta_title: "", meta_description: "", image_alt: "",
+  faq: [] as { question: string; answer: string }[],
 };
 
 interface AdminProductsProps {
@@ -228,6 +233,12 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       return_window_days: form.return_window_days ? parseInt(form.return_window_days) : 7,
       sizes: form.sizes,
       stock: form.stock ? parseInt(form.stock) : null,
+      // SEO: blank = not set (sanitizeProductWrite stores NULL, the page
+      // falls back to the template). Empty FAQ pairs are dropped there too.
+      meta_title: form.meta_title.trim() || null,
+      meta_description: form.meta_description.trim() || null,
+      image_alt: form.image_alt.trim() || null,
+      faq: form.faq.filter((f) => f.question.trim() && f.answer.trim()),
     };
 
     if (editingId) {
@@ -271,6 +282,10 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
       returnable: p.returnable !== false,
       return_window_days: p.return_window_days !== null && p.return_window_days !== undefined ? String(p.return_window_days) : "7",
       sizes: p.sizes || [], stock: p.stock ? String(p.stock) : "",
+      meta_title: p.meta_title || "",
+      meta_description: p.meta_description || "",
+      image_alt: p.image_alt || "",
+      faq: (p.faq || []).map((f) => ({ question: f.question, answer: f.answer })),
     });
     setDialogOpen(true);
   };
@@ -1004,6 +1019,52 @@ const MediaUploadForm = ({
       <div>
         <label className="text-xs text-muted-foreground mb-1 block">Description</label>
         <Textarea placeholder="Product description..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="min-h-[80px]" />
+      </div>
+
+      {/* SEO (Phase 2A) — all optional. Blank = not set: the product page
+          falls back to the templated title/meta. Values come from the
+          keyword map; do not invent titles, descriptions or FAQs. */}
+      <div className="rounded-lg border border-teal-400/20 bg-teal-400/5 p-3 space-y-3">
+        <p className="text-xs font-semibold text-foreground">SEO <span className="font-normal text-muted-foreground">(optional — blank fields fall back to the page template)</span></p>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Meta title ({form.meta_title.length}/60)</label>
+          <Input placeholder="e.g. Mini Hair Straightener Price in Pakistan — Rs 1,500 | Gen Z Storee" value={form.meta_title} onChange={(e) => setForm({ ...form, meta_title: e.target.value })} />
+          <p className="text-[11px] text-muted-foreground mt-1">Shown in Google results. Keep under ~60 characters or Google truncates it.</p>
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Meta description ({form.meta_description.length}/155)</label>
+          <Textarea placeholder="e.g. Buy the Mini Hair Straightener in Pakistan at Rs 1,500. Cash on Delivery, delivery in 3–5 days, 7-day returns." value={form.meta_description} onChange={(e) => setForm({ ...form, meta_description: e.target.value })} className="min-h-[60px]" />
+          <p className="text-[11px] text-muted-foreground mt-1">Shown under the title in Google results. Keep under ~155 characters.</p>
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground mb-1 block">Image alt text</label>
+          <Input placeholder="e.g. Pink mini hair straightener with tourmaline ceramic plates" value={form.image_alt} onChange={(e) => setForm({ ...form, image_alt: e.target.value })} />
+          <p className="text-[11px] text-muted-foreground mt-1">Describes the main product photo for Google Images and screen readers. Blank = product name.</p>
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs text-muted-foreground">Product FAQs <span className="text-foreground/60">({form.faq.length})</span></label>
+            <Button type="button" variant="outline" size="sm" onClick={() => setForm({ ...form, faq: [...form.faq, { question: "", answer: "" }] })} className="text-xs h-7 gap-1">
+              <Plus className="w-3 h-3" /> Add FAQ
+            </Button>
+          </div>
+          <p className="text-[11px] text-muted-foreground">Answer the exact questions buyers ask (price, COD, delivery, how to use, who it is for). Shown on the product page and as FAQ schema for Google/AI answers. Only pairs with both a question and an answer are saved.</p>
+          {form.faq.map((f, i) => (
+            <div key={i} className="rounded-md border border-border/50 bg-background/60 p-2 space-y-2">
+              <div className="flex gap-2 items-center">
+                <Input placeholder={`Question ${i + 1} — e.g. Is Cash on Delivery available?`} value={f.question} onChange={(e) => {
+                  const next = [...form.faq]; next[i] = { ...next[i], question: e.target.value };
+                  setForm({ ...form, faq: next });
+                }} className="flex-1 text-xs" />
+                <Button type="button" variant="ghost" size="icon" onClick={() => setForm({ ...form, faq: form.faq.filter((_, idx) => idx !== i) })} className="h-7 w-7 text-destructive"><X className="w-3 h-3" /></Button>
+              </div>
+              <Textarea placeholder="Answer — keep it short and factual (price, COD, delivery, returns as they really are)." value={f.answer} onChange={(e) => {
+                const next = [...form.faq]; next[i] = { ...next[i], answer: e.target.value };
+                setForm({ ...form, faq: next });
+              }} className="min-h-[48px] text-xs" />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Pricing */}
