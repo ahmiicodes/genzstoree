@@ -7,6 +7,8 @@ interface SEOHeadProps {
   canonical?: string;
   ogImage?: string;
   ogType?: string;
+  /** Alt text for the OG/Twitter image — per-product image_alt when set. */
+  ogImageAlt?: string;
   jsonLd?: object | object[];
   noindex?: boolean;
   /** Product price for Open Graph product tags (ProductDetail only). */
@@ -24,12 +26,14 @@ const SEOHead = ({
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
+  ogImageAlt,
   jsonLd,
   noindex = false,
   productPrice,
   productCurrency = "PKR",
 }: SEOHeadProps) => {
   const fullCanonical = canonical ? `${BASE_URL}${canonical}` : undefined;
+  const imageAlt = ogImageAlt || "Gen Z Storee — Pakistan Online Store, Cash on Delivery";
 
   return (
     <Helmet>
@@ -44,7 +48,7 @@ const SEOHead = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:alt" content="Gen Z Storee — Pakistan Online Store, Cash on Delivery" />
+      <meta property="og:image:alt" content={imageAlt} />
       {fullCanonical && <meta property="og:url" content={fullCanonical} />}
       <meta property="og:site_name" content="Gen Z Storee" />
       <meta property="og:locale" content="en_PK" />
@@ -54,7 +58,7 @@ const SEOHead = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content="Gen Z Storee — Pakistan Online Store, Cash on Delivery" />
+      <meta name="twitter:image:alt" content={imageAlt} />
 
       {/* Open Graph product price (product pages only) */}
       {productPrice !== undefined && (

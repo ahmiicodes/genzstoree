@@ -8,7 +8,8 @@
 ## What Gen Z Storee is
 
 Gen Z Storee is a Pakistan online store (online only, no physical shop). It
-sells 14 physical products — tech gadgets, fashion, bags and home storage — delivered
+sells 25 physical products — tech gadgets, fashion, beauty and skincare,
+perfumes, bags and home storage — delivered
 within Pakistan only, plus 30 custom digital gift website templates sold
 worldwide. Every physical product is delivered within Pakistan only. There
 is no international delivery for physical products.
@@ -37,33 +38,55 @@ is no international delivery for physical products.
   https://www.genzstoree.site/product/m10-wireless-earbuds
 - K8 Type-C Wireless Microphone — 20m Range, 3-in-1 Universal Receiver — Rs 2,000.
   https://www.genzstoree.site/product/k8-type-c-wireless-microphone
-- Mustard Dhanak 3-Piece Unstitched Suit for Women — Rs 3,500.
-  https://www.genzstoree.site/product/mustard-dhanak-3-piece-unstitched-suit
-- Men's Winter Wool Pashmina Shawl - 2.5 Yards — Rs 2,200.
-  https://www.genzstoree.site/product/mens-winter-wool-pashmina-shawl
-- Blue Rexine Tote Bag for Women Daily Use — Rs 2,500.
-  https://www.genzstoree.site/product/rexine-tote-bag-for-women-daily-use
-- Elegant 3 Pcs Women's Unstitched Khaddar Digital Print Suit — Rs 3,500.
-  https://www.genzstoree.site/product/womens-khaddar-3-piece-unstitched-suit
-- Men's Premium Stylish Analog Watch — Rs 1,799.
-  https://www.genzstoree.site/product/mens-premium-stylish-analog-watch
 - Mini Hair Straightener Pink Tourmaline Ceramic 292g — Rs 1,500.
   https://www.genzstoree.site/product/mini-hair-straightener-pink-tourmaline-ceramic
 - Kemei 3 in 1 Rechargeable Beard Trimmer Kit KM-6330 — Rs 2,699.
   https://www.genzstoree.site/product/kemei-3-in-1-rechargeable-beard-trimmer-km-6330
-- Men's Premium Leather Tri-Fold Wallet with Secure Compartments — Rs 1,700.
-  https://www.genzstoree.site/product/mens-premium-leather-tri-fold-wallet
+- Mustard Dhanak 3-Piece Unstitched Suit for Women — Rs 3,500.
+  https://www.genzstoree.site/product/mustard-dhanak-3-piece-unstitched-suit
+- Elegant 3 Pcs Women's Unstitched Khaddar Digital Print Suit — Rs 3,500.
+  https://www.genzstoree.site/product/womens-khaddar-3-piece-unstitched-suit
+- Men's Winter Wool Pashmina Shawl - 2.5 Yards — Rs 2,200.
+  https://www.genzstoree.site/product/mens-winter-wool-pashmina-shawl
+- Women's Pashmina Wool Zari Tilla Shawl — Rs 2,100.
+  https://www.genzstoree.site/product/womens-pashmina-wool-zari-tilla-shawl
+- Ninja Black Fleece Zipper Hoodie for Men — Rs 1,599.
+  https://www.genzstoree.site/product/ninja-black-fleece-zipper-hoodie-for-men-pakistan
+- Men's Wool Thermal Suit — Black — Rs 2,000.
+  https://www.genzstoree.site/product/men-wool-thermal-suit-black
+- Women's Embroidered PU Khussa, Black Gold — Rs 1,199.
+  https://www.genzstoree.site/product/women-s-embroidered-pu-khussa-black-gold-pakistan
+- Men's Premium Stylish Analog Watch — Rs 1,799.
+  https://www.genzstoree.site/product/mens-premium-stylish-analog-watch
 - Meenakari Design Gold Plated Rhinestone Jhumka — Rs 1,700.
   https://www.genzstoree.site/product/meenakari-gold-plated-rhinestone-jhumka
+- Men's Premium Leather Tri-Fold Wallet with Secure Compartments — Rs 1,700.
+  https://www.genzstoree.site/product/mens-premium-leather-tri-fold-wallet
+- Blue Rexine Tote Bag for Women Daily Use — Rs 2,500.
+  https://www.genzstoree.site/product/rexine-tote-bag-for-women-daily-use
+- Blue Quilted PU Leather Crossbody Bag for Girls — Rs 1,800.
+  https://www.genzstoree.site/product/blue-quilted-pu-leather-crossbody-bag
 - Grey Foldable Shoe Storage Bags 12.5x17.5 Inch — Rs 1,700.
   https://www.genzstoree.site/product/grey-foldable-shoe-storage-bags
+- Fleece Printed Double Bed Blanket — Navy White, Winter Warm — Rs 3,000.
+  https://www.genzstoree.site/product/fleece-printed-double-bed-blanket
+- Dirham Original Long-Lasting Attar Oil — 6 ml — Rs 1,899.
+  https://www.genzstoree.site/product/dirham-original-long-lasting-attar-6ml
+- Teashell 5% Niacinamide Serum — Rs 1,099.
+  https://www.genzstoree.site/product/teashell-5-niacinamide-serum-pakistan
+- Hyaluronic Acid 2% + B5 Face Serum — Rs 899.
+  https://www.genzstoree.site/product/hyaluronic-acid-2-b5-face-serum-pakistan
+- Vitamin C Brightening Serum — Dr Rashel-style, 50ml — Rs 1,199.
+  https://www.genzstoree.site/product/vitamin-c-brightening-serum-dr-rashel-style-50ml-pakistan
+- 12-in-1 Makeup Kit for Women — Rs 2,099.
+  https://www.genzstoree.site/product/12-in-1-makeup-kit-for-women-pakistan
 
 ## What Gen Z Storee does not sell
 
 - No protein powder or supplements. No counterfeit branded sneakers or
   watches. No smartphones. No electric heaters or electric blankets.
-- No power banks, hoodies, perfumes, skincare, choppers or ring
-  lights — those are not in the current catalogue. Only the 14 physical
+- No power banks, choppers or ring
+  lights — those are not in the current catalogue. Only the 25 physical
   products listed above are sold.
 
 ## Digital gifts (global, separate)
@@ -124,6 +147,8 @@ Gen Z Storee.
 - Tech gadgets: https://www.genzstoree.site/category/tech-gadgets
 - Electronics: https://www.genzstoree.site/category/electronics
 - Fashion and apparel: https://www.genzstoree.site/category/fashion-apparel
+- Beauty and skincare: https://www.genzstoree.site/category/beauty-skincare
+- Perfumes: https://www.genzstoree.site/category/perfumes
 - Bags and accessories: https://www.genzstoree.site/category/bags-accessories
 - Home and kitchen: https://www.genzstoree.site/category/home-kitchen
 - Digital gifts: https://www.genzstoree.site/category/digital-gifts

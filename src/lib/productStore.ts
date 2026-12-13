@@ -188,6 +188,33 @@ export interface SizeVariant {
   stock: number;
 }
 
+/** One per-product FAQ pair (Phase 2A SEO). Stored as jsonb on products.faq.
+ *  Rendered as a visible FAQ section on the product page and as FAQPage
+ *  JSON-LD. Only pairs with a real question AND answer are used — the rest
+ *  are dropped, never rendered, never invented. */
+export interface ProductFaqItem {
+  question: string;
+  answer: string;
+}
+
+/** Keep only well-formed FAQ pairs (non-empty question + answer, trimmed).
+ *  Accepts whatever Supabase returns (array, null, or junk from an old
+ *  manual edit) and always returns a clean array or null. */
+export function normalizeFaq(value: unknown): ProductFaqItem[] | null {
+  if (!Array.isArray(value)) return null;
+  const items = value
+    .filter(
+      (v): v is { question: unknown; answer: unknown } =>
+        !!v && typeof v === "object" && "question" in v && "answer" in v,
+    )
+    .map((v) => ({
+      question: String(v.question ?? "").trim(),
+      answer: String(v.answer ?? "").trim(),
+    }))
+    .filter((v) => v.question.length > 0 && v.answer.length > 0);
+  return items.length > 0 ? items : null;
+}
+
 /** Exact Ahmii regional prices (regular/sale) per region — never computed
  *  from another region. Gulf has its own LOWER dollar tier; USDT is never
  *  a displayed price (payment method only). */
@@ -237,6 +264,15 @@ export interface Product {
   sizes: SizeVariant[];
   /** Colours available for this product (empty = single colour / not applicable). */
   colors: string[];
+  /** Per-product SEO (Phase 2A). All nullable: NULL means "not set" and the
+   *  page falls back to the templated title/meta. Seeded later from the
+   *  keyword map — never invent a title, description or FAQ here. */
+  meta_title?: string | null;
+  meta_description?: string | null;
+  faq?: ProductFaqItem[] | null;
+  /** Alt text for the primary product image (keyword-bearing, e.g. the
+   *  product name + key feature). Falls back to the product name. */
+  image_alt?: string | null;
   /** Digital Gifts only: exact regional prices (see RegionalPrices). Null for physical products and free templates. */
   regional_prices?: RegionalPrices | null;
   /** Digital Gifts only: live-preview link (paid) or free-generator link (free). Null where Ahmii has none (Love Proposal 3.0). */
@@ -273,6 +309,10 @@ export const categories = [
 const mapRow = (d: any): Product => ({
   ...d,
   slug: d.slug ?? (d.name ? productSlug(d.name) : null),
+  meta_title: d.meta_title ?? null,
+  meta_description: d.meta_description ?? null,
+  faq: normalizeFaq(d.faq),
+  image_alt: d.image_alt ?? null,
   markaz_serial: d.markaz_serial ?? null,
   markaz_cost_pkr: d.markaz_cost_pkr ?? null,
   delivery_fee_pkr: d.delivery_fee_pkr ?? null,
@@ -300,7 +340,7 @@ const mapRow = (d: any): Product => ({
 // uses getAllProductsAdmin() (full columns, admin session).
 // Security: Dec 2026 audit H1.
 export const STOREFRONT_PRODUCT_COLUMNS =
-  "id, name, category, price, original_price, discount_percent, image, images, videos, description, is_new, slug, bundle_2_discount_pct, bundle_3_discount_pct, sizes, colors, stock, regional_prices, demo_url, digital_occasion, returnable, return_window_days";
+  "id, name, category, price, original_price, discount_percent, image, images, videos, description, is_new, slug, bundle_2_discount_pct, bundle_3_discount_pct, sizes, colors, stock, regional_prices, demo_url, digital_occasion, returnable, return_window_days, meta_title, meta_description, faq, image_alt";
 
 // Storefront-facing: hides products marked as hidden
 export async function getProducts(): Promise<Product[]> {
@@ -505,11 +545,23 @@ export async function getHomepageReviews(): Promise<HomepageReviewsData> {
  * showed "Product added". Dropping a null fee key lets the DB default
  * apply on insert and preserves the stored fee on update. This is the
  * single chokepoint for every product write (form add, CSV batch, edit).
+ *
+ * The Phase-2A SEO columns are the opposite case: they are NULLABLE with
+ * no defaults (migration 20261210160000_product_seo_fields), so a blank
+ * admin field is stored as an explicit NULL (clearing the field on edit)
+ * — the key is KEPT, not dropped. Blank strings are normalised to NULL
+ * here so a cleared field reads as "not set" (template fallback) instead
+ * of an empty meta tag, and an empty/blank FAQ list is stored as NULL.
+ * The fee null-dropping behaviour above is unchanged.
  */
-export function sanitizeProductWrite<T extends { delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null }>(row: T): T {
+export function sanitizeProductWrite<T extends { delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null; meta_title?: string | null; meta_description?: string | null; image_alt?: string | null; faq?: ProductFaqItem[] | null }>(row: T): T {
   const out = { ...row };
   if (out.delivery_fee_pkr === null || out.delivery_fee_pkr === undefined) delete out.delivery_fee_pkr;
   if (out.cod_fee_pkr === null || out.cod_fee_pkr === undefined) delete out.cod_fee_pkr;
+  if ("meta_title" in out && (out.meta_title === "" || (typeof out.meta_title === "string" && out.meta_title.trim() === ""))) out.meta_title = null;
+  if ("meta_description" in out && (out.meta_description === "" || (typeof out.meta_description === "string" && out.meta_description.trim() === ""))) out.meta_description = null;
+  if ("image_alt" in out && (out.image_alt === "" || (typeof out.image_alt === "string" && out.image_alt.trim() === ""))) out.image_alt = null;
+  if ("faq" in out) out.faq = normalizeFaq(out.faq);
   return out;
 }
 

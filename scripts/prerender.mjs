@@ -165,6 +165,15 @@ function replaceMeta(html, attr, name, value) {
 
 function buildPage(template, opts) {
   let html = template;
+  // Strip the template's homepage JSON-LD (WebSite / Organization /
+  // OnlineStore / FAQPage from index.html) BEFORE appending this page's
+  // own schema. Without this the homepage's 4-question FAQPage leaked onto
+  // every prerendered product/category/blog page (audit §3, Dec 2026) —
+  // duplicate, misplaced FAQ schema on ~50 URLs. The homepage itself is
+  // dist/index.html and is never passed through buildPage, so its blocks
+  // stay intact there. Static pages re-add their own schema below (the
+  // /faq page re-adds its own FAQPage from FAQ.tsx).
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(opts.title)}</title>`);
   html = replaceMeta(html, "name", "description", opts.description);
   if (opts.keywords) html = replaceMeta(html, "name", "keywords", opts.keywords);
@@ -179,6 +188,10 @@ function buildPage(template, opts) {
   if (opts.ogImage) {
     html = replaceMeta(html, "property", "og:image", opts.ogImage);
     html = replaceMeta(html, "name", "twitter:image", opts.ogImage);
+  }
+  if (opts.ogImageAlt) {
+    html = replaceMeta(html, "property", "og:image:alt", opts.ogImageAlt);
+    html = replaceMeta(html, "name", "twitter:image:alt", opts.ogImageAlt);
   }
   html = replaceMeta(html, "name", "twitter:title", opts.title);
   html = replaceMeta(html, "name", "twitter:description", opts.description);
@@ -237,10 +250,24 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const validUntil = new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0];
 
-  const products = await fetchRows(
-    "products?select=id,slug,name,category,price,original_price,description,image,images,stock,regional_prices,updated_at&is_hidden=eq.false&order=updated_at.desc",
+  // SEO columns (meta_title/meta_description/faq/image_alt) come from the
+  // Phase-2A migration. If it has not been applied to Supabase yet, the
+  // select fails and we fall back to the legacy column list so the build
+  // still prerenders every product with templated meta instead of dropping
+  // to the sitemap fallback.
+  const legacyColumns =
+    "id,slug,name,category,price,original_price,description,image,images,stock,regional_prices,updated_at";
+  let products = await fetchRows(
+    `products?select=${legacyColumns},meta_title,meta_description,faq,image_alt&is_hidden=eq.false&order=updated_at.desc`,
     anonKey,
   );
+  if (!products.length && anonKey) {
+    console.warn("[prerender] product fetch with SEO columns returned nothing — retrying without them (the Phase-2A migration may not be applied yet).");
+    products = await fetchRows(
+      `products?select=${legacyColumns}&is_hidden=eq.false&order=updated_at.desc`,
+      anonKey,
+    );
+  }
   const posts = await fetchRows(
     "blog_posts?select=slug,title,excerpt,meta_description,meta_title,cover_image,created_at,updated_at,content&published=eq.true&order=created_at.desc",
     anonKey,
@@ -279,11 +306,22 @@ async function main() {
       : { price: Number(p.price), currency: "PKR" };
     const title = digital
       ? `${p.name} — Custom Website Template | Gen Z Storee`
-      : `${p.name} — Buy Online in Pakistan | Gen Z Storee`;
+      : (p.meta_title && String(p.meta_title).trim()
+        ? String(p.meta_title).trim()
+        : `${p.name} — Buy Online in Pakistan | Gen Z Storee`);
     const description = digital
       ? `${(p.description || p.name).slice(0, 110)}. Order a custom digital gift website for ${priceText(p)}. Delivered as a live link on WhatsApp, ready in a few hours.`.slice(0, 155)
-      : `Buy ${p.name} in Pakistan at ${money(p.price, "PKR")}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155);
+      : (p.meta_description && String(p.meta_description).trim()
+        ? String(p.meta_description).trim().slice(0, 155)
+        : `Buy ${p.name} in Pakistan at ${money(p.price, "PKR")}. Cash on Delivery, delivery in 3–5 days, 7-day returns.`.slice(0, 155));
     const images = [p.image, ...(p.images || [])].filter(Boolean);
+    // Per-product FAQ (Phase 2A): only well-formed question/answer pairs,
+    // same rule as productStore.ts normalizeFaq.
+    const faq = Array.isArray(p.faq)
+      ? p.faq
+          .filter((f) => f && typeof f === "object" && String(f.question || "").trim() && String(f.answer || "").trim())
+          .map((f) => ({ question: String(f.question).trim(), answer: String(f.answer).trim() }))
+      : [];
     const availability =
       !digital && p.stock !== null && p.stock !== undefined && Number(p.stock) <= 0
         ? "https://schema.org/OutOfStock"
@@ -345,6 +383,36 @@ async function main() {
           { "@type": "ListItem", position: 3, name: p.name, item: `${BASE_URL}${url}` },
         ],
       },
+      // FAQPage — only when the product has real FAQ pairs (same rule as
+      // the React page; the questions are also in the static body below).
+      ...(faq.length
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "@id": `${BASE_URL}${url}#faq`,
+              mainEntity: faq.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ]
+        : []),
+      // HowTo — how to order this product (same steps as the React page).
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": `${BASE_URL}${url}#how-to-order`,
+        name: `How to order ${p.name} at Gen Z Storee`,
+        description: `Order ${p.name} online in Pakistan with Cash on Delivery. Delivery in 3–5 days, 7-day returns.`,
+        totalTime: "PT5M",
+        step: [
+          { "@type": "HowToStep", position: 1, name: "Add to cart", text: `Add ${p.name} to your cart on the Gen Z Storee website.` },
+          { "@type": "HowToStep", position: 2, name: "Check out", text: "Check out with your name, delivery address and phone number. No online payment is needed." },
+          { "@type": "HowToStep", position: 3, name: "Pay on delivery", text: "Pay in cash when your order arrives. Delivery takes 3–5 days across Pakistan." },
+        ],
+      },
     ];
     const body = staticBlock(
       h1(p.name) +
@@ -357,6 +425,9 @@ async function main() {
           ? para("Price shown in your local currency once the page loads.")
           : para(`${priceText(p)} — Cash on Delivery across Pakistan, delivery in 3–5 days, 7-day returns.`)) +
         para(p.description || "") +
+        (faq.length
+          ? faq.map((f) => para(`${f.question} ${f.answer}`)).join("")
+          : "") +
         (digital
           ? para("Custom digital gift website, personalised and delivered as a live link on WhatsApp, ready in a few hours. The price is shown in your local currency (PKR in Pakistan, INR in India, GBP in the UK, USD in the US and Gulf).")
           : para("Order on the website. Pay in cash when your order arrives — no online payment.")) +
@@ -375,6 +446,7 @@ async function main() {
         canonical: url,
         ogType: "product",
         ogImage: images[0] || undefined,
+        ogImageAlt: p.image_alt && String(p.image_alt).trim() ? String(p.image_alt).trim() : undefined,
         productPrice: price,
         productCurrency: currency,
         jsonLd,
