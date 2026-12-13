@@ -6,6 +6,8 @@ import CategoryHeader from "../components/category/CategoryHeader";
 import CategoryTabs from "../components/content/CategoryTabs";
 import FilterSortBar, { type SortOption } from "../components/category/FilterSortBar";
 import ProductGrid from "../components/category/ProductGrid";
+import CategoryGuide, { CategoryAliasNote } from "../components/category/CategoryGuide";
+import { categoryCopy, categoryCopyAlias, categoryCopyAliasLabel } from "@/lib/categoryCopy";
 import SEOHead from "../components/SEOHead";
 import ExploreCategoriesSection from "../components/category/ExploreCategoriesSection";
 import NotFound from "./NotFound";
@@ -173,6 +175,12 @@ const Category = () => {
     return <NotFound />;
   }
 
+  // Buying-guide copy lives on the canonical slug only (see
+  // src/lib/categoryCopy.ts). Alias slugs get a short pointer instead of a
+  // duplicate guide; slugs with no copy get neither.
+  const copy = categoryCopy[slug];
+  const aliasCanonical = !copy ? categoryCopyAlias[slug] : undefined;
+
   const breadcrumbJsonLd = [
     {
       "@context": "https://schema.org",
@@ -191,7 +199,23 @@ const Category = () => {
       "url": `https://www.genzstoree.site/category/${slug}`,
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Gen Z Storee", "url": "https://www.genzstoree.site" }
-    }
+    },
+    // FAQPage for the guide's FAQ block (React path; prerender.mjs emits
+    // the same block for crawlers — see parseCategoryCopy there).
+    ...(copy && copy.faq.length > 0
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": `https://www.genzstoree.site/category/${slug}#faq`,
+            "mainEntity": copy.faq.map((f) => ({
+              "@type": "Question",
+              "name": f.question,
+              "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -210,6 +234,13 @@ const Category = () => {
           category={category || 'All Products'} 
         />
 
+        {aliasCanonical && (
+          <CategoryAliasNote
+            canonicalSlug={aliasCanonical}
+            canonicalLabel={categoryCopyAliasLabel[slug] ?? aliasCanonical}
+          />
+        )}
+
         <CategoryTabs />
         
         <FilterSortBar
@@ -224,6 +255,8 @@ const Category = () => {
         />
 
         <ProductGrid sortBy={sortBy} priceRangeId={priceRangeId} onCountChange={setItemCount} />
+
+        {copy && <CategoryGuide copy={copy} />}
 
         <ExploreCategoriesSection currentCategory={category} />
       </main>

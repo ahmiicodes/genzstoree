@@ -144,6 +144,96 @@ function parseFaqs() {
   }
 }
 
+// Category buying-guide copy from src/lib/categoryCopy.ts (Phase 2B).
+// The data file is written parser-friendly (double-quoted string literals,
+// one per line, no double quotes / square brackets / braces inside copy
+// text), so this stays a plain regex scan like parseCategoryMeta above.
+// Returns { [slug]: { parts: string[] (static HTML fragments, in file
+// order), faq: [{ q, a }] } }. Aliases get no copy here either — the React
+// page renders the pointer; the prerendered alias page keeps the short
+// meta text only.
+function parseCategoryCopy() {
+  const out = {};
+  try {
+    const src = readFileSync(resolve("src/lib/categoryCopy.ts"), "utf8");
+    const unq = (s) => String(s || "").replace(/\\"/g, '"');
+    const stringsIn = (arrBody) =>
+      [...arrBody.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => unq(m[1]));
+    // Top-level entries only: exactly two-space indent, "slug": {
+    const entryRe = /^  "([a-z0-9-]+)": \{$/gm;
+    let em;
+    while ((em = entryRe.exec(src))) {
+      const slug = em[1];
+      // Brace-balanced block starting at the entry's opening brace.
+      let i = em.index + em[0].length - 1; // at "{"
+      let depth = 0;
+      let j = i;
+      for (; j < src.length; j++) {
+        if (src[j] === "{") depth++;
+        else if (src[j] === "}") {
+          depth--;
+          if (depth === 0) break;
+        }
+      }
+      const block = src.slice(i, j + 1);
+      const parts = [];
+      const faq = [];
+      const tokenRe =
+        /intro:\s*"((?:[^"\\]|\\.)*)"|heading:\s*"((?:[^"\\]|\\.)*)"|paragraphs:\s*\[([^\]]*)\]|bullets:\s*\[([^\]]*)\]|ordered:\s*\[([^\]]*)\]|note:\s*"((?:[^"\\]|\\.)*)"|afterProducts:\s*\[([^\]]*)\]|name:\s*"((?:[^"\\]|\\.)*)",\s*price:\s*"((?:[^"\\]|\\.)*)",\s*slug:\s*"((?:[^"\\]|\\.)*)",\s*blurb:\s*"((?:[^"\\]|\\.)*)"(?:,\s*context:\s*"((?:[^"\\]|\\.)*)")?|question:\s*"((?:[^"\\]|\\.)*)",\s*answer:\s*"((?:[^"\\]|\\.)*)"/g;
+      let tm;
+      while ((tm = tokenRe.exec(block))) {
+        if (tm[1] !== undefined) parts.push(para(unq(tm[1])));
+        else if (tm[2] !== undefined) parts.push(h2(unq(tm[2])));
+        else if (tm[3] !== undefined) stringsIn(tm[3]).forEach((s) => parts.push(para(s)));
+        else if (tm[4] !== undefined) parts.push(ulist(stringsIn(tm[4])));
+        else if (tm[5] !== undefined) parts.push(olist(stringsIn(tm[5])));
+        else if (tm[6] !== undefined) parts.push(para(unq(tm[6])));
+        else if (tm[7] !== undefined) stringsIn(tm[7]).forEach((s) => parts.push(para(s)));
+        else if (tm[8] !== undefined) {
+          const name = unq(tm[8]);
+          const price = unq(tm[9]);
+          const pslug = unq(tm[10]);
+          const blurb = unq(tm[11]);
+          const ctx = tm[12] !== undefined ? ` (${unq(tm[12])})` : "";
+          parts.push(
+            h3(`${name} — ${price}`) +
+              para(blurb) +
+              linkList([[`${name} — ${price}${ctx}`, `/product/${pslug}`]]),
+          );
+        } else if (tm[13] !== undefined) {
+          faq.push({ q: unq(tm[13]), a: unq(tm[14]) });
+        }
+      }
+      if (faq.length) {
+        parts.push(h2("Frequently Asked Questions"));
+        for (const f of faq) parts.push(para(`Q: ${f.q}`), para(`A: ${f.a}`));
+      }
+      out[slug] = { parts, faq };
+    }
+  } catch {
+    // No copy — category pages keep the short meta text only.
+  }
+  return out;
+}
+
+// Alias slug -> canonical slug, from categoryCopy.ts (Phase 2B). Alias
+// pages get a short pointer to the canonical guide instead of duplicate copy.
+function parseCategoryCopyAlias() {
+  try {
+    const src = readFileSync(resolve("src/lib/categoryCopy.ts"), "utf8");
+    const start = src.indexOf("export const categoryCopyAlias");
+    if (start === -1) return {};
+    const block = src.slice(start, src.indexOf("};", start));
+    const out = {};
+    for (const m of block.matchAll(/"?([a-z0-9-]+)"?:\s*"([a-z0-9-]+)"/g)) {
+      out[m[1]] = m[2];
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 const stripMd = (s) =>
   String(s || "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -226,7 +316,17 @@ function staticBlock(inner) {
   );
 }
 const h1 = (t) => `<h1 style="font-size:28px;line-height:1.25;margin:0 0 12px">${esc(t)}</h1>`;
+const h2 = (t) => `<h2 style="font-size:22px;line-height:1.3;margin:20px 0 8px">${esc(t)}</h2>`;
+const h3 = (t) => `<h3 style="font-size:18px;line-height:1.3;margin:16px 0 6px">${esc(t)}</h3>`;
 const para = (t) => `<p style="font-size:16px;line-height:1.6;opacity:.9;margin:0 0 12px">${esc(t)}</p>`;
+const ulist = (items) =>
+  `<ul style="font-size:16px;line-height:1.6;margin:0 0 12px;padding-left:20px">` +
+  items.map((t) => `<li>${esc(t)}</li>`).join("") +
+  `</ul>`;
+const olist = (items) =>
+  `<ol style="font-size:16px;line-height:1.6;margin:0 0 12px;padding-left:20px">` +
+  items.map((t) => `<li>${esc(t)}</li>`).join("") +
+  `</ol>`;
 const linkList = (items) =>
   `<ul style="font-size:16px;line-height:2;margin:0 0 12px;padding-left:20px">` +
   items.map(([text, href]) => `<li><a href="${esc(href)}" style="color:#2dd4bf">${esc(text)}</a></li>`).join("") +
@@ -277,6 +377,8 @@ async function main() {
   }
 
   const categoryMeta = parseCategoryMeta();
+  const categoryCopy = parseCategoryCopy();
+  const categoryCopyAlias = parseCategoryCopyAlias();
   const counts = { products: 0, categories: 0, blog: 0, static: 0, fallback: 0 };
 
   const isDigital = (p) => p.category === "Digital Gifts";
@@ -506,11 +608,30 @@ async function main() {
         mainEntity: { "@type": "ItemList", itemListElement: items },
       },
     ];
+    // Buying-guide copy (Phase 2B): same FAQPage block the React page
+    // emits, plus the guide text in the static block below.
+    const copy = categoryCopy[slug];
+    if (copy && copy.faq.length) {
+      jsonLd.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${BASE_URL}${url}#faq`,
+        mainEntity: copy.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      });
+    }
     const body = staticBlock(
       h1(meta.title.split("—")[0].trim()) +
         para(meta.description) +
         para(`${list.length} product${list.length === 1 ? "" : "s"} in this category.`) +
         linkList(list.slice(0, 50).map((p) => [`${p.name} — ${priceText(p)}`, `/product/${p.slug}`])) +
+        (copy ? copy.parts.join("") : "") +
+        (categoryCopyAlias[slug]
+          ? `<p style="font-size:16px;line-height:1.6;margin:0 0 12px">This is the same range as <a href="/category/${categoryCopyAlias[slug]}" style="color:#2dd4bf">${esc((categoryMeta[categoryCopyAlias[slug]] || {}).title?.split("—")[0]?.trim() || categoryCopyAlias[slug])}</a> — the buying guide lives there, so there is one page for this range, not two.</p>`
+          : "") +
         homeLink,
     );
     writeRoute(
