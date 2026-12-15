@@ -14,7 +14,7 @@
 // are unaffected: they stay PKR / Pakistan-only.
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { formatMoney, parsePriceToNumber, type Product } from "@/lib/productStore";
+import { formatMoney, parsePriceToNumber, realDiscount, type Product } from "@/lib/productStore";
 
 export type RegionCode = "PK" | "IN" | "UK" | "US" | "GULF" | "OTHER";
 
@@ -149,7 +149,9 @@ export function priceDisplayFor(product: Product, region: RegionCode): PriceDisp
   return {
     isFree: false,
     saleText: formatMoney(product.price, "PKR"),
-    regularText: product.original_price ? formatMoney(product.original_price, "PKR") : null,
+    // Strikethrough only for a real original price above the selling price
+    // (no fake discounts, 2026-12-15).
+    regularText: realDiscount(product) ? formatMoney(product.original_price, "PKR") : null,
     currency: "PKR",
   };
 }
