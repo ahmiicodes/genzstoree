@@ -38,6 +38,24 @@ export function formatPrice(
   return formatMoney(price, currency);
 }
 
+/** A discount is only real when a genuine original price above the selling
+ *  price exists in the data. The admin form used to default discount_percent
+ *  to 40 and auto-invent an original price from it, which put a fake
+ *  "40% OFF" strikethrough on products that were never discounted (owner
+ *  rule: no fake discounts, fixed 2026-12-15). The displayed percent is
+ *  computed from the two prices so the badge always matches the
+ *  strikethrough; a stored discount_percent on its own shows nothing. */
+export function realDiscount(
+  product: Pick<Product, "price" | "original_price">,
+): { originalPrice: number; percent: number } | null {
+  const price = parsePriceToNumber(product.price);
+  const original = parsePriceToNumber(product.original_price);
+  if (price <= 0 || original <= price) return null;
+  const percent = Math.round((1 - price / original) * 100);
+  if (percent < 1) return null;
+  return { originalPrice: original, percent };
+}
+
 // ---- Slugs: /product/<name>-pakistan. UUID routes keep working. ----
 export function slugify(text: string): string {
   return text
@@ -308,6 +326,18 @@ export const categories = [
 
 const mapRow = (d: any): Product => ({
   ...d,
+  // Honesty gate (2026-12-15): a strikethrough / % OFF may only ever come
+  // from a real original_price above the selling price. Rows carrying the
+  // old auto-invented discount (default 40% + fabricated original price)
+  // are normalised here so no storefront surface can render them, and an
+  // admin edit of such a product saves the fields cleared. The data-clearing
+  // SQL removes the stored values themselves.
+  ...(() => {
+    const discount = realDiscount(d);
+    return discount
+      ? { original_price: d.original_price, discount_percent: discount.percent }
+      : { original_price: null, discount_percent: null };
+  })(),
   slug: d.slug ?? (d.name ? productSlug(d.name) : null),
   meta_title: d.meta_title ?? null,
   meta_description: d.meta_description ?? null,
@@ -554,8 +584,21 @@ export async function getHomepageReviews(): Promise<HomepageReviewsData> {
  * of an empty meta tag, and an empty/blank FAQ list is stored as NULL.
  * The fee null-dropping behaviour above is unchanged.
  */
-export function sanitizeProductWrite<T extends { delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null; meta_title?: string | null; meta_description?: string | null; image_alt?: string | null; faq?: ProductFaqItem[] | null }>(row: T): T {
+export function sanitizeProductWrite<T extends { price?: string; original_price?: string | null; discount_percent?: number | null; delivery_fee_pkr?: number | null; cod_fee_pkr?: number | null; meta_title?: string | null; meta_description?: string | null; image_alt?: string | null; faq?: ProductFaqItem[] | null }>(row: T): T {
   const out = { ...row };
+  // No fake discounts (2026-12-15): never store a discount_percent without a
+  // real original_price above the selling price, and never invent an
+  // original price from a percent. Only enforced when the write carries the
+  // price (full form/CSV writes); partial updates without price pass through.
+  if ("price" in out && ("original_price" in out || "discount_percent" in out)) {
+    const discount = realDiscount({ price: out.price ?? "", original_price: out.original_price ?? null });
+    if (discount) {
+      out.discount_percent = discount.percent;
+    } else {
+      out.original_price = null;
+      out.discount_percent = null;
+    }
+  }
   if (out.delivery_fee_pkr === null || out.delivery_fee_pkr === undefined) delete out.delivery_fee_pkr;
   if (out.cod_fee_pkr === null || out.cod_fee_pkr === undefined) delete out.cod_fee_pkr;
   if ("meta_title" in out && (out.meta_title === "" || (typeof out.meta_title === "string" && out.meta_title.trim() === ""))) out.meta_title = null;
