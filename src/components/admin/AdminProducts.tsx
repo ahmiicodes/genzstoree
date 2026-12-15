@@ -30,7 +30,10 @@ import { useToast } from "@/hooks/use-toast";
 import { parseProductsCsv, downloadCsvTemplate, type ParseResult } from "@/lib/csvImport";
 
 const emptyForm = {
-  name: "", category: "", price: "", original_price: "", discount_percent: "40",
+  // Discount fields default BLANK: a strikethrough may only come from a real
+  // original price the owner entered (no fake discounts, fixed 2026-12-15 —
+  // this used to default to "40" and auto-invent the original price).
+  name: "", category: "", price: "", original_price: "", discount_percent: "",
   image: "", images: [] as string[],
   videos: [] as string[], description: "", is_new: false, markaz_url: "",
   markaz_serial: "", markaz_cost_pkr: "", delivery_fee_pkr: "", cod_fee_pkr: "", bundle_2_discount_pct: "", bundle_3_discount_pct: "",
@@ -162,16 +165,19 @@ const AdminProducts = ({ products, onRefresh }: AdminProductsProps) => {
     const primaryImage = allImages[0] || form.image.trim() || "";
     const finalImages = allImages.length > 0 ? allImages : (form.image.trim() ? [form.image.trim()] : []);
     
-    // Auto-calculate original price if discount is set but original_price is empty
-    let finalOriginalPrice = form.original_price ? form.original_price.replace(/[^0-9.]/g, '') || null : null;
-    const discountVal = form.discount_percent ? parseInt(form.discount_percent) : null;
-    if (discountVal && discountVal > 0 && !finalOriginalPrice) {
-      const priceNum = parseFloat(form.price.replace(/[^0-9.]/g, ''));
-      if (priceNum > 0) {
-        const origPrice = Math.round(priceNum / (1 - discountVal / 100));
-        finalOriginalPrice = String(origPrice);
-      }
-    }
+    // No fake discounts (2026-12-15): the original price is NEVER invented
+    // from a percent. A discount is saved only when a real original price
+    // above the selling price was entered; the percent is then computed
+    // from the two prices. A percent typed without a real original price
+    // is dropped, not turned into a strikethrough.
+    const enteredOriginal = form.original_price ? form.original_price.replace(/[^0-9.]/g, '') || null : null;
+    const priceNum = parseFloat(form.price.replace(/[^0-9.]/g, ''));
+    const originalNum = enteredOriginal ? parseFloat(enteredOriginal) : 0;
+    const hasRealDiscount = priceNum > 0 && originalNum > priceNum;
+    const finalOriginalPrice = hasRealDiscount ? enteredOriginal : null;
+    const discountVal = hasRealDiscount
+      ? Math.round((1 - priceNum / originalNum) * 100)
+      : null;
 
     // Markaz margin guard: never save a selling price at/below cost, and
     // never save a bundle tier whose per-unit price falls to or below cost.
@@ -1070,12 +1076,12 @@ const MediaUploadForm = ({
       {/* Pricing */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-xs text-muted-foreground mb-1 block">Original Price</label>
-          <Input placeholder="Rs. 3,999" value={form.original_price} onChange={(e) => setForm({ ...form, original_price: e.target.value })} />
+          <label className="text-xs text-muted-foreground mb-1 block">Original Price (only if really discounted)</label>
+          <Input placeholder="Leave blank — no fake discounts" value={form.original_price} onChange={(e) => setForm({ ...form, original_price: e.target.value })} />
         </div>
         <div>
-          <label className="text-xs text-muted-foreground mb-1 block">Discount %</label>
-          <Input placeholder="40" type="number" value={form.discount_percent} onChange={(e) => setForm({ ...form, discount_percent: e.target.value })} />
+          <label className="text-xs text-muted-foreground mb-1 block">Discount % (computed from prices)</label>
+          <Input placeholder="Leave blank" type="number" value={form.discount_percent} onChange={(e) => setForm({ ...form, discount_percent: e.target.value })} />
         </div>
       </div>
 
