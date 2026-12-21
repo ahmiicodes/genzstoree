@@ -50,11 +50,11 @@ const Index = () => {
         <HeroSlider />
 
         <RevealOnScroll>
-          <ShopByCategory />
+          <FeaturedProducts />
         </RevealOnScroll>
 
         <RevealOnScroll>
-          <FeaturedProducts />
+          <ShopByCategory />
         </RevealOnScroll>
 
         <RevealOnScroll>
