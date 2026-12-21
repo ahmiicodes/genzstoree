@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { getProducts, type Product } from "@/lib/productStore";
+import { getProducts, formatPKR, parsePriceToNumber, type Product } from "@/lib/productStore";
 import { categorySlug } from "@/lib/categoryMap";
 import ProductImage from "@/components/product/ProductImage";
 
@@ -20,6 +20,7 @@ interface CategoryTile {
   name: string;
   count: number;
   image: string;
+  fromPrice: number;
 }
 
 const ShopByCategory = () => {
@@ -37,6 +38,7 @@ const ShopByCategory = () => {
           name,
           count: byCategory.get(name)!.length,
           image: byCategory.get(name)!.find((p) => p.image)?.image ?? "",
+          fromPrice: Math.min(...byCategory.get(name)!.map((p) => parsePriceToNumber(p.price)).filter((n) => n > 0)),
         }))
       );
     });
@@ -82,6 +84,7 @@ const ShopByCategory = () => {
                     </h3>
                     <p className="text-white/80 text-xs mt-0.5">
                       {tile.count} {tile.count === 1 ? "product" : "products"}
+                      {Number.isFinite(tile.fromPrice) && <> · from {formatPKR(tile.fromPrice)} COD</>}
                     </p>
                   </div>
                   <span className="shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
