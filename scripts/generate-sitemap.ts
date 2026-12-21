@@ -177,7 +177,19 @@ async function main() {
       .map(([slug, lastmod]) => ({ path: `/category/${slug}`, lastmod })),
   ];
 
-  const entries = [...staticEntries, ...categoryEntries, ...productEntries, ...blogEntries];
+  // Dedupe by path (paired category slugs / duplicate slugs can repeat a
+  // URL); keep the newest real lastmod. A zero-product result means the
+  // build could not read the catalogue — warn loudly instead of silently
+  // publishing a stale/static-only sitemap.
+  if (productEntries.length === 0) {
+    console.warn("[sitemap] WARNING: 0 products fetched — sitemap will be missing every product page. Check SUPABASE_ANON_KEY / anon SELECT grants before publishing.");
+  }
+  const byPath = new Map<string, SitemapEntry>();
+  for (const e of [...staticEntries, ...categoryEntries, ...productEntries, ...blogEntries]) {
+    const prev = byPath.get(e.path);
+    if (!prev || (e.lastmod || "") > (prev.lastmod || "")) byPath.set(e.path, e);
+  }
+  const entries = [...byPath.values()];
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
   console.log(
     `sitemap.xml written: ${entries.length} entries (${staticEntries.length} static, ${categoryEntries.length} categories, ${productEntries.length} products, ${blogEntries.length} blog posts)`,
