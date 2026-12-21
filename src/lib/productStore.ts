@@ -350,8 +350,6 @@ const mapRow = (d: any): Product => ({
   bundle_2_discount_pct: d.bundle_2_discount_pct ?? null,
   bundle_3_discount_pct: d.bundle_3_discount_pct ?? null,
   videos: d.videos || [],
-  original_price: d.original_price || null,
-  discount_percent: d.discount_percent || null,
   sizes: d.sizes || [],
   colors: d.colors || [],
   regional_prices: d.regional_prices ?? null,
