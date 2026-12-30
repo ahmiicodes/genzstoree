@@ -57,7 +57,7 @@ const Navigation = () => {
             </button>
 
             <Link to="/" className="flex items-center gap-0.5 shrink-0">
-              <img src="/logo.png" alt="Gen Z Storee" className="h-10 w-auto mix-blend-screen" />
+              <img src="/logo.png" alt="Gen Z Storee" className="h-10 w-auto" />
               <span className="font-display text-xl font-bold tracking-tight text-foreground">
                 Storee
               </span>
