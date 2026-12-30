@@ -42,18 +42,15 @@ const MobileStickyBar = ({ bundleTier = 1 }: { bundleTier?: 1 | 2 | 3 }) => {
         {/* Price */}
         <div className="flex-shrink-0">
           <p className="text-lg font-bold text-primary leading-tight">{formatPKR(unitPrice)}</p>
-          {product.original_price && tier === 1 && (
-            <p className="text-[10px] text-muted-foreground line-through">{formatPKR(product.original_price)}</p>
-          )}
-          {tier > 1 && (
-            <p className="text-[10px] font-semibold text-muted-foreground">Buy {tier} bundle</p>
+                    {tier > 1 && (
+            <p className="text-xs font-semibold text-muted-foreground">Buy {tier} bundle</p>
           )}
         </div>
 
         {/* Add to cart */}
         <button
           onClick={handleAddToCart}
-          className="flex-shrink-0 p-3 rounded-xl border border-border bg-muted/50 hover:bg-muted transition-colors"
+          className="flex-shrink-0 min-w-11 min-h-11 p-3 rounded-xl border border-border bg-muted/50 hover:bg-muted transition-colors"
           aria-label="Add to cart"
         >
           <ShoppingBag size={18} className="text-foreground" />
@@ -68,7 +65,7 @@ const MobileStickyBar = ({ bundleTier = 1 }: { bundleTier?: 1 | 2 | 3 }) => {
             // renders the WhatsApp funnel); /order/digital no longer exists.
             navigate(isDigital ? `/product/${product.slug || product.id}` : `/order?${params.toString()}`);
           }}
-          className="flex-1 h-12 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-[0_4px_20px_hsl(142_70%_45%/0.4)] transition-all duration-300"
+          className="flex-1 h-12 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg transition-all duration-300"
         >
           Order — {formatPKR(parsePriceToNumber(unitPrice) * tier)} COD
         </button>
