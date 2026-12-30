@@ -32,6 +32,8 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
   const isMobile = useIsMobile();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingOrders, setPendingOrders] = useState(0);
+  useEffect(() => { const load=()=>supabase.from("orders").select("id",{count:"exact",head:true}).eq("status","pending").then(({count})=>setPendingOrders(count||0)); load(); const t=setInterval(load,60000); return ()=>clearInterval(t); }, []);
 
   // Close mobile sidebar on section change
   const handleSectionChange = (section: string) => {
@@ -59,15 +61,15 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
       <div className="h-14 flex items-center justify-between px-4 border-b border-sidebar-border">
         {(!collapsed || isMobile) && (
           <span className="font-display text-sm font-semibold text-sidebar-foreground gold-shimmer">
-            Gen Z Store
+            Gen Z Storee
           </span>
         )}
         {isMobile ? (
-          <button onClick={() => setMobileOpen(false)} className="p-1 text-sidebar-foreground hover:text-gold transition-colors">
+          <button onClick={() => setMobileOpen(false)} className="min-w-11 min-h-11 inline-flex items-center justify-center text-sidebar-foreground hover:text-gold transition-colors">
             <X className="w-5 h-5" />
           </button>
         ) : (
-          <button onClick={() => setCollapsed(!collapsed)} className="p-1 text-sidebar-foreground hover:text-gold transition-colors">
+          <button onClick={() => setCollapsed(!collapsed)} className="min-w-11 min-h-11 inline-flex items-center justify-center text-sidebar-foreground hover:text-gold transition-colors">
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
         )}
@@ -89,7 +91,8 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
               }`}
             >
               <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-gold' : ''}`} />
-              {(!collapsed || isMobile) && <span>{item.label}</span>}
+              {(!collapsed || isMobile) && <span className="flex-1 text-left">{item.label}</span>}
+              {item.id==="orders" && pendingOrders>0 && <span aria-label={`${pendingOrders} unconfirmed orders`} className="min-w-6 h-6 px-1.5 rounded-full bg-destructive text-destructive-foreground text-xs font-bold inline-flex items-center justify-center">{pendingOrders}</span>}
             </button>
           );
         })}
@@ -121,12 +124,13 @@ const AdminSidebar = ({ activeSection, onSectionChange }: AdminSidebarProps) => 
       <>
         {/* Mobile top bar */}
         <div className="fixed top-0 left-0 right-0 z-50 h-14 bg-sidebar border-b border-sidebar-border flex items-center px-4 gap-3">
-          <button onClick={() => setMobileOpen(true)} className="p-1.5 text-sidebar-foreground hover:text-gold transition-colors">
+          <button onClick={() => setMobileOpen(true)} className="min-w-11 min-h-11 inline-flex items-center justify-center text-sidebar-foreground hover:text-gold transition-colors">
             <Menu className="w-5 h-5" />
           </button>
           <span className="font-display text-sm font-semibold text-sidebar-foreground gold-shimmer">
-            Gen Z Store Admin
+            Gen Z Storee Admin
           </span>
+          {pendingOrders>0 && <button onClick={()=>handleSectionChange("orders")} className="ml-auto min-w-11 min-h-11 px-2 rounded-full bg-destructive text-destructive-foreground text-xs font-bold">{pendingOrders} new</button>}
         </div>
 
         {/* Overlay */}
