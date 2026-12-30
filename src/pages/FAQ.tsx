@@ -71,7 +71,7 @@ const FAQ = () => {
       />
       <Header />
 
-      <main className="py-16 px-6">
+      <main className="py-12 md:py-16">
         <div className="container mx-auto max-w-3xl">
           <RevealOnScroll>
             <div className="text-center mb-12">
