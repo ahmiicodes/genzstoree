@@ -17,7 +17,7 @@ const CheckoutHeader = () => {
 
           {/* Center - Logo - Absolutely positioned to ensure perfect centering */}
           <Link to="/" className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-0.5">
-            <img src="/logo.png" alt="Gen Z Storee" className="h-8 w-auto mix-blend-screen" />
+            <img src="/logo.png" alt="Gen Z Storee" className="h-8 w-auto" />
             <span className="font-display text-lg font-bold text-foreground">Storee</span>
           </Link>
 
