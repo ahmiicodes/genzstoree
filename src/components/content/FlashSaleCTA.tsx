@@ -6,7 +6,7 @@ import { ArrowRight, Truck, Banknote, RotateCcw } from "lucide-react";
 // does not exist. It is now a plain Cash on Delivery / free delivery band.
 const FlashSaleCTA = () => {
   return (
-    <section className="py-16 px-6">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto">
         <div className="relative rounded-3xl overflow-hidden p-10 md:p-16 text-center"
           style={{ background: `linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)))` }}
