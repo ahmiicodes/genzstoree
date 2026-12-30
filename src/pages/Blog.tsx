@@ -59,7 +59,7 @@ const Blog = () => {
       <Header />
 
       <main className="pt-8 pb-16">
-        <div className="container mx-auto px-6">
+        <div className="container">
           {/* Hero */}
           <div className="text-center mb-12">
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
