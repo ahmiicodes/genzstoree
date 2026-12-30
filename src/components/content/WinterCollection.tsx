@@ -40,7 +40,7 @@ const WinterCollection = () => {
   if (products.length === 0) return null;
 
   return (
-    <section className="py-16 px-6">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-10">
           <div>
