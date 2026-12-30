@@ -47,6 +47,7 @@ const OrderForm = () => {
     phone: "",
     country: "Pakistan",
     city: "",
+    area: "",
     state: "",
     postal: "",
     address: "",
@@ -72,7 +73,7 @@ const OrderForm = () => {
   };
 
   const { toast } = useToast();
-  const isValid = form.name.trim() && form.phone.trim() && form.country === "Pakistan" && form.address.trim() && form.city.trim();
+  const isValid = form.name.trim().length >= 2 && /^(\+92|0)3\d{9}$/.test(form.phone.trim()) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) && form.country === "Pakistan" && form.address.trim().length >= 10 && form.area.trim().length >= 2 && form.city.trim();
 
   const unit = product ? bundleUnitPrice(product, bundleTier) : 0;
   const total = product ? bundleTotal(product, bundleTier) : 0;
@@ -248,11 +249,11 @@ const OrderForm = () => {
                   </div>
                   <div>
                     <Label htmlFor="phone" className="text-sm text-foreground/80">Phone Number *</Label>
-                    <Input id="phone" type="tel" value={form.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
+                    <Input id="phone" type="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={e => handleChange("phone", e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                   <div>
-                    <Label htmlFor="email" className="text-sm text-foreground/80">Email (optional)</Label>
-                    <Input id="email" type="email" value={form.email} onChange={e => handleChange("email", e.target.value)} placeholder="you@example.com" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
+                    <Label htmlFor="email" className="text-sm text-foreground/80">Email *</Label>
+                    <Input id="email" type="email" autoComplete="email" inputMode="email" value={form.email} onChange={e => handleChange("email", e.target.value)} placeholder="you@example.com" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                 </div>
               </div>
@@ -280,7 +281,7 @@ const OrderForm = () => {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label htmlFor="city" className="text-sm text-foreground/80">City *</Label>
-                      <Input id="city" value={form.city} onChange={e => handleChange("city", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
+                      <Input id="city" autoComplete="address-level2" value={form.city} onChange={e => handleChange("city", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                     </div>
                     <div>
                       <Label htmlFor="state" className="text-sm text-foreground/80">Province</Label>
@@ -292,8 +293,12 @@ const OrderForm = () => {
                     <Input id="postal" value={form.postal} onChange={e => handleChange("postal", e.target.value)} className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
                   </div>
                   <div>
+                      <Label htmlFor="area" className="text-sm text-foreground/80">Area / sector *</Label>
+                      <Input id="area" autoComplete="address-level3" value={form.area} onChange={e => handleChange("area", e.target.value)} placeholder="Area, sector or mohalla" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 h-12" />
+                    </div>
+                    <div>
                     <Label htmlFor="address" className="text-sm text-foreground/80">Full street address *</Label>
-                    <Textarea id="address" value={form.address} onChange={e => handleChange("address", e.target.value)} placeholder="Street, building, apartment" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[80px]" />
+                    <Textarea id="address" autoComplete="street-address" value={form.address} onChange={e => handleChange("address", e.target.value)} placeholder="Street, building, apartment" className="mt-1.5 rounded-xl bg-muted/30 border-border/50 min-h-[80px]" />
                   </div>
                   <div>
                     <Label htmlFor="notes" className="text-sm text-foreground/80">Order notes (optional)</Label>
