@@ -40,7 +40,7 @@ const BestSellers = () => {
   if (products.length === 0) return null;
 
   return (
-    <section className="py-16 px-6" aria-label="Best Selling Products">
+    <section className="py-12 md:py-16" aria-label="Best Selling Products">
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-10">
           <div>
