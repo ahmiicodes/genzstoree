@@ -412,6 +412,8 @@ const AdminOrderDetail = ({ order: initialOrder, items, orderProfit, onClose, on
                 {order.shipping_address ? (
                   <div className="text-xs text-muted-foreground space-y-0.5">
                     <p>{order.shipping_address.line1}</p>
+                    {order.shipping_address.area && <p>{order.shipping_address.area}</p>}
+                    {order.shipping_address.address && <p>{order.shipping_address.address}</p>}
                     {order.shipping_address.line2 && <p>{order.shipping_address.line2}</p>}
                     <p>{[order.shipping_address.city, order.shipping_address.state, order.shipping_address.postal_code].filter(Boolean).join(", ")}</p>
                     <p>{order.country}</p>
