@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-card text-foreground pt-16 pb-4 px-6 border-t border-border/50 mt-20">
-      <div>
+    <footer className="w-full bg-card text-foreground pt-16 pb-4 border-t border-border/50 mt-20">
+      <div className="container">
         {/* Top section with brand */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-1">
-            <img src="/logo.png" alt="Gen Z Storee" className="h-14 w-auto mix-blend-screen" />
+            <img src="/logo.png" alt="Gen Z Storee" className="h-14 w-auto" />
             <span className="font-display text-2xl font-bold text-foreground">Storee</span>
           </div>
           <p className="text-sm font-light text-muted-foreground mt-3 max-w-md mx-auto">
@@ -21,8 +21,8 @@ const Footer = () => {
           <div>
             <h3 className="text-gold text-sm font-semibold mb-4">Contact</h3>
             <div className="space-y-3 text-sm font-light text-muted-foreground">
-              <a href="mailto:Supportgenz@gmail.com" className="block hover:text-gold transition-colors duration-300">
-                Supportgenz@gmail.com
+              <a href="mailto:supportgenz@gmail.com" className="block hover:text-gold transition-colors duration-300">
+                supportgenz@gmail.com
               </a>
               <p>Support Mon–Sat, 10AM–8PM (PKT)</p>
               <p className="text-gold font-medium">Cash on Delivery (COD) only — no online payment</p>
@@ -93,7 +93,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold transition-colors duration-300"
+                  className="w-11 h-11 rounded-full border border-border/50 flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold transition-colors duration-300"
                 >
                   {social.icon}
                 </a>
@@ -107,7 +107,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-border/50 -mx-6 px-6 pt-4">
+      <div className="container border-t border-border/50 pt-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs font-light text-muted-foreground mb-1 md:mb-0">
             © 2026 Gen Z Storee. All rights reserved. Delivery across Pakistan.
