@@ -21,9 +21,10 @@ const COUNTRIES = ["Pakistan"];
 
 const schema = z.object({
   fullName: z.string().trim().min(2,"Enter your full name").max(120),
-  email: z.string().trim().email("Enter a valid email").max(255).optional().or(z.literal("")),
-  phone: z.string().trim().min(5,"Enter a valid phone").max(40),
-  line1: z.string().trim().min(3,"Enter your street address").max(200),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  phone: z.string().trim().regex(/^(\+92|0)3\d{9}$/,"Enter a valid Pakistan mobile number"),
+  line1: z.string().trim().min(10,"Enter your full street address").max(200),
+  area: z.string().trim().min(2,"Enter your area / sector").max(120),
   line2: z.string().trim().max(200).optional(),
   city: z.string().trim().min(1,"Enter your city").max(80),
   state: z.string().trim().max(80).optional(),
@@ -37,11 +38,12 @@ const Checkout = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string,string>>({});
   const [done, setDone] = useState<{ orderNumber: string; email: string | null } | null>(null);
 
   const [form, setForm] = useState({
     fullName: "", email: "", phone: "",
-    line1: "", line2: "", city: "", state: "", postal: "", country: "Pakistan",
+    line1: "", line2: "", area: "", city: "", state: "", postal: "", country: "Pakistan",
   });
 
   // Auto-fill from profile when logged in
@@ -72,9 +74,13 @@ const Checkout = () => {
   const placeOrder = async () => {
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
+      const e: Record<string,string> = {};
+      parsed.error.issues.forEach(i => { e[String(i.path[0])] = i.message; });
+      setErrors(e);
       toast({ title: "Please check your details", description: parsed.error.issues[0].message, variant: "destructive" });
       return;
     }
+    setErrors({});
     if (!items.length) return;
     setSubmitting(true);
 
@@ -200,7 +206,7 @@ const Checkout = () => {
       <SEOHead title="Checkout — Gen Z Storee" description="Complete your order at Gen Z Storee. Cash on Delivery across Pakistan, delivery in 3–5 days." noindex />
       <CheckoutHeader />
       <main className="pt-6 pb-16">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="container">
           {/* Trust strip */}
           <div className="grid grid-cols-3 gap-2 mb-6">
             {[
@@ -221,16 +227,16 @@ const Checkout = () => {
                 <h2 className="text-base font-bold text-foreground mb-4">Contact information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="md:col-span-2">
-                    <Label className="text-xs text-muted-foreground">Email (optional)</Label>
-                    <Input value={form.email} onChange={e=>set("email",e.target.value)} placeholder="you@example.com" className="mt-1 h-11 rounded-lg" />
+                    <Label className="text-xs text-muted-foreground">Email *</Label>
+                    <Input type="email" autoComplete="email" inputMode="email" aria-invalid={!!errors.email} value={form.email} onChange={e=>set("email",e.target.value)} placeholder="you@example.com" className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
                     <Label className="text-xs text-muted-foreground">Full name *</Label>
-                    <Input value={form.fullName} onChange={e=>set("fullName",e.target.value)} className="mt-1 h-11 rounded-lg" />
+                    <Input autoComplete="name" aria-invalid={!!errors.fullName} value={form.fullName} onChange={e=>set("fullName",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
                     <Label className="text-xs text-muted-foreground">Phone *</Label>
-                    <Input value={form.phone} onChange={e=>set("phone",e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1 h-11 rounded-lg" />
+                    <Input type="tel" autoComplete="tel" inputMode="tel" aria-invalid={!!errors.phone} value={form.phone} onChange={e=>set("phone",e.target.value)} placeholder="+92 3XX XXXXXXX" className="mt-1 h-11 rounded-lg" />
                   </div>
                 </div>
               </section>
@@ -252,22 +258,28 @@ const Checkout = () => {
                     <Input value={form.postal} onChange={e=>set("postal",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div className="md:col-span-2">
-                    <Label className="text-xs text-muted-foreground">Address line 1 *</Label>
-                    <Input value={form.line1} onChange={e=>set("line1",e.target.value)} placeholder="Street address" className="mt-1 h-11 rounded-lg" />
+                    <Label className="text-xs text-muted-foreground">Full street address *</Label>
+                    <Input autoComplete="street-address" aria-invalid={!!errors.line1} value={form.line1} onChange={e=>set("line1",e.target.value)} placeholder="House / street / block — full address" className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div className="md:col-span-2">
-                    <Label className="text-xs text-muted-foreground">Address line 2</Label>
+                    <Label className="text-xs text-muted-foreground">Landmark (optional)</Label>
                     <Input value={form.line2} onChange={e=>set("line2",e.target.value)} placeholder="Apartment, suite, etc. (optional)" className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
+                    <Label className="text-xs text-muted-foreground">Area / sector *</Label>
+                    <Input autoComplete="address-level3" aria-invalid={!!errors.area} value={form.area} onChange={e=>set("area",e.target.value)} placeholder="Area, sector or mohalla" className="mt-1 h-11 rounded-lg" />
+                    {errors.area && <p className="text-xs text-destructive mt-1">{errors.area}</p>}
+                  </div>
+                  <div>
                     <Label className="text-xs text-muted-foreground">City *</Label>
-                    <Input value={form.city} onChange={e=>set("city",e.target.value)} className="mt-1 h-11 rounded-lg" />
+                    <Input autoComplete="address-level2" aria-invalid={!!errors.city} value={form.city} onChange={e=>set("city",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                   <div>
                     <Label className="text-xs text-muted-foreground">Province</Label>
                     <Input value={form.state} onChange={e=>set("state",e.target.value)} className="mt-1 h-11 rounded-lg" />
                   </div>
                 </div>
+                {Object.values(errors)[0] && <p className="text-xs text-destructive mt-3" role="alert">{Object.values(errors)[0]}</p>}
                 <p className="text-xs text-muted-foreground mt-3">Delivery in 3–5 days across Pakistan. 7-day returns.</p>
               </section>
 
@@ -293,15 +305,15 @@ const Checkout = () => {
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-medium text-foreground truncate">{item.name}</p>
                         {(item.bundle_tier ?? 1) > 1 && (
-                          <p className="text-[10px] font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
+                          <p className="text-xs font-semibold text-primary">Buy {item.bundle_tier} bundle</p>
                         )}
                         {item.color && (
-                          <p className="text-[10px] font-semibold text-foreground/70">Colour: {item.color}</p>
+                          <p className="text-xs font-semibold text-foreground/70">Colour: {item.color}</p>
                         )}
                         <p className="text-xs text-primary font-bold mt-0.5">{formatPKR(cartItemUnitPrice(item))} each</p>
                         <div className="flex items-center gap-1 mt-1">
                           <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity-1,item.bundle_tier,item.color)} className="h-6 w-6 p-0 rounded-md"><Minus className="h-3 w-3"/></Button>
-                          <span className="text-[11px] font-semibold w-5 text-center">{item.quantity}</span>
+                          <span className="text-xs font-semibold w-5 text-center">{item.quantity}</span>
                           <Button variant="outline" size="sm" onClick={()=>updateQuantity(item.id,item.quantity+1,item.bundle_tier,item.color)} className="h-6 w-6 p-0 rounded-md"><Plus className="h-3 w-3"/></Button>
                           <button onClick={()=>removeItem(item.id,item.bundle_tier,item.color)} className="ml-auto text-destructive/60 hover:text-destructive"><Trash2 size={12}/></button>
                         </div>
@@ -317,7 +329,7 @@ const Checkout = () => {
                 <Button onClick={placeOrder} disabled={submitting} className="w-full h-12 rounded-xl mt-5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
                   {submitting ? "Placing order..." : `Place order — ${formatPKR(total)} (COD)`}
                 </Button>
-                <p className="text-[10px] text-center text-muted-foreground mt-3">Cash on Delivery across Pakistan. By placing your order you agree to our <Link to="/terms-of-service" className="underline">Terms</Link> and <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
+                <p className="text-xs text-center text-muted-foreground mt-3">Cash on Delivery across Pakistan. By placing your order you agree to our <Link to="/terms-of-service" className="underline">Terms</Link> and <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</p>
               </div>
             </aside>
           </div>
