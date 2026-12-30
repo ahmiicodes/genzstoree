@@ -7,7 +7,7 @@
 const StatusBar = () => {
   return (
     <div className="bg-secondary text-secondary-foreground py-2.5">
-      <div className="container mx-auto px-4 text-center">
+      <div className="container text-center">
         <p className="text-sm font-medium">
           Cash on Delivery across Pakistan — delivery in 3–5 days. The price you see is the full price.
         </p>
